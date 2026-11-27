@@ -34,6 +34,10 @@ const BrowserGeography = (() => {
       for(const poly of polygons(f.geometry))for(const ring of poly)if(ring.length<4||ring[0][0]!==ring.at(-1)[0]||ring[0][1]!==ring.at(-1)[1])throw Error('Polygon rings must be closed.');
       if(count>500000)throw Error('Geography exceeds 500,000 vertices; clip it to the venue.');
     }
+    if(pack.elevation_samples!==undefined) {
+      if(!Array.isArray(pack.elevation_samples)||pack.elevation_samples.length>20000||!pack.elevation_samples.every(p=>finite(p.latitude)&&Math.abs(p.latitude)<=85&&finite(p.longitude)&&Math.abs(p.longitude)<=180&&finite(p.elevation_m)))throw Error('Invalid elevation samples (maximum 20,000 WGS84 points).');
+      if(pack.elevation_samples.length&&typeof pack.elevation_samples_source!=='string')throw Error('Elevation samples need source attribution.');
+    }
     const g=pack.elevation_grid;
     if(g) {
       if(!Number.isInteger(g.width)||!Number.isInteger(g.height)||g.width<2||g.height<2||g.width*g.height>1000000||!Array.isArray(g.values)||g.values.length!==g.width*g.height||!g.values.every(v=>v===null||finite(v)))throw Error('Invalid elevation grid dimensions or values.');
@@ -42,7 +46,13 @@ const BrowserGeography = (() => {
     return pack;
   }
   function elevation(pack,p) {
-    const g=pack?.elevation_grid;if(!g||!inBox(g.bbox,p))return null;
+    const g=pack?.elevation_grid;
+    if(!g||!inBox(g.bbox,p)) {
+      // Reuse measured sample positions only, never interpolate sparse DEM rays
+      // into a pretend continuous terrain grid (tolerance about two metres).
+      const sample=pack?.elevation_samples?.find(s=>Math.hypot((s.longitude-p[0])*Math.cos(p[1]*rad),s.latitude-p[1])*111195<=2);
+      return sample?sample.elevation_m:null;
+    }
     // Bilinear interpolation; north-to-south rows, west-to-east columns. No-data stays unknown.
     const x=(p[0]-g.bbox[0])/(g.bbox[2]-g.bbox[0])*(g.width-1),y=(g.bbox[3]-p[1])/(g.bbox[3]-g.bbox[1])*(g.height-1);
     const i=Math.min(g.width-2,Math.floor(x)),j=Math.min(g.height-2,Math.floor(y)),a=x-i,b=y-j;
@@ -130,7 +140,16 @@ const BrowserGeography = (() => {
       mapped_shore_min_m:mapped.length?Math.min(...mapped):null,complete:exact.length===rays.length,
       source:pack.source,source_date:pack.source_date,name:pack.name||'Local geography'};
   }
-  return {validate,elevation,fromOverpass,exposure,contains,inBox};
+  function snapshot(terrain,origin) {
+    const samples=[{...origin,elevation_m:terrain?.origin_elevation_m},...(terrain?.samples||[])].filter(p=>finite(p.latitude)&&finite(p.longitude)&&finite(p.elevation_m)).map(p=>({latitude:p.latitude,longitude:p.longitude,elevation_m:p.elevation_m}));
+    const base=terrain?.geography;
+    if(!samples.length&&!base?.features?.length&&!base?.elevation_grid&&base?.coverage_complete!==true)throw Error('No usable DEM or shoreline data was returned. '+(terrain?.warnings||[]).join(' '));
+    const dx=12000/(111195*Math.cos(origin.latitude*rad)),dy=12000/111195;
+    const pack={...(base||{type:'FeatureCollection',version:1,name:'DEM-only geography snapshot',bbox:[origin.longitude-dx,origin.latitude-dy,origin.longitude+dx,origin.latitude+dy],source:'No shoreline geometry available',source_date:new Date().toISOString(),coverage_complete:false,features:[]}),
+      elevation_samples:samples,elevation_samples_source:terrain?.elevation_source||'Source unavailable',snapshot_warnings:[...(terrain?.warnings||[])]};
+    return validate(pack);
+  }
+  return {validate,elevation,fromOverpass,exposure,contains,inBox,snapshot};
 })();
 globalThis.BrowserGeography=BrowserGeography;
 if(typeof module!=='undefined')module.exports=BrowserGeography;

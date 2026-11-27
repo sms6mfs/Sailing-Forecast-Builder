@@ -196,6 +196,10 @@ const BrowserGeography = (() => {
       for(const poly of polygons(f.geometry))for(const ring of poly)if(ring.length<4||ring[0][0]!==ring.at(-1)[0]||ring[0][1]!==ring.at(-1)[1])throw Error('Polygon rings must be closed.');
       if(count>500000)throw Error('Geography exceeds 500,000 vertices; clip it to the venue.');
     }
+    if(pack.elevation_samples!==undefined) {
+      if(!Array.isArray(pack.elevation_samples)||pack.elevation_samples.length>20000||!pack.elevation_samples.every(p=>finite(p.latitude)&&Math.abs(p.latitude)<=85&&finite(p.longitude)&&Math.abs(p.longitude)<=180&&finite(p.elevation_m)))throw Error('Invalid elevation samples (maximum 20,000 WGS84 points).');
+      if(pack.elevation_samples.length&&typeof pack.elevation_samples_source!=='string')throw Error('Elevation samples need source attribution.');
+    }
     const g=pack.elevation_grid;
     if(g) {
       if(!Number.isInteger(g.width)||!Number.isInteger(g.height)||g.width<2||g.height<2||g.width*g.height>1000000||!Array.isArray(g.values)||g.values.length!==g.width*g.height||!g.values.every(v=>v===null||finite(v)))throw Error('Invalid elevation grid dimensions or values.');
@@ -204,7 +208,13 @@ const BrowserGeography = (() => {
     return pack;
   }
   function elevation(pack,p) {
-    const g=pack?.elevation_grid;if(!g||!inBox(g.bbox,p))return null;
+    const g=pack?.elevation_grid;
+    if(!g||!inBox(g.bbox,p)) {
+      // Reuse measured sample positions only, never interpolate sparse DEM rays
+      // into a pretend continuous terrain grid (tolerance about two metres).
+      const sample=pack?.elevation_samples?.find(s=>Math.hypot((s.longitude-p[0])*Math.cos(p[1]*rad),s.latitude-p[1])*111195<=2);
+      return sample?sample.elevation_m:null;
+    }
     // Bilinear interpolation; north-to-south rows, west-to-east columns. No-data stays unknown.
     const x=(p[0]-g.bbox[0])/(g.bbox[2]-g.bbox[0])*(g.width-1),y=(g.bbox[3]-p[1])/(g.bbox[3]-g.bbox[1])*(g.height-1);
     const i=Math.min(g.width-2,Math.floor(x)),j=Math.min(g.height-2,Math.floor(y)),a=x-i,b=y-j;
@@ -292,7 +302,16 @@ const BrowserGeography = (() => {
       mapped_shore_min_m:mapped.length?Math.min(...mapped):null,complete:exact.length===rays.length,
       source:pack.source,source_date:pack.source_date,name:pack.name||'Local geography'};
   }
-  return {validate,elevation,fromOverpass,exposure,contains,inBox};
+  function snapshot(terrain,origin) {
+    const samples=[{...origin,elevation_m:terrain?.origin_elevation_m},...(terrain?.samples||[])].filter(p=>finite(p.latitude)&&finite(p.longitude)&&finite(p.elevation_m)).map(p=>({latitude:p.latitude,longitude:p.longitude,elevation_m:p.elevation_m}));
+    const base=terrain?.geography;
+    if(!samples.length&&!base?.features?.length&&!base?.elevation_grid&&base?.coverage_complete!==true)throw Error('No usable DEM or shoreline data was returned. '+(terrain?.warnings||[]).join(' '));
+    const dx=12000/(111195*Math.cos(origin.latitude*rad)),dy=12000/111195;
+    const pack={...(base||{type:'FeatureCollection',version:1,name:'DEM-only geography snapshot',bbox:[origin.longitude-dx,origin.latitude-dy,origin.longitude+dx,origin.latitude+dy],source:'No shoreline geometry available',source_date:new Date().toISOString(),coverage_complete:false,features:[]}),
+      elevation_samples:samples,elevation_samples_source:terrain?.elevation_source||'Source unavailable',snapshot_warnings:[...(terrain?.warnings||[])]};
+    return validate(pack);
+  }
+  return {validate,elevation,fromOverpass,exposure,contains,inBox,snapshot};
 })();
 globalThis.BrowserGeography=BrowserGeography;
 if(typeof module!=='undefined')module.exports=BrowserGeography;
@@ -545,6 +564,33 @@ const ForecastReasoning = (() => {
     return {known:samples.length>0,obstacles,max_relief:relief,high,geography,
       wake:(valid(relief)&&relief>=30)||obstacles.length>0};
   }
+  function venueEffects(terrain,hours) {
+    const notes=[],hs=sort(hours||[]).filter(h=>valid(h.wind_direction_10m));
+    const samples=(terrain?.samples||[]).filter(p=>valid(p.elevation_m));
+    if(samples.length)notes.push(`DEM: ${samples.length} valid terrain samples; ${terrain.elevation_source||'source not recorded'}. ${valid(terrain.origin_elevation_m)?`Course elevation is approximately ${terrain.origin_elevation_m.toFixed(0)} m.`:'Course elevation is missing, so terrain height relative to the course is uncertain.'}`);
+    else notes.push('DEM heights unavailable: no terrain shelter assessment can be made from elevation data for this report.');
+    const selected=[hs[0],hs[Math.floor(hs.length/2)],hs.at(-1)].filter((h,i,a)=>h&&a.indexOf(h)===i);
+    for(const h of selected) {
+      const e=terrainAt(terrain,h.wind_direction_10m),prefix=`${stamp(h).replace('T',' ')} local, wind from ${Math.round(h.wind_direction_10m)} degrees`;
+      if(e.high) {
+        const rise=valid(e.max_relief)?`, about ${e.max_relief.toFixed(0)} m above the course`:'';
+        notes.push(`${prefix}: the highest sampled upwind elevation is ${e.high.elevation_m.toFixed(0)} m${rise}, ${e.high.distance_nm.toFixed(1)} nm away at ${e.high.bearing_deg.toFixed(0)} degrees. ${e.max_relief>=30?'This rise can shelter the course and generate a turbulent wake; the sampled heights do not quantify a wind-speed reduction.':'No substantial upwind rise is resolved at these sample positions; small banks and terrain between samples can still be missed.'}`);
+      }
+      if(e.obstacles.length)notes.push(`${prefix}: upwind mapped obstacles include ${e.obstacles.slice(0,4).map(f=>f.name?`${f.name} (${f.kind})`:f.kind).join(', ')}. Air crossing these areas can be slowed and stirred; exposure can vary across the course.`);
+      const g=e.geography;
+      if(g?.start_surface==='land')notes.push(`${prefix}: the course centre falls on mapped land. Check the course point and shoreline dataset; it cannot support a marine wind-recovery adjustment.`);
+      if(g?.complete)notes.push(`${prefix}: mapped uninterrupted water fetch is ${(g.fetch_min_m/1852).toFixed(2)} to ${(g.fetch_max_m/1852).toFixed(2)} nm across five upwind rays (6 nm scan limit). A shorter run over water leaves less distance for wind to recover after crossing land.`);
+      else if(valid(g?.mapped_shore_min_m))notes.push(`${prefix}: a mapped shoreline intersects an upwind ray within ${(g.mapped_shore_min_m/1852).toFixed(2)} nm. Coverage is incomplete, so this is not verified unobstructed water fetch.`);
+    }
+    if(hs.length>1&&Math.abs(turn(hs[0].wind_direction_10m,hs.at(-1).wind_direction_10m))>=20)notes.push('The wind direction changes appreciably through the forecast window, placing different land upwind. Shelter, wakes and exposed patches can move as a result.');
+    if(!hs.length)notes.push('No valid hourly wind directions: the upwind terrain and obstacle sectors cannot be selected.');
+    if(terrain?.geography) {
+      const g=terrain.geography;
+      notes.push(`Mapped geography: ${g.name||'local snapshot'}; ${g.source}; dated ${g.source_date}. ${g.coverage_complete===true?'A complete water mask is declared within its extent.':'Coverage is incomplete; a missing obstacle or shore intersection does not prove open water.'}`);
+    } else notes.push('Shoreline, islands and vegetation geometry are unavailable. DEM heights can identify hills, but cannot determine water fetch or tree/building shelter.');
+    notes.push(...(terrain?.warnings||[]));
+    return [...new Set(notes)];
+  }
   function trends(profiles,hours) {
     const days=[...new Set(hours.map(h=>stamp(h).slice(0,10)))];
     return days.map(day=>{
@@ -614,7 +660,7 @@ const ForecastReasoning = (() => {
       if(exposure.obstacles.length)evidence.push(`Upwind mapped features: ${exposure.obstacles.slice(0,3).map(f=>f.name||f.kind).join(', ')}. ${exposure.geography?'Full footprints intersect the upwind rays.':'Centroid bearings approximate their exposure.'}`);
       if(exposure.geography) {
         const g=exposure.geography;
-        if(g.complete)evidence.push(`Mapped uninterrupted water fetch across five upwind rays: ${(g.fetch_min_m/1852).toFixed(2)}?${(g.fetch_max_m/1852).toFixed(2)} nm (scan limit 6 nm).`);
+        if(g.complete)evidence.push(`Mapped uninterrupted water fetch across five upwind rays: ${(g.fetch_min_m/1852).toFixed(2)} to ${(g.fetch_max_m/1852).toFixed(2)} nm (scan limit 6 nm).`);
         else if(valid(g.mapped_shore_min_m))evidence.push(`Nearest mapped upwind shoreline intersection: ${(g.mapped_shore_min_m/1852).toFixed(2)} nm; incomplete coverage means this is not verified clear-water fetch.`);
         if(g.start_surface==='land')blockers.push('The course centre is mapped on land. Check the course coordinates or shoreline data; no recovery uplift is made.');
         evidence.push(`Geography: ${g.name}; ${g.source}; snapshot ${g.source_date}.`);
@@ -689,7 +735,7 @@ const ForecastReasoning = (() => {
     const details=result.rows.map(r=>`<details><summary>${escape(r.time.replace('T',' '))} — evidence and constraints</summary>${list(r.evidence)}${r.blockers.length?'<strong>Constraints</strong>'+list(r.blockers):''}</details>`).join('');
     return `<section class="panel reasoning-section"><h2>Interpreted sailing forecast</h2>${result.narrative?storyEngine().render(result.narrative,escape):""}<details class="technical-forecast"><summary>Forecast numbers and calculation details</summary><p><strong>${escape(result.summary)}</strong></p><p class="map-caption">${escape(result.method)}</p>${result.reference?`<p>Reference: ${escape(result.reference.label||'Exposed reference')} at ${result.reference.latitude.toFixed(4)}, ${result.reference.longitude.toFixed(4)} (${escape(result.reference.model)}); exposure ${result.reference.confirmed_exposed?'confirmed by user':'unconfirmed'}.</p>`:''}<table><thead><tr><th>Local time</th><th>Model mean kt</th><th>Working mean range kt</th><th>Local model gust kt</th><th>Planning gust bound kt</th><th>Interpretation confidence</th></tr></thead><tbody>${hourly}</tbody></table><p class="map-caption">The gust bound uses local model gusts and, only for a supported exposed-water scenario, reference model gusts. It is not a guaranteed peak. Original model values are retained above.</p>${trends}${result.tactics?.length?'<h3>Sailing implications</h3>'+list(result.tactics):''}<h3>Hourly reasoning</h3>${details}<h3>Data limitations</h3>${list(result.limitations)}<p class="map-caption">Terrain: local elevation grid when supplied, otherwise Copernicus DEM GLO-90 via Open-Meteo. Full shoreline and obstacle geometry: imported venue pack or ? OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright). Land-cover classes indicate possible roughness, not measured roughness length. Neither source resolves a turbulent wake simulation.</p></details></section>`;
   }
-  return {analyze,render,profileState,terrainAt,terrainPoints,destination,geometry,nearby,stamp};
+  return {analyze,render,profileState,terrainAt,venueEffects,terrainPoints,destination,geometry,nearby,stamp};
 })();
 globalThis.ForecastReasoning = ForecastReasoning;
 if(typeof module!=='undefined')module.exports=ForecastReasoning;
@@ -886,12 +932,36 @@ document.querySelector('#geography-clear').addEventListener('click',()=>{
   document.querySelector('#geography-file').value='';
   geographyStatus.textContent='Imported geography cleared; using automatic terrain and OSM geometry.';
 });
-document.querySelector('#geography-export').addEventListener('click',()=>{
-  const pack=globalThis.activeGeographyPack||globalThis.lastGeographyPack;
-  if(!pack){geographyStatus.textContent='Generate a forecast or import a geography pack first.';return;}
-  const url=URL.createObjectURL(new Blob([JSON.stringify(pack)],{type:'application/json'}));
-  const link=document.createElement('a');link.href=url;link.download='sailing-geography.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-});
+let geographyDownloadUrl=null;
+document.querySelector('#geography-export').addEventListener('click',downloadGeographySnapshot);
+async function downloadGeographySnapshot() {
+  const button=document.querySelector('#geography-export'),link=document.querySelector('#geography-download-link');
+  const notify=text=>{geographyStatus.textContent=text;statusEl.textContent=text;};
+  button.disabled=true;link.hidden=true;
+  try {
+    const courseLat=courseLatitude.value.trim(),courseLon=courseLongitude.value.trim();
+    if(Boolean(courseLat)!==Boolean(courseLon))throw Error('Enter both course coordinates, or leave both blank.');
+    const lat=courseLat||venueLatitude.value.trim(),lon=courseLon||venueLongitude.value.trim();
+    if(!lat||!lon||!Number.isFinite(Number(lat))||!Number.isFinite(Number(lon))||Math.abs(Number(lat))>85||Math.abs(Number(lon))>180)throw Error('Select a valid course or venue on the map first.');
+    const location={latitude:Number(lat),longitude:Number(lon)};
+    let terrain=globalThis.lastTerrainResult;
+    if(!terrain?.location||Math.abs(terrain.location.latitude-location.latitude)>1e-5||Math.abs(terrain.location.longitude-location.longitude)>1e-5) {
+      notify('Fetching terrain and shoreline for the snapshot...');
+      terrain=await fetchReasoningTerrain(location,document.querySelector('#course-water').checked);
+    }
+    const pack=globalThis.BrowserGeography.snapshot(terrain,location);
+    if(geographyDownloadUrl)URL.revokeObjectURL(geographyDownloadUrl);
+    geographyDownloadUrl=URL.createObjectURL(new Blob([JSON.stringify(pack)],{type:'application/json'}));
+    link.href=geographyDownloadUrl;link.hidden=false;
+    const samples=pack.elevation_samples.length,shapes=pack.features.length;
+    notify(`Snapshot ready: ${samples} DEM samples and ${shapes} mapped shapes. ${shapes?'':'Shoreline data unavailable; DEM-only snapshot. '}If the download did not start, use the Save geography snapshot link.`);
+    // Keep an attached, visible link and the object URL alive for browsers that
+    // require another user gesture after an asynchronous fetch.
+    link.click();
+  } catch(error) {notify(`Snapshot not downloaded: ${error.message}`);}
+  finally {button.disabled=false;}
+}
+
 function renderGeographyPack(pack) {
   if(state.geographyLayer)state.geographyLayer.remove();
   state.geographyLayer=L.geoJSON(pack,{style:f=>({color:f.properties.kind==='water'?'#287eaf':f.properties.kind==='woodland'?'#468b42':'#956c37',weight:1,fillOpacity:0.12})}).addTo(map);
@@ -1161,7 +1231,12 @@ async function fetchReasoningTerrain(location, waterConfirmed=false) {
     const elevations=requests[0].value.elevation||[];
     result.origin_elevation_m=Number.isFinite(localElevations[0])?localElevations[0]:(Number.isFinite(elevations[0])?elevations[0]:null);
     result.samples=points.slice(1).map((p,i)=>({...p,elevation_m:Number.isFinite(localElevations[i+1])?localElevations[i+1]:(Number.isFinite(elevations[i+1])?elevations[i+1]:null)}));
-  } else result.warnings.push('Terrain elevation service unavailable; only local grid coverage can be used.');
+  } else {
+    result.origin_elevation_m=Number.isFinite(localElevations[0])?localElevations[0]:null;
+    result.samples=points.slice(1).map((p,i)=>({...p,elevation_m:localElevations[i+1]}));
+    result.warnings.push(`Terrain elevation service unavailable (${requests[0].reason?.message||'request failed'}); only local terrain coverage can be used.`);
+  }
+  if(local?.elevation_samples?.length&&!local.elevation_grid)result.elevation_source=local.elevation_samples_source+' (saved sample positions; unsampled terrain is unknown)';
   if(local?.elevation_grid) {
     result.elevation_source=local.elevation_grid.source+(localElevations.every(Number.isFinite)?'':' (partial coverage; GLO-90 fallback where available)');
     const origin=geo.elevation(local,[location.longitude,location.latitude]);if(Number.isFinite(origin))result.origin_elevation_m=origin;
@@ -1172,11 +1247,12 @@ async function fetchReasoningTerrain(location, waterConfirmed=false) {
   }
   if(requests[1].status==='fulfilled') {
     result.geography=requests[1].value;
+    if(!result.geography.features.length&&result.geography.coverage_complete!==true)result.warnings.push('No shoreline or obstacle shapes in this snapshot; only available DEM heights can inform Venue Effects.');
     // This flag means usable footprints, never a complete map or verified open fetch.
     result.features_available=result.geography.features.some(f=>['island','woodland','built-up roughness'].includes(f.properties.kind));
     globalThis.lastGeographyPack=result.geography;
     if(!result.geography.coverage_complete)result.warnings.push('Shoreline/land-cover coverage is not certified complete. Mapped shore distances are provisional, not verified unobstructed fetch.');
-  } else result.warnings.push('Full shoreline and obstacle geometry unavailable; shelter and water fetch remain unresolved.');
+  } else result.warnings.push(`Full shoreline and obstacle geometry unavailable (${requests[1].reason?.message||'request failed'}); shelter and water fetch remain unresolved.`);
   if(result.samples.some(p=>p.elevation_m!=null)&&result.geography)reasoningTerrainCache.set(key,result);
   globalThis.lastTerrainResult=result;
   return result;
@@ -1216,7 +1292,9 @@ async function addForecastReasoning(payload, result) {
   const reasoning=engine.analyze({...context,profiles,terrain,reference,warnings,water_override:Number.isFinite(payload.water_temperature_c)});
   const centre=payload.race_area||payload.venue;
   const briefing=engine.render(reasoning,escapeHtml).replace('<h2>Interpreted sailing forecast</h2>',`<h2>Interpreted sailing forecast</h2><p class="map-caption">Course centre: ${centre.latitude.toFixed(4)}, ${centre.longitude.toFixed(4)}. Terrain source: ${escapeHtml(terrain?.elevation_source||'unavailable')}.</p>`);
-  let html=result.html;
+  const venueNotes=engine.venueEffects(terrain,context.hours||[]);
+  const venueAnalysis='<div class="browser-venue-effects"><h3>Terrain and geography assessment</h3><ul>'+venueNotes.map(note=>`<li>${escapeHtml(note)}</li>`).join('')+'</ul></div>';
+  let html=result.html.replace(/<h2>Venue Effects<\/h2>/,'<h2>Venue Effects</h2>'+venueAnalysis);
   // Keep the original model report visible first, followed by the sounding
   // plots and interpreted briefing. Report sections do not nest sections.
   let plots='';
@@ -1925,8 +2003,7 @@ function seaBreezePotential(hours) {
 function localEffects(raceArea) {
   return [
     `Race area: ${raceArea.name}, centered near ${raceArea.latitude.toFixed(3)}, ${raceArea.longitude.toFixed(3)}, radius about ${Number(raceArea.radius_nm).toFixed(1).replace(/\.0$/, "")} nm.`,
-    "The interpreted briefing samples upwind DEM heights and mapped roughness in the browser when those services are available.",
-    "Treat local-effect notes as provisional and refine with observations, shoreline geometry and course location.",
+    "Local exposure varies with wind direction. The terrain and geography assessment in this section reports the available evidence and missing coverage.",
   ];
 }
 

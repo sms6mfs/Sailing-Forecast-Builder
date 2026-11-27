@@ -11,7 +11,7 @@ const profile={key:'2026-11-27T12:00',model_name:'ukmo_uk_deterministic_2km',wat
   {pressure_hpa:950,temperature_c:8,relative_humidity_pct:80,wind_speed_kt:40,wind_direction_deg:210,geopotential_height_m:500},
 ]};
 const payload={start_hour:11,end_hour:13,venue:{latitude:50.703,longitude:-1.9765,timezone:'auto'},date:'2026-11-27',forecast_days:1,water_temperature_c:11.5,reference:{latitude:50.6,longitude:-1.98,confirmed_exposed:true}};
-function result(){return {html:'<!doctype html><html><head></head><body><header>Baseline</header><p>Model 18 kt</p><section class="panel profile-section"><svg>chart-marker</svg><details><summary>Cloud-base calculations</summary>calculated values</details></section><footer>Sources</footer></body></html>',reasoning_context:{model:'ukmo_uk_deterministic_2km',hours:[{...base}],profiles:[structuredClone(profile)],model_runs:[]}};}
+function result(){return {html:'<!doctype html><html><head></head><body><header>Baseline</header><p>Model 18 kt</p><div class="panel"><h2>Venue Effects</h2><ul><li>Original venue note</li></ul></div><section class="panel profile-section"><svg>chart-marker</svg><details><summary>Cloud-base calculations</summary>calculated values</details></section><footer>Sources</footer></body></html>',reasoning_context:{model:'ukmo_uk_deterministic_2km',hours:[{...base}],profiles:[structuredClone(profile)],model_runs:[]}};}
 async function run(failServices=false,localPack=null) {
   const urls=[];
   const ctx={activeGeographyPack:localPack,BrowserGeography,Sounding,ForecastStory,ForecastReasoning,AbortController,URLSearchParams,setTimeout,clearTimeout,Number,
@@ -34,6 +34,10 @@ async function run(failServices=false,localPack=null) {
   assert.ok(out.html.indexOf('chart-marker')<out.html.indexOf('Interpreted sailing forecast'));
   assert.ok(out.html.indexOf('Interpreted sailing forecast')<out.html.indexOf('<footer'));
   assert.ok(!out.html.includes('<details class="baseline-forecast">'));
+  assert.match(out.html,/<h2>Venue Effects<\/h2><div class="browser-venue-effects">/);
+  assert.match(out.html,/Original venue note/);
+  assert.ok(out.html.indexOf('Terrain and geography assessment')<out.html.indexOf('chart-marker'));
+  if(failServices)assert.match(out.html,/DEM heights unavailable/);else assert.match(out.html,/highest sampled upwind elevation/);
   assert.match(out.html,/What this sounding means/);
   assert.match(out.html,/Reading the Skew-T: what the lines mean/);
   if(failServices){assert.equal(out.reasoning.rows[0].uplift,0);assert.ok(out.reasoning.limitations.length>=2);}

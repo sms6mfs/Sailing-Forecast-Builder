@@ -115,8 +115,9 @@
             <label>Map clicks move<select id="map-click-target"><option value="venue">Venue</option><option value="course">Course centre</option></select></label>
             <label><input id="course-water" name="course_water" type="checkbox"> I confirm the course centre is on water (for provisional mapped-shore distances)</label>
             <label>Local geography pack (optional JSON)<input id="geography-file" type="file" accept=".json,.geojson,application/json"></label>
-            <p id="geography-status" class="status">Automatic terrain and full OSM geometry scan; local packs take priority inside their coverage.</p>
+            <p id="geography-status" class="status" role="status" aria-live="polite">Automatic terrain and full OSM geometry scan; local packs take priority inside their coverage.</p>
             <button id="geography-export" type="button">Download geography snapshot</button>
+            <a id="geography-download-link" hidden download="sailing-geography.json">Save geography snapshot</a>
             <button id="geography-clear" type="button">Clear imported geography</button>
           </fieldset>
           <label>
@@ -169,6 +170,6 @@
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="./app.js?v=20261127-browser-geography"></script>
+  <script src="./app.js?v=20261127-geography-download-effects"></script>
 </body>
 </html>

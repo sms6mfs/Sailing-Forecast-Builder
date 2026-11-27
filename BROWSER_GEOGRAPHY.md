@@ -18,9 +18,9 @@ The browser implementation now includes:
 ## Using the browser controls
 
 1. Set the venue, then the course centre if it differs. The radius remains the map area; exposure calculations currently use the centre, not the whole course polygon.
-2. Generate a report for an automatic elevation/full-geometry scan. In **Course location and geography**, download the geometry snapshot to reuse it later. This snapshot contains the returned vector geometry, not a newly downloaded high-resolution DEM.
+2. Generate a report for an automatic elevation/full-geometry scan, or click **Download geography snapshot** to fetch the selected course directly. In **Course location and geography**, download the snapshot to reuse it later. A visible **Save geography snapshot** link remains available if the automatic browser download does not start. The snapshot includes returned vector geometry and available DEM sample positions/heights. If mapping fails but elevation succeeds, a DEM-only snapshot can still be saved. These sparse samples are not a new high-resolution terrain grid.
 3. Import a local pack to avoid live Overpass calls. The browser validates coordinate ranges, closed rings, supported feature kinds, size limits, terrain-grid dimensions and source metadata. It accepts up to 20 MB; browser storage may be smaller, in which case the pack remains available for that session.
-4. Check the source and coverage warnings in the report. No high-resolution Poole LiDAR dataset is bundled yet. Both public Overpass endpoints tried during implementation timed out; local files are the dependable route when those services are unavailable.
+4. Check the source and coverage warnings in the report. Venue Effects now displays the actual upwind DEM and mapped obstacle assessment, with missing sources stated there. No high-resolution Poole LiDAR dataset is bundled yet. Both public Overpass endpoints tried during implementation timed out; local files are the dependable route when those services are unavailable.
 
 ## Local pack format
 
@@ -77,3 +77,5 @@ Direct third-party raster/tile access needs working CORS, appropriate range resp
 A compact static venue pack is the recommended first route. Live Overpass remains useful for discovery but is an unreliable dependency for every forecast, and centre-only results should not be promoted into fetch calculations. Full global browser raster analysis is possible, but adds bandwidth, decoding and service availability concerns without first solving the course-location issue.
 
 The course centre, pack import/storage/export, terrain-grid sampling, full-geometry rays and report integration are implemented. Course polygons, raw GeoTIFF decoding, an automatic venue catalogue and a verified high-resolution Poole dataset remain future work.
+
+Snapshots can also contain `elevation_samples`, an array of `{latitude, longitude, elevation_m}` objects, plus `elevation_samples_source`. Imported sample heights are reused only at their recorded positions (within about 2 m); the app does not interpolate sparse rays into a continuous terrain surface. Moving the course still requires new samples or a suitable terrain grid. Partial data and service warnings remain visible in Venue Effects.
