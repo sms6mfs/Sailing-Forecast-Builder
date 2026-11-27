@@ -120,6 +120,16 @@
             </select>
           </label>
           <fieldset>
+            <legend>Local forecast reasoning</legend>
+            <p class="status">Optional: compare an exposed offshore point against the sailing area. Coordinates must describe a genuinely exposed reference; no fixed harbour correction is assumed.</p>
+            <div class="row">
+              <label>Exposed reference latitude<input name="reference_latitude" type="number" min="-90" max="90" step="0.0001"></label>
+              <label>Exposed reference longitude<input name="reference_longitude" type="number" min="-180" max="180" step="0.0001"></label>
+            </div>
+            <label><input name="reference_exposed" type="checkbox"> I confirm this reference has exposed over-water fetch</label>
+            <label>Measured water temperature C (optional)<input name="water_temperature_c" type="number" min="-2" max="40" step="0.1" placeholder="Otherwise use model sea temperature"></label>
+          </fieldset>
+          <fieldset>
             <legend>Comparison models</legend>
             <div id="compare-models" class="check-grid"></div>
           </fieldset>
@@ -145,6 +155,6 @@
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="./app.js?v=20261127-bundled-sounding"></script>
+  <script src="./app.js?v=20261127-reasoning"></script>
 </body>
 </html>

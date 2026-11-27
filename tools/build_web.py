@@ -12,7 +12,7 @@ END = "// END GENERATED SOUNDING ENGINE\n"
 
 
 def main():
-    source = (ROOT / "web/sounding.js").read_text(encoding="utf-8").rstrip()
+    source = "\n\n".join((ROOT / name).read_text(encoding="utf-8").rstrip() for name in ("web/sounding.js", "web/reasoning.js"))
     app_path = ROOT / "web/app.js"
     app = app_path.read_text(encoding="utf-8")
     if app.startswith(START):

@@ -65,6 +65,10 @@ class ForecastHour:
     wave_period: float | None = None
     ocean_current_velocity: float | None = None
     ocean_current_direction: float | None = None
+    precipitation: float | None = None
+    grid_latitude: float | None = None
+    grid_longitude: float | None = None
+    grid_timezone: str | None = None
 
 
 @dataclass(frozen=True)

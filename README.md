@@ -23,9 +23,9 @@ http://127.0.0.1:8008
 This branch can be published from the `web/` folder by configuring GitHub Pages
 to deploy from the branch root folder that contains `index.html`, or by copying
 the `web/` contents to a Pages publishing root. The static build fetches
-Open-Meteo directly from the browser, so no Python server is required. Python-only
-terrain, OSM cache, local file output, PDF export, and report verification remain
-features of the full local/server build.
+Open-Meteo directly from the browser, so no Python server is required. The browser also samples terrain and OSM roughness for the interpreted briefing.
+Persistent Python caches, local file output, PDF export, and report verification
+remain features of the full local/server build.
 
 Live Open-Meteo forecast:
 
@@ -297,3 +297,51 @@ script is also supported by the bundled engine.
 
 When changing `web/sounding.js`, regenerate the embedded copy with
 `python tools/build_web.py`. Verify it with `python tools/build_web.py --check`.
+
+## Evidence-led forecast reasoning (web interface)
+
+The GitHub Pages and local web UI now put an **Interpreted sailing forecast**
+ahead of the model baseline. The same JavaScript engine runs in both paths; the
+local endpoint supplies its raw forecast/sounding context. No external AI service
+or secret key is required. Standalone Python CLI text/HTML output retains the
+model/sounding briefing; the added interpreted layer runs in the web interface.
+
+The briefing compares same-day sounding evolution with surface pressure, wind
+and precipitation tendencies. It identifies weakening resolved inversions, CCL
+changes and upper-level drying. A possible frontal approach needs a pressure
+fall of at least 1.5 hPa per three hours plus a surface wind turn of 25 degrees
+or a precipitation increase of 0.2 mm/h. These are transparent heuristic flags,
+not a front detection model; upper drying alone cannot trigger the front flag.
+
+The browser requests 81 elevations (origin plus 16 bearings at 0.5/1/2/4/6 nm)
+from the Copernicus GLO-90 DEM via Open-Meteo, and approximate island, woodland
+and built-up feature centres from OpenStreetMap/Overpass. It compares these with
+the wind-from direction in a +/-35 degree cone. Missing services produce explicit
+limitations rather than a false assertion of clear fetch. This is not a resolved
+wake simulation and does not measure recovery fetch or represent every obstacle.
+
+Under **Local forecast reasoning**, optionally enter a genuinely exposed
+reference location 1?50 km away and confirm its exposure. The reference uses the
+same model, valid time, timezone and wind units as the local forecast. A measured
+water-temperature override is also available; otherwise model sea temperature is
+used and may be unrepresentative of a shallow harbour.
+
+A conditional wind-recovery scenario needs all of: a distinct verified model
+cell; reference wind at least 3 kt stronger and within 30 degrees of local flow;
+a sounding from the same model within 90 minutes; at least 5 kt of low-level
+momentum surplus; a resolved layer Ri below 0.25; no resolved inversion >=1 C;
+air-minus-water <=1.5 C; terrain coverage; and no model speed disagreement >6 kt.
+The scenario adds 25?50% of the reference deficit to the working range's upper
+bound, capped at 4 kt and 25% of the aloft surplus. Mapped shelter or missing OSM
+features reduces recovery to 25%. These coefficients are **uncalibrated**; this
+is a planning scenario with low confidence, not a trained correction. The model
+baseline remains inside the range. The gust bound uses the modelled local and,
+only for an accepted scenario, reference gusts. No gust magnitude is inferred
+from CCL alone. All adjustment evidence and blocking conditions are shown hourly.
+
+After editing either `web/sounding.js` or `web/reasoning.js`, run
+`python tools/build_web.py`. Deploy the rebuilt `web/app.js` and updated
+`web/index.html` with the existing site assets. Both engines are embedded, so the
+static deployment does not need extra script requests. Test the reasoning with
+`node tests/test_reasoning.js` and `node tests/test_reasoning_integration.js`; run `python -m unittest discover -s tests -v`
+for integration and sounding checks. `reports/reasoning_demo.html` is synthetic.

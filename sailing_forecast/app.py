@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import replace
+from dataclasses import replace, asdict
 
 from sailing_forecast.analysis import analyze_forecast
 from sailing_forecast.model_catalog import AUTO_PRIMARY_MODEL, HIGHEST_RESOLUTION_MODEL_ORDER
@@ -475,10 +475,23 @@ def build_custom_forecast_result(
     )
     return {
         "html": render_forecast_html(forecast),
+        "reasoning_context": reasoning_context(forecast),
         "wind_maps": wind_maps_payload(forecast.area_maps),
         "area_map_mode": forecast.area_map_mode,
         "area_grid_size": normalize_area_grid_size(area_grid_size, forecast.race_area.radius_nm if forecast.race_area else None),
         "forecast_days": normalize_forecast_days(forecast_days),
+    }
+
+
+def reasoning_context(forecast: SailingForecast) -> dict:
+    """Inputs for the same browser reasoning engine used on GitHub Pages."""
+    def hour_data(hour):
+        return dict(asdict(hour), time=hour.time.isoformat(timespec="minutes"), time_text=hour.time.isoformat(timespec="minutes"))
+    return {
+        "model": forecast.model_name,
+        "hours": [hour_data(h) for h in forecast.source_hours],
+        "profiles": [dict(asdict(p), key=p.time_label.replace(" ", "T", 1)[:16]) for p in forecast.profiles],
+        "model_runs": [{"name": run.name, "hours": [hour_data(h) for h in run.hours]} for run in forecast.model_runs],
     }
 
 

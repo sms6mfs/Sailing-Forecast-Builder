@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import math
+from dataclasses import replace
 from datetime import datetime, timedelta
 from urllib.parse import urlencode
 from urllib.error import HTTPError
@@ -14,6 +15,7 @@ from sailing_forecast.weather_math import angular_difference, circular_mean, rou
 
 
 WEATHER_HOURLY = (
+    "precipitation",
     "temperature_2m",
     "pressure_msl",
     "cloud_cover",
@@ -94,7 +96,7 @@ class OpenMeteoClient:
         except Exception:
             marine = None
 
-        return _merge_hourly(weather["hourly"], None if marine is None else marine.get("hourly"))
+        return [replace(hour, grid_latitude=weather.get("latitude"), grid_longitude=weather.get("longitude"), grid_timezone=weather.get("timezone")) for hour in _merge_hourly(weather["hourly"], None if marine is None else marine.get("hourly"))]
 
     def _profile_weather(self, latitude, longitude, timezone, forecast_date, model, forecast_days=1):
         hourly_variables = ["surface_pressure", "temperature_2m", "relative_humidity_2m", "wind_speed_10m", "wind_direction_10m"]
@@ -380,11 +382,14 @@ def _merge_hourly(weather: dict, marine: dict | None) -> list[ForecastHour]:
 
     hours: list[ForecastHour] = []
     for index, time_text in enumerate(weather["time"]):
+        if _value(weather, "wind_speed_10m", index) is None or _value(weather, "wind_direction_10m", index) is None:
+            continue
         marine_index = marine_by_time.get(time_text)
         hours.append(
             ForecastHour(
                 time=datetime.fromisoformat(time_text),
                 temperature_2m=_value(weather, "temperature_2m", index),
+                precipitation=_value(weather, "precipitation", index),
                 sea_level_pressure=_value(weather, "pressure_msl", index),
                 cloud_cover=_value(weather, "cloud_cover", index),
                 cloud_cover_low=_value(weather, "cloud_cover_low", index),

@@ -450,7 +450,7 @@ def render_forecast_html(forecast: SailingForecast) -> str:
 
       <section class="brief">
         <div class="band">
-          <h2>Executive Brief</h2>
+          <h2>Model baseline brief</h2>
           <p>{escape(forecast.executive_summary)}</p>
         </div>
         <div class="panel">
