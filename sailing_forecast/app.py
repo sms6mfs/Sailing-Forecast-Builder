@@ -17,6 +17,16 @@ AREA_MAP_HOURS = [11, 13, 15, 17]
 PRESSURE_LEVEL_WIND_MODEL = "ecmwf_ifs025"
 BOUNDARY_LAYER_MODEL = "gfs_seamless"
 PROFILE_MODEL = "ecmwf_ifs025"
+PROFILE_MODELS = (PROFILE_MODEL, "ukmo_uk_deterministic_2km", "ukmo_global_deterministic_10km", "ukmo_seamless")
+
+
+def resolve_profile_model(requested: str, primary: str) -> str:
+    if requested == "auto":
+        return primary if primary.startswith("ukmo_") else PROFILE_MODEL
+    if requested not in PROFILE_MODELS:
+        raise ValueError("Unsupported sounding model")
+    return requested
+
 DEFAULT_AREA_GRID_SIZE = 15
 AUTO_AREA_GRID_SIZE = "auto"
 BASE_AREA_GRID_RADIUS_NM = 2.0
@@ -36,6 +46,7 @@ def build_forecast(
     area_map_mode: str = "barbs",
     area_grid_size: int | str = AUTO_AREA_GRID_SIZE,
     forecast_days: int = DEFAULT_FORECAST_DAYS,
+    profile_model: str = "auto",
 ) -> SailingForecast:
     if venue_key not in VENUES:
         raise ValueError("Unknown saved venue. Use a custom venue with latitude and longitude.")
@@ -52,6 +63,7 @@ def build_forecast(
         area_map_mode=area_map_mode,
         area_grid_size=area_grid_size,
         forecast_days=forecast_days,
+        profile_model=profile_model,
     )
 
 
@@ -67,6 +79,7 @@ def build_forecast_for_venue(
     area_map_mode: str = "barbs",
     area_grid_size: int | str = AUTO_AREA_GRID_SIZE,
     forecast_days: int = DEFAULT_FORECAST_DAYS,
+    profile_model: str = "auto",
 ) -> SailingForecast:
     race_area = find_race_area(venue.race_areas, race_area_name)
     client = OpenMeteoClient()
@@ -132,15 +145,25 @@ def build_forecast_for_venue(
         model_summaries.append(boundary_layer_note)
     if area_map_note:
         model_summaries.append(area_map_note)
-    profile, profile_note = fetch_profile(
-        client=client,
-        venue=venue,
-        race_area=race_area,
-        forecast_date=forecast_date,
-        target_hour=round((start_hour + end_hour) / 2),
-    )
-    if profile_note:
-        model_summaries.append(profile_note)
+    selected_profile_model = resolve_profile_model(profile_model, resolved_model)
+    profiles = []
+    profile = None
+    target_hour = round((start_hour + end_hour) / 2)
+    try:
+        profiles = client.fetch_profiles(
+            latitude=race_area.latitude if race_area else venue.latitude,
+            longitude=race_area.longitude if race_area else venue.longitude,
+            timezone=venue.timezone, forecast_date=forecast_date,
+            model=selected_profile_model, forecast_days=normalized_forecast_days,
+            target_hours=tuple(sorted({9,12,15,17,target_hour})),
+        )
+        water_by_time = {h.time.strftime("%Y-%m-%d %H:%M local"):h.sea_surface_temperature for h in hours}
+        profiles = [replace(p,water_temperature_c=water_by_time.get(p.time_label)) for p in profiles]
+        profile = next((p for p in profiles if p.time_label == f"{forecast_date} {target_hour:02d}:00 local"), None)
+        if profile is None:
+            model_summaries.append(f"{selected_profile_model} midpoint sounding unavailable; UKV has about a two-day range. Available evolution snapshots are retained.")
+    except Exception as exc:
+        model_summaries.append(f"{selected_profile_model} soundings unavailable ({exc}).")
     geography_profile = build_geography_profile(venue, race_area)
     return analyze_forecast(
         venue=venue,
@@ -159,6 +182,7 @@ def build_forecast_for_venue(
         area_map_mode=normalize_area_map_mode(area_map_mode),
         geography_profile=geography_profile,
         profile=profile,
+        profiles=profiles,
     )
 
 
@@ -283,6 +307,7 @@ def fetch_profile(
     race_area: RaceArea | None,
     forecast_date: str,
     target_hour: int,
+    model: str = PROFILE_MODEL,
 ) -> tuple[ForecastProfile | None, str | None]:
     latitude = race_area.latitude if race_area else venue.latitude
     longitude = race_area.longitude if race_area else venue.longitude
@@ -293,12 +318,12 @@ def fetch_profile(
             timezone=venue.timezone,
             forecast_date=forecast_date,
             target_hour=target_hour,
-            model=PROFILE_MODEL,
+            model=model,
         )
     except Exception as exc:
-        return None, f"ECMWF profile unavailable for sounding chart ({exc})."
-    if not profile.levels:
-        return None, "ECMWF profile unavailable for sounding chart; no pressure-level values returned."
+        return None, f"{model} profile unavailable for sounding chart ({exc})."
+    if sum(level.temperature_c is not None for level in profile.levels) < 2:
+        return None, f"{model} sounding unavailable: fewer than two temperature levels. UKV has about a two-day range; choose UKMO Global or Seamless for longer forecasts."
     return profile, None
 
 
@@ -373,6 +398,7 @@ def build_custom_forecast_html(
     area_map_mode: str = "barbs",
     area_grid_size: int | str = AUTO_AREA_GRID_SIZE,
     forecast_days: int = DEFAULT_FORECAST_DAYS,
+    profile_model: str = "auto",
 ) -> str:
     venue = custom_venue(
         name=name,
@@ -393,6 +419,7 @@ def build_custom_forecast_html(
         area_map_mode=area_map_mode,
         area_grid_size=area_grid_size,
         forecast_days=forecast_days,
+        profile_model=profile_model,
     )
     return render_forecast_html(forecast)
 
@@ -412,6 +439,7 @@ def build_custom_forecast_result(
     area_map_mode: str = "barbs",
     area_grid_size: int | str = AUTO_AREA_GRID_SIZE,
     forecast_days: int = DEFAULT_FORECAST_DAYS,
+    profile_model: str = "auto",
 ) -> dict[str, object]:
     venue = custom_venue(
         name=name,
@@ -432,6 +460,7 @@ def build_custom_forecast_result(
         area_map_mode=area_map_mode,
         area_grid_size=area_grid_size,
         forecast_days=forecast_days,
+        profile_model=profile_model,
     )
     return {
         "html": render_forecast_html(forecast),
@@ -480,6 +509,7 @@ def build_custom_forecast_text(
     area_map_mode: str = "barbs",
     area_grid_size: int | str = AUTO_AREA_GRID_SIZE,
     forecast_days: int = DEFAULT_FORECAST_DAYS,
+    profile_model: str = "auto",
 ) -> str:
     venue = custom_venue(
         name=name,
@@ -500,6 +530,7 @@ def build_custom_forecast_text(
         area_map_mode=area_map_mode,
         area_grid_size=area_grid_size,
         forecast_days=forecast_days,
+        profile_model=profile_model,
     )
     return render_forecast_text(forecast)
 
@@ -516,6 +547,7 @@ def build_forecast_text(
     area_map_mode: str = "barbs",
     area_grid_size: int | str = AUTO_AREA_GRID_SIZE,
     forecast_days: int = DEFAULT_FORECAST_DAYS,
+    profile_model: str = "auto",
 ) -> str:
     forecast = build_forecast(
         venue_key=venue_key,
@@ -529,6 +561,7 @@ def build_forecast_text(
         area_map_mode=area_map_mode,
         area_grid_size=area_grid_size,
         forecast_days=forecast_days,
+        profile_model=profile_model,
     )
     return render_forecast_text(forecast)
 
@@ -545,6 +578,7 @@ def build_forecast_html(
     area_map_mode: str = "barbs",
     area_grid_size: int | str = AUTO_AREA_GRID_SIZE,
     forecast_days: int = DEFAULT_FORECAST_DAYS,
+    profile_model: str = "auto",
 ) -> str:
     forecast = build_forecast(
         venue_key=venue_key,
@@ -558,6 +592,7 @@ def build_forecast_html(
         area_map_mode=area_map_mode,
         area_grid_size=area_grid_size,
         forecast_days=forecast_days,
+        profile_model=profile_model,
     )
     return render_forecast_html(forecast)
 

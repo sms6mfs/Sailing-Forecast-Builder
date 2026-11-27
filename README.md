@@ -140,8 +140,23 @@ python main.py --help
 - If the selected high-resolution primary model does not provide 925 hPa winds,
   the report fills those pressure-level winds from ECMWF IFS 0.25 while keeping
   the selected model as the primary surface forecast.
-- ECMWF IFS point-sounding chart at the bottom of the HTML/PDF report, using
-  pressure-level temperature, relative humidity-derived dew point, and wind barbs.
+- ECMWF IFS Skew-T / log-P plot in HTML/PDF reports, with temperature, dew point,
+  wind barbs, dry/moist adiabats, mixing-ratio lines, lifted-parcel trace and LCL.
+  Profiles extend to 100 hPa. Surface pressure/temperature/humidity anchor the
+  parcel and exclude underground levels; missing surface data falls back to the
+  lowest valid model level. Browser reports offer hourly selection and SVG download.
+- Sounding interpretation adds approximate cloud-base guidance, resolved low-level
+  inversions and wind changes to the Meteorology briefing and beneath each plot.
+  This is deterministic analysis, not a ChatGPT/API call. Parcel ascent uses the
+  Bolton LCL approximation and liquid-water pseudoadiabats without entrainment.
+  Sparse pressure levels can miss thin layers; no CAPE/CIN or storm severity is
+  diagnosed. The Python report uses the race-window midpoint sounding; browser
+  reports retain hourly soundings across the requested days. Python reports also
+  include 09:00, 12:00, 15:00 and 17:00 evolution snapshots across the selected days,
+  fetched in one sounding request, plus the race-window midpoint plot.
+- Thermodynamic verification: `python -m unittest discover -s tests -v` (Node.js
+  is needed for the browser/Python parity check). Moist lapse is checked against
+  the [published MetPy example](https://unidata.github.io/MetPy/latest/api/generated/metpy.calc.moist_lapse.html).
 
 ## Terrain Data
 
@@ -185,25 +200,26 @@ Selectable Open-Meteo model IDs currently exposed in the UI:
 - `ecmwf_ifs025`
 - `ecmwf_aifs025_single`
 - `cma_grapes_global`
-- `bom_access_global`
 - `gfs_seamless`
 - `gfs_global`
+- `ncep_rrfs_north_america`
+- `ncep_rrfs_conus`
 - `gfs_hrrr`
 - `ncep_nbm_conus`
-- `ncep_nam_conus`
-- `gfs_graphcast025`
 - `ncep_aigfs025`
 - `ncep_hgefs025_ensemble_mean`
 - `jma_seamless`
 - `jma_msm`
 - `jma_gsm`
-- `kma_seamless`
-- `kma_ldps`
-- `kma_gdps`
 - `icon_seamless`
 - `icon_global`
 - `icon_eu`
 - `icon_d2`
+- `dwd_icon_global_native`
+- `dwd_aicon_global_native`
+- `dwd_icon_eu_native`
+- `dwd_icon_d2_native`
+- `dwd_icon_d2_ruc_native`
 - `gem_seamless`
 - `gem_global`
 - `gem_regional`
@@ -229,4 +245,45 @@ Selectable Open-Meteo model IDs currently exposed in the UI:
 - `meteoswiss_icon_ch1`
 - `meteoswiss_icon_ch2`
 - `geosphere_seamless`
-- `geosphere_arome_austria`
+- `geosphere_claef_austria`
+- `chmi_aladin_seamless`
+- `chmi_aladin_central_europe_2km`
+- `chmi_aladin_cz_1km`
+
+Catalogue reviewed on 27 November 2026 against the [Open-Meteo forecast documentation](https://open-meteo.com/en/docs). Discontinued BOM ACCESS, KMA, NAM and GeoSphere AROME models and the legacy GraphCast option have been removed. HRRR remains available while Open-Meteo transitions to RRFS; prefer RRFS for new forecasts. Legacy ICON IDs remain available alongside the native-grid models.
+
+## UKMO soundings and sailing diagnostics
+
+Choose **Skew-T sounding model** independently of the surface model. Options are
+ECMWF IFS 0.25, UKMO UKV 2 km, UKMO Global 10 km, and UKMO Seamless. Auto follows
+an explicitly resolved UKMO primary model and otherwise uses ECMWF. CLI example:
+
+```powershell
+python main.py --latitude 50.69 --longitude -1.98 --date 2026-11-27 --profile-model ukmo_uk_deterministic_2km --output-html reports/forecast.html
+```
+
+Use your saved venue key (`python main.py --help`) or coordinates as usual.
+UKV covers UK/Ireland and has about two days of forecast; Global supports longer
+lead times. Seamless combines UKV and Global, so changes across time may include
+changes in the source model. Missing profiles are reported, without relabelling
+an ECMWF fallback as UKMO. UKMO data and derived products carry
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); see the
+[Open-Meteo UKMO documentation](https://open-meteo.com/en/docs/ukmo-api).
+
+The sounding interpretation and evolution table include TCON/CCL, approximate
+LCL, sampled 500?300 hPa humidity, low-level inversions and vector wind changes.
+Where model marine data exists at the matching time, the air-minus-water
+comparison is a surface-stability proxy. Shallow harbour temperature can differ
+from the model sea temperature; no fixed historical water temperature is assumed.
+
+Richardson diagnostics use virtual potential temperature and vector wind shear
+across adjacent pressure levels below 2 km. These are **finite-layer estimates**,
+not resolved gradient Richardson numbers at 10, 50 or 100 m. Surface 2 m
+thermodynamics/10 m winds are excluded from this calculation because the fields
+are not co-located. Missing humidity/heights and zero shear leave Ri unavailable.
+Negative values suggest buoyant instability; 0?0.25 can favour shear instability,
+but these thresholds do not establish observed turbulence or gust magnitudes.
+
+No automatic harbour wind uplift, offshore retention factor, gust?shift
+correlation, rainfall change or craft suitability is inferred from CCL or Ri.
+Those require additional observations, terrain/fetch context or calibrated rules.

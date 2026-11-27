@@ -51,6 +51,10 @@ PROFILE_PRESSURE_LEVELS = (
     500,
     400,
     300,
+    250,
+    200,
+    150,
+    100,
 )
 AREA_POINT_BATCH_SIZE = 180
 
@@ -92,16 +96,8 @@ class OpenMeteoClient:
 
         return _merge_hourly(weather["hourly"], None if marine is None else marine.get("hourly"))
 
-    def fetch_profile(
-        self,
-        latitude: float,
-        longitude: float,
-        timezone: str,
-        forecast_date: str,
-        target_hour: int,
-        model: str,
-    ) -> ForecastProfile:
-        hourly_variables = []
+    def _profile_weather(self, latitude, longitude, timezone, forecast_date, model, forecast_days=1):
+        hourly_variables = ["surface_pressure", "temperature_2m", "relative_humidity_2m", "wind_speed_10m", "wind_direction_10m"]
         for level in PROFILE_PRESSURE_LEVELS:
             hourly_variables.extend(
                 (
@@ -117,14 +113,31 @@ class OpenMeteoClient:
             "longitude": longitude,
             "timezone": timezone,
             "start_date": forecast_date,
-            "end_date": forecast_date,
+            "end_date": forecast_end_date(forecast_date, forecast_days),
             "wind_speed_unit": "kn",
             "hourly": ",".join(hourly_variables),
             "models": model,
         }
-        weather = self._get_json("https://api.open-meteo.com/v1/forecast", params)
+        return self._get_json("https://api.open-meteo.com/v1/forecast", params)
+
+    def fetch_profile(self, latitude, longitude, timezone, forecast_date, target_hour, model) -> ForecastProfile:
+        weather = self._profile_weather(latitude, longitude, timezone, forecast_date, model)
+        index = closest_hour_index(weather["hourly"]["time"], target_hour)
+        return self._profile_at_index(weather, index, model, latitude, longitude)
+
+    def fetch_profiles(self, latitude, longitude, timezone, forecast_date, model, forecast_days=1, target_hours=(9,12,15,17)) -> list[ForecastProfile]:
+        weather = self._profile_weather(latitude, longitude, timezone, forecast_date, model, forecast_days)
+        profiles = []
+        for index, time_text in enumerate(weather["hourly"]["time"]):
+            if datetime.fromisoformat(time_text).hour not in target_hours:
+                continue
+            profile = self._profile_at_index(weather, index, model, latitude, longitude)
+            if sum(l.temperature_c is not None for l in profile.levels) >= 2:
+                profiles.append(profile)
+        return profiles
+
+    def _profile_at_index(self, weather, index, model, latitude, longitude) -> ForecastProfile:
         hourly = weather["hourly"]
-        index = closest_hour_index(hourly["time"], target_hour)
         levels = [
             ForecastProfileLevel(
                 pressure_hpa=level,
@@ -144,9 +157,21 @@ class OpenMeteoClient:
             or level.wind_speed_kt is not None
             or level.wind_direction_deg is not None
         ]
+        surface_pressure = _value(hourly, "surface_pressure", index)
+        if surface_pressure is not None:
+            levels = [level for level in levels if level.pressure_hpa < surface_pressure]
+            levels.insert(0, ForecastProfileLevel(
+                pressure_hpa=surface_pressure,
+                temperature_c=_value(hourly, "temperature_2m", index),
+                relative_humidity_pct=_value(hourly, "relative_humidity_2m", index),
+                wind_speed_kt=_value(hourly, "wind_speed_10m", index),
+                wind_direction_deg=_value(hourly, "wind_direction_10m", index),
+                geopotential_height_m=weather.get("elevation"),
+                is_surface=True,
+            ))
         return ForecastProfile(
             model_name=model,
-            time_label=datetime.fromisoformat(hourly["time"][index]).strftime("%H:%M local"),
+            time_label=datetime.fromisoformat(hourly["time"][index]).strftime("%Y-%m-%d %H:%M local"),
             latitude=latitude,
             longitude=longitude,
             levels=levels,

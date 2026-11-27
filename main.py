@@ -87,6 +87,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--host", default="127.0.0.1", help="Host for --serve.")
     parser.add_argument("--port", type=int, default=8000, help="Port for --serve.")
+    parser.add_argument("--profile-model", default="auto", choices=["auto", "ecmwf_ifs025", "ukmo_uk_deterministic_2km", "ukmo_global_deterministic_10km", "ukmo_seamless"], help="Skew-T source; auto follows a UKMO primary model, otherwise ECMWF.")
     return parser.parse_args()
 
 
@@ -129,6 +130,7 @@ def main() -> None:
                 area_map_mode=args.area_map_mode,
                 area_grid_size=args.area_grid_size,
                 forecast_days=args.forecast_days,
+                profile_model=args.profile_model,
             )
         else:
             if not args.venue:
@@ -145,6 +147,7 @@ def main() -> None:
                 area_map_mode=args.area_map_mode,
                 area_grid_size=args.area_grid_size,
                 forecast_days=args.forecast_days,
+                profile_model=args.profile_model,
             )
         if args.output_html:
             output_path = Path(args.output_html)
@@ -173,6 +176,7 @@ def main() -> None:
                 area_map_mode=args.area_map_mode,
                 area_grid_size=args.area_grid_size,
                 forecast_days=args.forecast_days,
+                profile_model=args.profile_model,
             )
     else:
         if not args.venue:
@@ -189,6 +193,7 @@ def main() -> None:
             area_map_mode=args.area_map_mode,
             area_grid_size=args.area_grid_size,
             forecast_days=args.forecast_days,
+            profile_model=args.profile_model,
         )
     print(text)
 

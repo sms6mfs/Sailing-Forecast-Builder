@@ -6,6 +6,7 @@ from urllib.parse import urlparse
 
 from sailing_forecast.models import AreaForecastMap, AreaForecastPoint, ForecastHour, ForecastProfile, ModelForecastRun, SailingForecast
 from sailing_forecast.weather_math import angular_difference
+from sailing_forecast.sounding import skewt_svg, sounding_notes, diagnostics
 
 
 def render_forecast_html(forecast: SailingForecast) -> str:
@@ -407,7 +408,7 @@ def render_forecast_html(forecast: SailingForecast) -> str:
         margin-bottom: 2px;
       }}
       .profile-section svg {{
-        max-height: 82mm;
+        max-height: 130mm;
       }}
       .forecast-map-section {{
         margin-bottom: 6px !important;
@@ -631,117 +632,53 @@ def render_model_section(forecast: SailingForecast) -> str:
 
 def render_profile_section(forecast: SailingForecast) -> str:
     if forecast.profile is None:
+        if forecast.profiles:
+            return '<section class="panel profile-section"><h2>Sounding evolution</h2>'+render_sounding_evolution(forecast.profiles)+'</section>'
         return ""
     return (
         '<section class="panel profile-section" style="margin-bottom: 18px; break-inside: avoid;">'
-        "<h2>ECMWF Point Sounding</h2>"
+        "<h2>Skew-T / Log-P</h2>"
+        f"{render_sounding_evolution(forecast.profiles)}"
         f"{profile_chart(forecast.profile)}"
-        '<div class="legend">'
+        "<h3>Sounding interpretation</h3><ul>"
+        + "".join(f"<li>{escape(note)}</li>" for note in sounding_notes(forecast.profile))
+        + "</ul>"
+        + render_richardson_table(forecast.profile)
+        + ('<p class="map-caption">UK Met Office via Open-Meteo. UKMO data and derived products: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. UKV has about a two-day range; Seamless combines UKV and Global.</p>' if forecast.profile.model_name.startswith("ukmo_") else "")
+        + '<div class="legend">'
         '<span><span class="swatch" style="background: #b84b42"></span>Temperature</span>'
         '<span><span class="swatch" style="background: #1e6a8d"></span>Dew point from RH</span>'
         '<span><span class="swatch" style="background: #172027"></span>Wind by pressure level</span>'
         "</div>"
-        f'<p class="map-caption">ECMWF IFS pressure-level profile at {escape(forecast.profile.time_label)} near '
-        f'{forecast.profile.latitude:.4f}, {forecast.profile.longitude:.4f}. This is a compact sounding-style plot, not a full thermodynamic Skew-T.</p>'
+        f'<p class="map-caption">{escape(forecast.profile.model_name)} pressure-level profile at {escape(forecast.profile.time_label)} near '
+        f'{forecast.profile.latitude:.4f}, {forecast.profile.longitude:.4f}. Logarithmic pressure with skewed isotherms, dry (tan) and moist (green) adiabats, dotted mixing-ratio lines and a dashed purple lifted parcel. Surface values anchor the parcel when available; otherwise it starts at the lowest valid model level. LCL height is approximate above that origin.</p>'
         "</section>"
     )
 
 
+def render_sounding_evolution(profiles: list[ForecastProfile]) -> str:
+    if not profiles:
+        return ""
+    from sailing_forecast.sounding import parcel
+    def fmt(value, digits=0):
+        return "Unavailable" if value is None else f"{value:.{digits}f}"
+    rows=[]
+    for p in profiles:
+        d=diagnostics(p); lifted=parcel(p.levels)
+        rows.append(f"<tr><td>{escape(p.time_label)}</td><td>{fmt(lifted['base'].temperature_c if lifted else None,1)}</td><td>{fmt(d['tcon_c'])}</td><td>{fmt(d['ccl_agl'])}</td><td>{fmt(lifted['lcl_agl'] if lifted else None)}</td><td>{fmt(d['upper_rh'])}</td><td>{fmt(d['marine_delta'],1)}</td></tr>")
+    return '<h3>Sounding evolution</h3><table><thead><tr><th>Local time</th><th>Origin T (C)</th><th>TCON (C)</th><th>CCL (m)</th><th>LCL (m, approx)</th><th>500-300 hPa RH (%)</th><th>Air-water (C)</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table><p class="map-caption">Condensation heights are above the parcel origin. Changes in CCL or upper RH alone do not establish a gust trend, frontal passage or reduced rainfall. Seamless can blend different UKMO models over time.</p>'
+
+
+def render_richardson_table(profile: ForecastProfile) -> str:
+    layers = diagnostics(profile)['ri_layers']
+    if not layers:
+        return '<p class="map-caption">Richardson estimates unavailable: adjacent pressure levels need temperature, humidity, height and vector winds with non-zero shear. Surface 2 m temperature and 10 m wind are excluded.</p>'
+    rows = ''.join(f"<tr><td>{l['lower_m']:.0f}-{l['upper_m']:.0f}</td><td>{l['ri']:.2f}</td></tr>" for l in layers)
+    return '<h3>Resolved layer Richardson estimates</h3><table><thead><tr><th>Layer above parcel origin (m)</th><th>Ri</th></tr></thead><tbody>'+rows+'</tbody></table><p class="map-caption">Finite differences across model pressure levels below 2 km, not gradient Ri at 10/50/100 m. Humidity enters virtual potential temperature; wind differences use vector components. Small shear and sparse layers make these estimates sensitive.</p>'
+
+
 def profile_chart(profile: ForecastProfile) -> str:
-    levels = [
-        level
-        for level in sorted(profile.levels, key=lambda item: item.pressure_hpa, reverse=True)
-        if 300 <= level.pressure_hpa <= 1000
-    ]
-    if not levels:
-        return empty_chart(760, 430)
-
-    width = 760
-    height = 430
-    pad_left = 98
-    pad_right = 118
-    pad_top = 26
-    pad_bottom = 44
-    plot_w = width - pad_left - pad_right
-    plot_h = height - pad_top - pad_bottom
-    min_pressure = 300
-    max_pressure = 1000
-    min_temp = -50
-    max_temp = 35
-    skew = 48
-
-    def y_at(pressure: int | float) -> float:
-        pressure = max(min_pressure, min(max_pressure, float(pressure)))
-        log_min = math.log(min_pressure)
-        log_max = math.log(max_pressure)
-        return pad_top + ((math.log(pressure) - log_min) / (log_max - log_min)) * plot_h
-
-    def x_at(temperature: float, pressure: int | float) -> float:
-        base = pad_left + ((temperature - min_temp) / (max_temp - min_temp)) * plot_w
-        return base + ((max_pressure - float(pressure)) / (max_pressure - min_pressure)) * skew
-
-    def pressure_height_label(pressure: int | float) -> str:
-        height_m = 44330 * (1 - (float(pressure) / 1013.25) ** 0.1903)
-        if height_m < 1000:
-            height = f"{round(height_m / 50) * 50:.0f} m"
-        else:
-            height = f"{height_m / 1000:.1f} km"
-        return f"{pressure:g} hPa / {height}"
-
-    elements: list[str] = [
-        '<rect x="0" y="0" width="100%" height="100%" fill="#ffffff" />',
-        f'<rect x="{pad_left}" y="{pad_top}" width="{plot_w}" height="{plot_h}" fill="#fbfcfd" stroke="#d8e0e5" />',
-    ]
-
-    for pressure in (1000, 925, 850, 700, 600, 500, 400, 300):
-        y = y_at(pressure)
-        elements.append(f'<line x1="{pad_left}" y1="{y:.1f}" x2="{width - pad_right}" y2="{y:.1f}" stroke="#e7ecef" />')
-        elements.append(
-            f'<text x="{pad_left - 10}" y="{y + 4:.1f}" text-anchor="end" font-size="11" fill="#5a6670">{pressure_height_label(pressure)}</text>'
-        )
-
-    for temperature in range(-50, 41, 10):
-        x_bottom = x_at(temperature, max_pressure)
-        x_top = x_at(temperature, min_pressure)
-        elements.append(f'<line x1="{x_bottom:.1f}" y1="{y_at(max_pressure):.1f}" x2="{x_top:.1f}" y2="{y_at(min_pressure):.1f}" stroke="#edf1f3" />')
-        elements.append(f'<text x="{x_bottom:.1f}" y="{height - 18}" text-anchor="middle" font-size="10" fill="#5a6670">{temperature}</text>')
-
-    temperature_points = [
-        (x_at(level.temperature_c, level.pressure_hpa), y_at(level.pressure_hpa))
-        for level in levels
-        if level.temperature_c is not None
-    ]
-    dewpoint_points = [
-        (x_at(dew_point_c(level.temperature_c, level.relative_humidity_pct), level.pressure_hpa), y_at(level.pressure_hpa))
-        for level in levels
-        if level.temperature_c is not None and level.relative_humidity_pct is not None
-    ]
-    if temperature_points:
-        elements.append(profile_polyline(temperature_points, "#b84b42", 3))
-        for x, y in temperature_points:
-            elements.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3" fill="#b84b42" />')
-    if dewpoint_points:
-        elements.append(profile_polyline(dewpoint_points, "#1e6a8d", 3))
-        for x, y in dewpoint_points:
-            elements.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3" fill="#1e6a8d" />')
-
-    wind_x = width - pad_right + 54
-    elements.append(f'<line x1="{wind_x:.1f}" y1="{pad_top}" x2="{wind_x:.1f}" y2="{height - pad_bottom}" stroke="#d8e0e5" />')
-    for level in levels:
-        if level.wind_speed_kt is None or level.wind_direction_deg is None:
-            continue
-        y = y_at(level.pressure_hpa)
-        elements.append(render_profile_wind_barb(wind_x, y, level.wind_direction_deg, level.wind_speed_kt))
-
-    elements.extend(
-        [
-            f'<text x="{pad_left}" y="16" font-size="12" fill="#5a6670">Pressure hPa</text>',
-            f'<text x="{pad_left + plot_w / 2:.1f}" y="{height - 5}" text-anchor="middle" font-size="12" fill="#5a6670">Temperature deg C, skewed by pressure</text>',
-            f'<text x="{wind_x:.1f}" y="16" text-anchor="middle" font-size="12" fill="#5a6670">Wind</text>',
-        ]
-    )
-
-    return f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="ECMWF point sounding profile">{"".join(elements)}</svg>'
+    return skewt_svg(profile, render_profile_wind_barb)
 
 
 def profile_polyline(points: list[tuple[float, float]], color: str, width: int) -> str:

@@ -26,48 +26,54 @@ const AUTO_PRIMARY_MODEL = "auto_highest_resolution";
 const AREA_MAP_HOURS = [11, 13, 15, 17];
 const BOUNDARY_LAYER_MODEL = "gfs_seamless";
 const PROFILE_MODEL = "ecmwf_ifs025";
-const PROFILE_PRESSURE_LEVELS = [1000, 975, 950, 925, 900, 850, 800, 700, 600, 500, 400, 300];
+const PROFILE_PRESSURE_LEVELS = [1000, 975, 950, 925, 900, 850, 800, 700, 600, 500, 400, 300, 250, 200, 150, 100];
 const BASE_AREA_GRID_RADIUS_NM = 2.0;
 const DEFAULT_AREA_GRID_SIZE = 15;
 const MAX_AREA_GRID_SIZE = 41;
 
+// Keep this catalogue in sync with sailing_forecast/model_catalog.py.
+// Reviewed against Open-Meteo documentation on 2026-11-27.
 const HIGHEST_RESOLUTION_MODEL_ORDER = [
   "meteoswiss_icon_ch1",
+  "chmi_aladin_cz_1km",
   "meteoswiss_icon_ch2",
   "metno_nordic",
   "icon_d2",
+  "dwd_icon_d2_ruc_native",
+  "dwd_icon_d2_native",
+  "chmi_aladin_central_europe_2km",
+  "geosphere_claef_austria",
   "knmi_harmonie_arome_netherlands",
   "knmi_harmonie_arome_europe",
   "dmi_harmonie_arome_europe",
-  "geosphere_arome_austria",
   "italia_meteo_arpae_icon_2i",
   "meteofrance_arome_france_hd",
   "meteofrance_arome_france",
   "ukmo_uk_deterministic_2km",
   "gem_hrdps_continental",
   "gem_hrdps_west",
+  "ncep_rrfs_conus",
+  "ncep_rrfs_north_america",
   "gfs_hrrr",
   "ncep_nbm_conus",
-  "ncep_nam_conus",
   "jma_msm",
-  "kma_ldps",
   "meteofrance_arpege_europe",
   "icon_eu",
+  "dwd_icon_eu_native",
   "ukmo_global_deterministic_10km",
   "ecmwf_ifs",
   "gem_regional",
-  "kma_gdps",
   "meteofrance_arpege_world",
   "cma_grapes_global",
-  "bom_access_global",
   "gem_global",
   "ecmwf_ifs025",
   "ecmwf_aifs025_single",
   "gfs_global",
-  "gfs_graphcast025",
   "ncep_aigfs025",
   "ncep_hgefs025_ensemble_mean",
   "icon_global",
+  "dwd_icon_global_native",
+  "dwd_aicon_global_native",
   "jma_gsm",
   "gfs_seamless",
 ];
@@ -79,25 +85,26 @@ const OPEN_METEO_MODELS = [
   ["ECMWF", "ecmwf_ifs025", "ECMWF IFS 0.25 deg", "Global"],
   ["ECMWF", "ecmwf_aifs025_single", "ECMWF AIFS 0.25 deg single", "Global"],
   ["CMA", "cma_grapes_global", "CMA GRAPES global", "Global"],
-  ["BOM", "bom_access_global", "BOM ACCESS global", "Global"],
   ["NCEP", "gfs_seamless", "NCEP GFS seamless", "Global"],
   ["NCEP", "gfs_global", "NCEP GFS global 0.11/0.25 deg", "Global"],
-  ["NCEP", "gfs_hrrr", "NCEP HRRR U.S. CONUS", "United States"],
+  ["NCEP", "ncep_rrfs_north_america", "NCEP RRFS North America", "North America"],
+  ["NCEP", "ncep_rrfs_conus", "NCEP RRFS U.S. CONUS", "United States"],
+  ["NCEP", "gfs_hrrr", "NCEP HRRR U.S. CONUS (retiring; use RRFS)", "United States"],
   ["NCEP", "ncep_nbm_conus", "NCEP NBM U.S. CONUS", "United States"],
-  ["NCEP", "ncep_nam_conus", "NCEP NAM U.S. CONUS", "United States"],
-  ["NCEP", "gfs_graphcast025", "NCEP GFS GraphCast", "Global"],
   ["NCEP", "ncep_aigfs025", "NCEP AIGFS 0.25 deg", "Global"],
   ["NCEP", "ncep_hgefs025_ensemble_mean", "NCEP HGEFS 0.25 deg ensemble mean", "Global"],
   ["JMA", "jma_seamless", "JMA seamless", "Automatic / Japan-global"],
   ["JMA", "jma_msm", "JMA MSM", "Japan region"],
   ["JMA", "jma_gsm", "JMA GSM", "Global"],
-  ["KMA", "kma_seamless", "KMA seamless", "Automatic / Korea-global"],
-  ["KMA", "kma_ldps", "KMA LDPS", "Korea region"],
-  ["KMA", "kma_gdps", "KMA GDPS", "Global"],
   ["DWD", "icon_seamless", "DWD ICON seamless", "Automatic / Europe-global"],
   ["DWD", "icon_global", "DWD ICON global", "Global"],
   ["DWD", "icon_eu", "DWD ICON EU", "Europe"],
   ["DWD", "icon_d2", "DWD ICON D2", "Central Europe"],
+  ["DWD", "dwd_icon_global_native", "DWD ICON global native", "Global"],
+  ["DWD", "dwd_aicon_global_native", "DWD AICON global native", "Global"],
+  ["DWD", "dwd_icon_eu_native", "DWD ICON EU native", "Europe"],
+  ["DWD", "dwd_icon_d2_native", "DWD ICON D2 native", "Central Europe"],
+  ["DWD", "dwd_icon_d2_ruc_native", "DWD ICON D2 RUC native", "Central Europe"],
   ["GEM", "gem_seamless", "GEM seamless", "Automatic / Canada-global"],
   ["GEM", "gem_global", "GEM global", "Global"],
   ["GEM", "gem_regional", "GEM regional", "North America"],
@@ -109,12 +116,12 @@ const OPEN_METEO_MODELS = [
   ["Meteo-France", "meteofrance_arome_france", "Meteo-France AROME France", "France region"],
   ["Meteo-France", "meteofrance_arome_france_hd", "Meteo-France AROME France HD", "France region"],
   ["ItaliaMeteo", "italia_meteo_arpae_icon_2i", "ItaliaMeteo ARPAE ICON 2I", "Italy region"],
-  ["MET Norway", "metno_seamless", "MET Norway Nordic seamless", "Nordic region"],
+  ["MET Norway", "metno_seamless", "MET Norway Nordic seamless (with ECMWF)", "Nordic region"],
   ["MET Norway", "metno_nordic", "MET Norway Nordic", "Nordic region"],
-  ["KNMI", "knmi_seamless", "KNMI seamless", "Netherlands / Europe"],
+  ["KNMI", "knmi_seamless", "KNMI seamless (with ECMWF)", "Netherlands / Europe"],
   ["KNMI", "knmi_harmonie_arome_europe", "KNMI Harmonie AROME Europe", "Europe"],
   ["KNMI", "knmi_harmonie_arome_netherlands", "KNMI Harmonie AROME Netherlands", "Netherlands"],
-  ["DMI", "dmi_seamless", "DMI seamless", "Denmark / Europe"],
+  ["DMI", "dmi_seamless", "DMI seamless (with ECMWF)", "Denmark / Europe"],
   ["DMI", "dmi_harmonie_arome_europe", "DMI Harmonie AROME Europe", "Europe"],
   ["UK Met Office", "ukmo_seamless", "UK Met Office seamless", "Automatic / UK-global"],
   ["UK Met Office", "ukmo_global_deterministic_10km", "UK Met Office global 10 km", "Global"],
@@ -122,8 +129,11 @@ const OPEN_METEO_MODELS = [
   ["MeteoSwiss", "meteoswiss_icon_seamless", "MeteoSwiss ICON seamless", "Switzerland region"],
   ["MeteoSwiss", "meteoswiss_icon_ch1", "MeteoSwiss ICON CH1", "Switzerland region"],
   ["MeteoSwiss", "meteoswiss_icon_ch2", "MeteoSwiss ICON CH2", "Switzerland region"],
-  ["GeoSphere", "geosphere_seamless", "GeoSphere seamless", "Austria region"],
-  ["GeoSphere", "geosphere_arome_austria", "GeoSphere AROME Austria", "Austria region"],
+  ["GeoSphere", "geosphere_seamless", "GeoSphere seamless (with ECMWF)", "Austria region"],
+  ["GeoSphere", "geosphere_claef_austria", "GeoSphere C-LAEF Austria", "Austria region"],
+  ["CHMI", "chmi_aladin_seamless", "CHMI Aladin seamless", "Central Europe"],
+  ["CHMI", "chmi_aladin_central_europe_2km", "CHMI Aladin Central Europe 2 km", "Central Europe"],
+  ["CHMI", "chmi_aladin_cz_1km", "CHMI Aladin CZ 1 km", "Czech Republic"],
 ].map(([provider, model_id, label, region]) => ({ provider, model_id, label, region, selectable: true }));
 
 const DEFAULT_COMPARE_MODELS = ["gfs_seamless", "ecmwf_ifs025", "meteofrance_seamless", "ukmo_seamless"];
@@ -209,7 +219,7 @@ function renderModelControls() {
       `<label title="${escapeHtml(model.region)}"><input type="checkbox" value="${model.model_id}" ${state.defaultCompareModels.includes(model.model_id) ? "checked" : ""}>${escapeHtml(model.provider)} - ${escapeHtml(model.label)}</label>`
     ))
     .join("");
-  modelNote.textContent = `${state.models.length} Open-Meteo models available. AI forecast uses the preferred primary model, with boundary layer from GFS and sounding from ECMWF.`;
+  modelNote.textContent = `${state.models.length} Open-Meteo models available. AI forecast uses the preferred primary model, with boundary layer from GFS and a selectable ECMWF or UKMO sounding.`;
 }
 
 function groupedModels(models) {
@@ -327,6 +337,7 @@ async function generateForecast(event) {
     end_hour: Number(form.get("end_hour")),
     forecast_days: normalizeForecastDays(form.get("forecast_days")),
     model: form.get("model") || AUTO_PRIMARY_MODEL,
+    profile_model: form.get("profile_model") || "auto",
     area_map_mode: form.get("area_map_mode") || "barbs",
     area_grid_size: normalizeAreaGridSize(form.get("area_grid_size")),
     compare_models: selectedCompareModels(),
@@ -419,8 +430,11 @@ async function buildStaticForecastResult(payload) {
   const modelRuns = [{ name: resolvedModel, hours: raceHours }, ...comparisonRuns.runs];
   statusEl.textContent = "Fetching race-area wind maps...";
   const areaMaps = await fetchAreaMaps(payload.race_area, payload.date, payload.forecast_days, AREA_MAP_HOURS, resolvedModel, payload.area_grid_size);
-  statusEl.textContent = "Fetching ECMWF sounding profiles...";
-  const profiles = await fetchProfiles(payload.race_area || payload.venue, payload.date, payload.forecast_days);
+  const profileModel = (payload.profile_model && payload.profile_model !== 'auto') ? payload.profile_model : (resolvedModel.startsWith('ukmo_') ? resolvedModel : PROFILE_MODEL);
+  statusEl.textContent = `Fetching ${profileModel} sounding profiles...`;
+  const profiles = await fetchProfiles(payload.race_area || payload.venue, payload.date, payload.forecast_days, profileModel);
+  const waterByTime = new Map(hours.map(hour => [hour.time_text,hour.sea_surface_temperature]));
+  profiles.forEach(profile => { profile.water_temperature_c = waterByTime.get(profile.key) ?? null; });
   const forecast = analyzeForecast(payload, resolvedModel, raceHours, modelRuns, comparisonRuns.unavailable, areaMaps, profiles, boundaryLayerResult);
   return {
     html: renderForecastHtml(forecast),
@@ -650,7 +664,7 @@ async function fetchAreaMapsBatch(points, forecastDate, endDate, targets, model)
   });
 }
 
-async function fetchProfiles(location, forecastDate, forecastDays) {
+async function fetchProfiles(location, forecastDate, forecastDays, profileModel = PROFILE_MODEL) {
   const hourlyVariables = [];
   PROFILE_PRESSURE_LEVELS.forEach((level) => {
     hourlyVariables.push(
@@ -669,12 +683,12 @@ async function fetchProfiles(location, forecastDate, forecastDays) {
       start_date: forecastDate,
       end_date: forecastEndDate(forecastDate, forecastDays),
       wind_speed_unit: "kn",
-      hourly: hourlyVariables.join(","),
-      models: PROFILE_MODEL,
+      hourly: [...hourlyVariables, "surface_pressure", "temperature_2m", "relative_humidity_2m", "wind_speed_10m", "wind_direction_10m"].join(","),
+      models: profileModel,
     });
     const hourly = weather.hourly || {};
     return (hourly.time || []).map((timeText, index) => {
-      const levels = PROFILE_PRESSURE_LEVELS.map((level) => ({
+      let levels = PROFILE_PRESSURE_LEVELS.map((level) => ({
         pressure_hpa: level,
         temperature_c: valueAt(hourly, `temperature_${level}hPa`, index),
         relative_humidity_pct: valueAt(hourly, `relative_humidity_${level}hPa`, index),
@@ -687,20 +701,30 @@ async function fetchProfiles(location, forecastDate, forecastDays) {
         level.wind_speed_kt != null ||
         level.wind_direction_deg != null
       ));
+      const surfacePressure = valueAt(hourly, "surface_pressure", index);
+      if (surfacePressure != null) {
+        levels = levels.filter(level => level.pressure_hpa < surfacePressure);
+        levels.unshift({pressure_hpa:surfacePressure,
+          temperature_c:valueAt(hourly,"temperature_2m",index),
+          relative_humidity_pct:valueAt(hourly,"relative_humidity_2m",index),
+          wind_speed_kt:valueAt(hourly,"wind_speed_10m",index),
+          wind_direction_deg:valueAt(hourly,"wind_direction_10m",index),
+          geopotential_height_m:weather.elevation ?? null, is_surface:true});
+      }
       return {
         key: timeText,
         time_label: profileTimeLabel(timeText),
-        model_name: PROFILE_MODEL,
+        model_name: profileModel,
         latitude: location.latitude,
         longitude: location.longitude,
         levels,
       };
-    }).filter((profile) => profile.levels.length);
+    }).filter((profile) => profile.levels.filter(l => l.temperature_c != null).length >= 2);
   } catch (error) {
     return [{
       key: "profile-unavailable",
       time_label: "Unavailable",
-      model_name: PROFILE_MODEL,
+      model_name: profileModel,
       latitude: location.latitude,
       longitude: location.longitude,
       levels: [],
@@ -714,6 +738,9 @@ function analyzeForecast(payload, modelName, raceHours, modelRuns, unavailableMo
   const [executiveHours, executiveModel] = executiveSourceHours(modelRuns, raceHours, modelName);
   const executiveSailingHours = executiveHours.map((hour) => analyzeHour(hour));
   const dayType = typeOfDay(raceHours);
+  const targetHour = Math.round((payload.start_hour + payload.end_hour) / 2);
+  const briefingProfile = (profiles || []).find(p => p.key === `${payload.date}T${String(targetHour).padStart(2,'0')}:00` && p.levels.length);
+  const soundingBriefing = briefingProfile ? Sounding.notes(briefingProfile).slice(0,-1).map(note => `Sounding ${briefingProfile.time_label}: ${note}`) : [];
   return {
     event: payload.event,
     team: payload.team,
@@ -726,11 +753,11 @@ function analyzeForecast(payload, modelName, raceHours, modelRuns, unavailableMo
     model_name: modelName,
     boundary_layer_model: boundaryLayerResult?.hours?.length ? boundaryLayerResult.model : null,
     boundary_layer_unavailable: boundaryLayerResult?.unavailable || null,
-    profile_model: PROFILE_MODEL,
+    profile_model: profiles?.[0]?.model_name || ((payload.profile_model && payload.profile_model !== "auto") ? payload.profile_model : (modelName.startsWith("ukmo_") ? modelName : PROFILE_MODEL)),
     type_of_day: dayType,
     confidence: confidence(raceHours),
     executive_summary: summary(dayType, executiveSailingHours, executiveHours, executiveModel),
-    meteorology: meteorology(raceHours, areaMaps),
+    meteorology: [...meteorology(raceHours, areaMaps), ...soundingBriefing],
     local_effects: localEffects(payload.race_area, raceHours),
     hours: sailingHours,
     source_hours: raceHours,
@@ -1086,6 +1113,13 @@ function renderForecastHtml(forecast) {
     <footer>Generated for planning and race briefing. ${escapeHtml(forecast.marine_summary || "")}</footer>
   </main>
   <script>
+    function downloadSounding() {
+      const svg = document.querySelector('[data-profile-chart]:not([hidden]) svg');
+      if (!svg) return;
+      const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], {type:'image/svg+xml'}));
+      const link = document.createElement('a'); link.href=url; link.download='skew-t.svg'; link.click();
+      setTimeout(function(){URL.revokeObjectURL(url);}, 1000);
+    }
     function selectSoundingProfile(value) {
       document.querySelectorAll("[data-profile-chart]").forEach(function (chart) {
         chart.hidden = chart.getAttribute("data-profile-chart") !== value;
@@ -1156,7 +1190,8 @@ function reportCss() {
       .tile-map { max-width:64mm; border-width:1px; }
       .wind-overlay { max-height:64mm; }
       .synoptic-image { max-height:78mm; }
-      .profile-section svg { max-height:72mm; }
+      .profile-section svg { max-height:130mm; }
+      .profile-section button { display:none; }
       .profile-control { margin-bottom:2pt; font-size:7px; }
       .profile-control select { padding:1pt 2pt; min-width:38mm; }
       .legend { gap:4pt; font-size:6.8px; margin-top:1pt; }
@@ -1250,116 +1285,55 @@ function renderProfileSection(forecast) {
   const profiles = (forecast.profiles || []).filter((profile) => profile.levels && profile.levels.length);
   if (!profiles.length) {
     const error = forecast.profiles && forecast.profiles[0] && forecast.profiles[0].error;
-    return `<section class="panel profile-section"><h2>ECMWF Point Sounding</h2><p class="map-caption">ECMWF pressure-level profile unavailable${error ? `: ${escapeHtml(error)}` : "."}</p></section>`;
+    return `<section class="panel profile-section"><h2>Skew-T / Log-P</h2><p class="map-caption">${escapeHtml(forecast.profile_model)} pressure-level profile unavailable (UKV has about a two-day range; Global or Seamless supports longer forecasts)${error ? `: ${escapeHtml(error)}` : "."}</p></section>`;
   }
   const selectedKey = profiles.find((profile) => profile.key.includes("13:00"))?.key || profiles[0].key;
   const options = profiles
     .map((profile) => `<option value="${escapeHtml(profile.key)}" ${profile.key === selectedKey ? "selected" : ""}>${escapeHtml(profile.time_label)}</option>`)
     .join("");
   const charts = profiles
-    .map((profile) => `<div data-profile-chart="${escapeHtml(profile.key)}" ${profile.key === selectedKey ? "" : "hidden"}>${profileChart(profile)}${profileTconCaption(profile)}</div>`)
+    .map((profile) => `<div data-profile-chart="${escapeHtml(profile.key)}" ${profile.key === selectedKey ? "" : "hidden"}>${profileChart(profile)}<h3>Sounding interpretation</h3>${renderList(Sounding.notes(profile))}${renderRichardsonTable(profile)}</div>`)
     .join("");
   return `<section class="panel profile-section">
-    <h2>ECMWF Point Sounding</h2>
-    <label class="profile-control">Time <select onchange="selectSoundingProfile(this.value)">${options}</select></label>
+    <h2>Skew-T / Log-P</h2>
+    <label class="profile-control">Time <select onchange="selectSoundingProfile(this.value)">${options}</select></label> <button type="button" onclick="downloadSounding()">Download Skew-T SVG</button>
+    ${forecast.profile_model.startsWith("ukmo_") ? '<p class="map-caption">UK Met Office via Open-Meteo. UKMO data and derived products: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. UKV covers UK/Ireland for about two days; Seamless combines UKV and Global and may change source with forecast lead time.</p>' : ""}
+    ${renderSoundingEvolution(profiles)}
     ${charts}
     <div class="legend">
       <span><span class="swatch" style="background:#b84b42"></span>Temperature</span>
       <span><span class="swatch" style="background:#1e6a8d"></span>Dew point from RH</span>
       <span><span class="swatch" style="background:#172027"></span>Wind by pressure level</span>
+      <span><span class="swatch" style="background:#8751a1"></span>Lifted parcel (dashed)</span>
+      <span><span class="swatch" style="background:#dfc3b3"></span>Dry adiabats</span>
+      <span><span class="swatch" style="background:#bdd8c3"></span>Moist adiabats</span>
+      <span><span class="swatch" style="background:#b6bb8d"></span>Mixing ratios (dotted)</span>
     </div>
-    <p class="map-caption">ECMWF IFS 0.25 pressure-level profile near ${forecast.race_area.latitude.toFixed(4)}, ${forecast.race_area.longitude.toFixed(4)}. TCON is approximated from the lowest available pressure level, derived dew point, CCL, and a dry adiabat back to the surface pressure. CCL height is interpolated from ECMWF geopotential height; LCL height uses the approximate 125 m per C temperature-dewpoint spread method.</p>
+    <p class="map-caption">${escapeHtml(forecast.profile_model)} model sounding near ${(forecast.race_area || forecast.venue).latitude.toFixed(4)}, ${(forecast.race_area || forecast.venue).longitude.toFixed(4)}. Pressure decreases logarithmically upward; isotherms slope right. Surface values anchor the parcel when available; otherwise it starts at the lowest valid model level. LCL height is approximate above that origin. TCON/CCL are estimates from the sampled profile.</p>
   </section>`;
 }
 
 function profileChart(profile) {
-  const levels = profile.levels
-    .filter((level) => level.pressure_hpa >= 300 && level.pressure_hpa <= 1000)
-    .sort((a, b) => b.pressure_hpa - a.pressure_hpa);
-  if (!levels.length) {
-    return `<svg viewBox="0 0 760 430" role="img" aria-label="No sounding data"><text x="380" y="215" text-anchor="middle" fill="#5a6670">No profile data available</text></svg>`;
-  }
-  const width = 760;
-  const height = 430;
-  const padLeft = 98;
-  const padRight = 118;
-  const padTop = 26;
-  const padBottom = 44;
-  const plotW = width - padLeft - padRight;
-  const plotH = height - padTop - padBottom;
-  const minPressure = 300;
-  const maxPressure = 1000;
-  const minTemp = -50;
-  const maxTemp = 35;
-  const skew = 48;
-  const yAt = (pressure) => padTop + ((pressure - minPressure) / (maxPressure - minPressure)) * plotH;
-  const xAt = (temperature, pressure) => {
-    const base = padLeft + ((temperature - minTemp) / (maxTemp - minTemp)) * plotW;
-    const skewOffset = ((maxPressure - pressure) / (maxPressure - minPressure)) * skew;
-    return base + skewOffset;
-  };
-  const pressureHeightLabel = (pressure) => {
-    const heightM = 44330 * (1 - ((Number(pressure) || 0) / 1013.25) ** 0.1903);
-    const height = heightM < 1000 ? `${Math.round(heightM / 50) * 50} m` : `${(heightM / 1000).toFixed(1)} km`;
-    return `${pressure} hPa / ${height}`;
-  };
-  const elements = [
-    `<rect x="1" y="1" width="${width - 2}" height="${height - 2}" fill="#ffffff" stroke="#d8e0e5"></rect>`,
-    `<text x="${padLeft}" y="17" font-size="12" fill="#5a6670">${escapeHtml(profile.time_label)} | ${escapeHtml(profile.model_name)}</text>`,
-  ];
-  const tcon = convectiveTemperature(profile);
-  if (tcon) {
-    const cclHeight = tcon.ccl_height_m == null ? "n/a" : `${Math.round(tcon.ccl_height_m)} m`;
-    const lclHeight = tcon.lcl_height_m == null ? "n/a" : `${Math.round(tcon.lcl_height_m)} m`;
-    elements.push(`<text x="${width - 18}" y="17" text-anchor="end" font-size="12" fill="#b84b42">TCON ${tcon.temperature_c.toFixed(1)} C | CCL ${cclHeight} | LCL ${lclHeight}</text>`);
-  }
-  [1000, 925, 850, 700, 500, 300].forEach((pressure) => {
-    const y = yAt(pressure);
-    elements.push(`<line x1="${padLeft}" y1="${y.toFixed(1)}" x2="${width - padRight}" y2="${y.toFixed(1)}" stroke="#e7ecef"></line>`);
-    elements.push(`<text x="8" y="${(y + 4).toFixed(1)}" font-size="11" fill="#5a6670">${pressureHeightLabel(pressure)}</text>`);
-  });
-  [-40, -20, 0, 20].forEach((temperature) => {
-    const xBottom = xAt(temperature, maxPressure);
-    const xTop = xAt(temperature, minPressure);
-    elements.push(`<line x1="${xBottom.toFixed(1)}" y1="${yAt(maxPressure).toFixed(1)}" x2="${xTop.toFixed(1)}" y2="${yAt(minPressure).toFixed(1)}" stroke="#eef2f4"></line>`);
-    elements.push(`<text x="${xBottom.toFixed(1)}" y="${height - 14}" text-anchor="middle" font-size="10" fill="#5a6670">${temperature}</text>`);
-  });
-  const tempPoints = levels
-    .filter((level) => level.temperature_c != null)
-    .map((level) => `${xAt(level.temperature_c, level.pressure_hpa).toFixed(1)},${yAt(level.pressure_hpa).toFixed(1)}`);
-  const dewPoints = levels
-    .filter((level) => level.temperature_c != null && level.relative_humidity_pct != null)
-    .map((level) => `${xAt(dewPointC(level.temperature_c, level.relative_humidity_pct), level.pressure_hpa).toFixed(1)},${yAt(level.pressure_hpa).toFixed(1)}`);
-  if (tempPoints.length) {
-    elements.push(`<polyline points="${tempPoints.join(" ")}" fill="none" stroke="#b84b42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>`);
-  }
-  if (dewPoints.length) {
-    elements.push(`<polyline points="${dewPoints.join(" ")}" fill="none" stroke="#1e6a8d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>`);
-  }
-  levels.forEach((level) => {
-    if (level.wind_speed_kt == null || level.wind_direction_deg == null) {
-      return;
-    }
-    const y = yAt(level.pressure_hpa);
-    elements.push(renderWindBarbSvgPath(
-      width - 70,
-      y,
-      { wind_speed_10m: level.wind_speed_kt, wind_direction_10m: level.wind_direction_deg },
-      "#172027",
-      { backgroundWidth: 2, foregroundWidth: 1.1 },
-    ));
-  });
-  return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="ECMWF point sounding">${elements.join("")}</svg>`;
+  return Sounding.chart(profile, (x,y,direction,speed) => renderWindBarbSvgPath(
+    x, y, {wind_speed_10m:speed, wind_direction_10m:direction}, "#172027",
+    {backgroundWidth:2, foregroundWidth:1.1}), escapeHtml);
 }
 
-function profileTconCaption(profile) {
-  const tcon = convectiveTemperature(profile);
-  if (!tcon) {
-    return '<p class="map-caption">TCON unavailable: profile needs lowest-level temperature/RH and a CCL crossing.</p>';
-  }
-  const cclHeight = tcon.ccl_height_m == null ? "n/a" : `${Math.round(tcon.ccl_height_m)} m`;
-  const lclHeight = tcon.lcl_height_m == null ? "n/a" : `${Math.round(tcon.lcl_height_m)} m`;
-  return `<p class="map-caption">Approx TCON ${tcon.temperature_c.toFixed(1)} C from ${tcon.surface_pressure_hpa} hPa parcel; CCL near ${Math.round(tcon.ccl_pressure_hpa)} hPa / ${cclHeight}; LCL near ${lclHeight}.</p>`;
+function renderRichardsonTable(profile) {
+  const layers = Sounding.diagnostics(profile).ri_layers;
+  if (!layers.length) return '<p class="map-caption">Richardson estimates unavailable: adjacent pressure levels need temperature, humidity, height and vector winds with non-zero shear. Surface 2 m temperature and 10 m wind are excluded.</p>';
+  return `<h3>Resolved layer Richardson estimates</h3><table><thead><tr><th>Layer above parcel origin (m)</th><th>Ri</th></tr></thead><tbody>${layers.map(l=>`<tr><td>${l.lower_m.toFixed(0)}-${l.upper_m.toFixed(0)}</td><td>${l.ri.toFixed(2)}</td></tr>`).join('')}</tbody></table><p class="map-caption">Finite differences across model pressure levels below 2 km, not gradient Ri at 10/50/100 m. Humidity enters virtual potential temperature; wind differences use vector components. Small shear and sparse layers make these estimates sensitive.</p>`;
+}
+
+function renderSoundingEvolution(profiles) {
+  const selected=profiles.filter(p=>[9,12,15,17].includes(Number(p.key.slice(11,13))));
+  if(!selected.length)return '';
+  const fmt=v=>v==null?'Unavailable':Number(v).toFixed(0);
+  const rows=selected.map(p=>{
+    const d=Sounding.diagnostics(p), lifted=Sounding.parcel(p.levels);
+    return `<tr><td>${escapeHtml(p.time_label)}</td><td>${lifted?lifted.base.temperature_c.toFixed(1):'Unavailable'}</td><td>${fmt(d.tcon_c)}</td><td>${fmt(d.ccl_agl)}</td><td>${fmt(lifted?.lcl_agl)}</td><td>${fmt(d.upper_rh)}</td><td>${d.marine_delta==null?'Unavailable':d.marine_delta.toFixed(1)}</td></tr>`;
+  }).join('');
+  return `<h3>Sounding evolution</h3><table><thead><tr><th>Local time</th><th>Origin T (C)</th><th>TCON (C)</th><th>CCL (m)</th><th>LCL (m, approx)</th><th>500-300 hPa RH (%)</th><th>Air-water (C)</th></tr></thead><tbody>${rows}</tbody></table><p class="map-caption">Condensation heights are above the parcel origin. Missing values are not filled. Air-water uses model sea temperature, which may not represent shallow harbour water. Changes in CCL or upper RH alone do not establish a gust trend, frontal passage or reduced rainfall. Seamless may blend different UKMO models over time.</p>`;
 }
 
 function renderWeatherAreaMap(forecast, areaMap) {

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from statistics import mean, pstdev
+from sailing_forecast.sounding import sounding_notes
 
 from sailing_forecast.models import AreaForecastMap, AreaForecastPoint, EventMetadata, ForecastHour, ForecastProfile, ModelForecastRun, RaceArea, SailingForecast, SailingHour, Venue, VenueGeographyProfile
 from sailing_forecast.weather_math import angular_difference, circular_mean, clamp, rounded_direction
@@ -23,6 +24,7 @@ def analyze_forecast(
     area_map_mode: str = "barbs",
     geography_profile: VenueGeographyProfile | None = None,
     profile: ForecastProfile | None = None,
+    profiles: list[ForecastProfile] | None = None,
 ) -> SailingForecast:
     race_hours = [hour for hour in forecast_hours if start_hour <= hour.time.hour <= end_hour]
     if not race_hours:
@@ -37,6 +39,8 @@ def analyze_forecast(
     confidence = _confidence(race_hours)
     summary = _summary(type_of_day, executive_sailing_hours, executive_hours, executive_model)
     meteorology = _meteorology(race_hours, area_maps or [])
+    if profile is not None:
+        meteorology.extend(f"Sounding {profile.time_label}: {note}" for note in sounding_notes(profile)[:-1])
     local_effects = _local_effects(venue, race_area, race_hours, geography_profile)
     marine_summary = _marine_summary(race_hours)
 
@@ -63,6 +67,7 @@ def analyze_forecast(
         marine_summary=marine_summary,
         model_runs=model_runs,
         profile=profile,
+        profiles=profiles or [],
     )
 
 

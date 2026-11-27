@@ -93,12 +93,13 @@ class ModelForecastRun:
 
 @dataclass(frozen=True)
 class ForecastProfileLevel:
-    pressure_hpa: int
+    pressure_hpa: float
     temperature_c: float | None
     relative_humidity_pct: float | None
     wind_speed_kt: float | None
     wind_direction_deg: float | None
     geopotential_height_m: float | None
+    is_surface: bool = False
 
 
 @dataclass(frozen=True)
@@ -108,6 +109,7 @@ class ForecastProfile:
     latitude: float
     longitude: float
     levels: list[ForecastProfileLevel]
+    water_temperature_c: float | None = None
 
 
 @dataclass(frozen=True)
@@ -166,3 +168,4 @@ class SailingForecast:
     marine_summary: str | None
     model_runs: list[ModelForecastRun] = field(default_factory=list)
     profile: ForecastProfile | None = None
+    profiles: list[ForecastProfile] = field(default_factory=list)

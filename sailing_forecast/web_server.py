@@ -76,6 +76,7 @@ class ForecastRequestHandler(SimpleHTTPRequestHandler):
                 race_radius_nm=float(race_area.get("radius_nm") or venue.get("race_radius_nm") or 2.0),
                 event=event,
                 model=payload.get("model") or AUTO_PRIMARY_MODEL,
+                profile_model=payload.get("profile_model") or "auto",
                 compare_models=payload.get("compare_models") or [],
                 area_map_mode=payload.get("area_map_mode") or "barbs",
                 area_grid_size=payload.get("area_grid_size") or "auto",

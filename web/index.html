@@ -109,6 +109,16 @@
             Primary model
             <select id="model-select" name="model"></select>
           </label>
+          <label>
+            Skew-T sounding model
+            <select name="profile_model">
+              <option value="auto">Auto (follow UKMO primary, otherwise ECMWF)</option>
+              <option value="ecmwf_ifs025">ECMWF IFS 0.25</option>
+              <option value="ukmo_uk_deterministic_2km">UKMO UKV 2 km (about 2 days)</option>
+              <option value="ukmo_global_deterministic_10km">UKMO Global 10 km</option>
+              <option value="ukmo_seamless">UKMO Seamless (UKV + Global)</option>
+            </select>
+          </label>
           <fieldset>
             <legend>Comparison models</legend>
             <div id="compare-models" class="check-grid"></div>
@@ -135,6 +145,7 @@
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="./app.js?v=20260725-static"></script>
+  <script src="./sounding.js?v=20261127-ukmo"></script>
+  <script src="./app.js?v=20261127-ukmo"></script>
 </body>
 </html>
