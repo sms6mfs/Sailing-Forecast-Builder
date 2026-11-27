@@ -105,6 +105,20 @@
               </select>
             </label>
           </div>
+          <fieldset>
+            <legend>Course location and geography</legend>
+            <p class="status">Leave course coordinates blank to follow the venue. Weather and soundings use the course centre.</p>
+            <div class="row">
+              <label>Course latitude<input id="course-latitude" name="course_latitude" type="number" min="-85" max="85" step="0.0001"></label>
+              <label>Course longitude<input id="course-longitude" name="course_longitude" type="number" min="-180" max="180" step="0.0001"></label>
+            </div>
+            <label>Map clicks move<select id="map-click-target"><option value="venue">Venue</option><option value="course">Course centre</option></select></label>
+            <label><input id="course-water" name="course_water" type="checkbox"> I confirm the course centre is on water (for provisional mapped-shore distances)</label>
+            <label>Local geography pack (optional JSON)<input id="geography-file" type="file" accept=".json,.geojson,application/json"></label>
+            <p id="geography-status" class="status">Automatic terrain and full OSM geometry scan; local packs take priority inside their coverage.</p>
+            <button id="geography-export" type="button">Download geography snapshot</button>
+            <button id="geography-clear" type="button">Clear imported geography</button>
+          </fieldset>
           <label>
             Primary model
             <select id="model-select" name="model"></select>
@@ -155,6 +169,6 @@
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="./app.js?v=20261127-weather-story"></script>
+  <script src="./app.js?v=20261127-browser-geography"></script>
 </body>
 </html>

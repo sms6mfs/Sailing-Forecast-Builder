@@ -72,6 +72,8 @@ class ForecastRequestHandler(SimpleHTTPRequestHandler):
                 forecast_date=payload["date"],
                 start_hour=int(payload["start_hour"]),
                 end_hour=int(payload["end_hour"]),
+                course_latitude=float(race_area["latitude"]) if "latitude" in race_area else None,
+                course_longitude=float(race_area["longitude"]) if "longitude" in race_area else None,
                 race_area_name=race_area.get("name") or venue.get("race_area_name") or "Race area",
                 race_radius_nm=float(race_area.get("radius_nm") or venue.get("race_radius_nm") or 2.0),
                 event=event,

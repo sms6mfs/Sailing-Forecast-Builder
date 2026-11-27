@@ -1,4 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm');
+const BrowserGeography=require('../web/geography.js');
 const Sounding=require('../web/sounding.js'),ForecastStory=require('../web/forecast_story.js'),ForecastReasoning=require('../web/reasoning.js');
 const source=fs.readFileSync('web/app.js','utf8');
 const helpers=source.slice(source.indexOf('async function reasoningJson('),source.indexOf('async function buildForecastResult('));
@@ -11,9 +12,9 @@ const profile={key:'2026-11-27T12:00',model_name:'ukmo_uk_deterministic_2km',wat
 ]};
 const payload={start_hour:11,end_hour:13,venue:{latitude:50.703,longitude:-1.9765,timezone:'auto'},date:'2026-11-27',forecast_days:1,water_temperature_c:11.5,reference:{latitude:50.6,longitude:-1.98,confirmed_exposed:true}};
 function result(){return {html:'<!doctype html><html><head></head><body><header>Baseline</header><p>Model 18 kt</p><section class="panel profile-section"><svg>chart-marker</svg><details><summary>Cloud-base calculations</summary>calculated values</details></section><footer>Sources</footer></body></html>',reasoning_context:{model:'ukmo_uk_deterministic_2km',hours:[{...base}],profiles:[structuredClone(profile)],model_runs:[]}};}
-async function run(failServices=false) {
+async function run(failServices=false,localPack=null) {
   const urls=[];
-  const ctx={Sounding,ForecastStory,ForecastReasoning,AbortController,URLSearchParams,setTimeout,clearTimeout,Number,
+  const ctx={activeGeographyPack:localPack,BrowserGeography,Sounding,ForecastStory,ForecastReasoning,AbortController,URLSearchParams,setTimeout,clearTimeout,Number,
     statusEl:{},escapeHtml:s=>String(s).replaceAll('<','&lt;'),forecastEndDate:d=>d,valueAt:(h,k,i)=>h[k]?.[i]??null,
     fetch:async(url,options)=>{
       urls.push(url);
@@ -29,14 +30,22 @@ async function run(failServices=false) {
   const out=await ctx.addForecastReasoning(payload,result());
   assert.match(out.html,/Interpreted sailing forecast/);assert.match(out.html,/Model 18 kt/);
   assert.equal(out.reasoning.rows[0].model_mean,18);
-  assert.ok(out.html.indexOf('chart-marker')<out.html.indexOf('<details class="baseline-forecast">'));
+  assert.ok(out.html.indexOf('Model 18 kt')<out.html.indexOf('chart-marker'));
+  assert.ok(out.html.indexOf('chart-marker')<out.html.indexOf('Interpreted sailing forecast'));
+  assert.ok(out.html.indexOf('Interpreted sailing forecast')<out.html.indexOf('<footer'));
+  assert.ok(!out.html.includes('<details class="baseline-forecast">'));
   assert.match(out.html,/What this sounding means/);
   assert.match(out.html,/Reading the Skew-T: what the lines mean/);
   if(failServices){assert.equal(out.reasoning.rows[0].uplift,0);assert.ok(out.reasoning.limitations.length>=2);}
-  else {assert.ok(out.reasoning.rows[0].uplift>0);assert.equal(urls.length,3);}
+  else {assert.ok(out.reasoning.rows[0].uplift>0);assert.equal(urls.length,localPack?1:3);}
+  if(localPack){assert.ok(!urls.some(url=>url.includes('overpass')||url.includes('/elevation?')));assert.match(out.html,/Local test terrain/);assert.match(out.html,/water fetch/);}
   const legacy={html:'old backend'};assert.equal(await ctx.addForecastReasoning(payload,legacy),legacy);
 }
 (async()=>{
   await run(false);console.log('PASS web integration: same-model reference, terrain, measured water and report insertion');
   await run(true);console.log('PASS web integration: service outages retain baseline and disclose missing evidence');
+  const pack={type:'FeatureCollection',version:1,name:'Synthetic local test pack',source:'Synthetic test water',source_date:'2026-11-27',bbox:[-3,50,-1,52],coverage_complete:true,
+    features:[{type:'Feature',properties:{kind:'water'},geometry:{type:'Polygon',coordinates:[[[-3,50],[-1,50],[-1,52],[-3,52],[-3,50]]]}}],
+    elevation_grid:{bbox:[-3,50,-1,52],width:2,height:2,values:[0,0,0,0],source:'Local test terrain'}};
+  await run(false,BrowserGeography.validate(pack));console.log('PASS web integration: imported water mask and terrain work without elevation or Overpass requests');
 })().catch(error=>{console.error(error);process.exitCode=1;});

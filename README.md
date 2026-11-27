@@ -366,3 +366,8 @@ and [parcel theory](https://www.noaa.gov/jetstream/upperair/parcel-theory).
 on GitHub Pages without an AI service or additional script dependencies.
 
 Test the narrative with `node tests/test_forecast_story.js`.
+
+
+Browser geography options and the recommended static venue-pack approach are documented in [BROWSER_GEOGRAPHY.md](BROWSER_GEOGRAPHY.md). Original model data appears before Skew-T plots and interpretation; sounding commentary is kept out of Meteorology.
+
+Browser geography now supports an independent course centre, full shoreline/island/woodland geometry, upwind ray intersections, and imported local venue packs with optional terrain grids. Use **Course location and geography** in the form. Live OSM coverage remains provisional; complete water-fetch calculations require a verified local water mask. See [the pack format and preparation instructions](BROWSER_GEOGRAPHY.md). No server or private API key is required.

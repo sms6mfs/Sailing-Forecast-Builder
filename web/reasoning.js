@@ -31,14 +31,16 @@ const ForecastReasoning = (() => {
       mixing:ri.some(l=>l.ri<0.25), min_ri:ri.length?Math.min(...ri.map(l=>l.ri)):null,
       moist_rh:avg(levels.filter(l=>l.pressure_hpa>=700&&l.pressure_hpa<=850).map(l=>l.relative_humidity_pct))};
   }
+  const G=()=>globalThis.BrowserGeography || (typeof require==='function'?require('./geography.js'):null);
   function terrainAt(terrain,direction) {
     if(!terrain)return {known:false,obstacles:[],max_relief:null};
     const samples=(terrain.samples||[]).filter(s=>valid(s.elevation_m)&&Math.abs(turn(direction,s.bearing_deg))<=35);
     const origin=terrain.origin_elevation_m;
     const high=samples.reduce((a,b)=>!a||b.elevation_m>a.elevation_m?b:a,null);
     const relief=high&&valid(origin)?Math.max(0,high.elevation_m-origin):null;
-    const obstacles=(terrain.features||[]).filter(f=>Math.abs(turn(direction,f.bearing_deg))<=35 && f.distance_nm<=6);
-    return {known:samples.length>0,obstacles,max_relief:relief,high,
+    const geography=terrain.geography&&terrain.location?G()?.exposure(terrain.geography,terrain.location,direction,terrain.water_confirmed):null;
+    const obstacles=geography?geography.obstacles:(terrain.features||[]).filter(f=>Math.abs(turn(direction,f.bearing_deg))<=35 && f.distance_nm<=6);
+    return {known:samples.length>0,obstacles,max_relief:relief,high,geography,
       wake:(valid(relief)&&relief>=30)||obstacles.length>0};
   }
   function trends(profiles,hours) {
@@ -107,7 +109,14 @@ const ForecastReasoning = (() => {
         if(state.d.marine_delta>1.5)blockers.push('Air is appreciably warmer than the water; marine stabilisation weakens the recovery hypothesis.');
       } else blockers.push('No sounding within 90 minutes of this forecast hour.');
       if(exposure.high)evidence.push(`Upwind DEM peak ${exposure.high.elevation_m.toFixed(0)} m at ${exposure.high.bearing_deg.toFixed(0)} degrees / ${exposure.high.distance_nm.toFixed(1)} nm; direction cone +/-35 degrees.`);
-      if(exposure.obstacles.length)evidence.push(`Upwind mapped features: ${exposure.obstacles.slice(0,3).map(f=>f.name||f.kind).join(', ')}. Centroid bearings approximate their exposure.`);
+      if(exposure.obstacles.length)evidence.push(`Upwind mapped features: ${exposure.obstacles.slice(0,3).map(f=>f.name||f.kind).join(', ')}. ${exposure.geography?'Full footprints intersect the upwind rays.':'Centroid bearings approximate their exposure.'}`);
+      if(exposure.geography) {
+        const g=exposure.geography;
+        if(g.complete)evidence.push(`Mapped uninterrupted water fetch across five upwind rays: ${(g.fetch_min_m/1852).toFixed(2)}?${(g.fetch_max_m/1852).toFixed(2)} nm (scan limit 6 nm).`);
+        else if(valid(g.mapped_shore_min_m))evidence.push(`Nearest mapped upwind shoreline intersection: ${(g.mapped_shore_min_m/1852).toFixed(2)} nm; incomplete coverage means this is not verified clear-water fetch.`);
+        if(g.start_surface==='land')blockers.push('The course centre is mapped on land. Check the course coordinates or shoreline data; no recovery uplift is made.');
+        evidence.push(`Geography: ${g.name}; ${g.source}; snapshot ${g.source_date}.`);
+      }
       if(exposure.wake)evidence.push('Upwind terrain/roughness supports a real wake as well as gust and shift variability; it does not prove the model wind deficit is excessive.');
       if(ref) {
         evidence.push(`Same-model reference ${ref.wind_speed_10m.toFixed(1)} kt versus local ${h.wind_speed_10m.toFixed(1)} kt at the same valid time.`);
@@ -120,10 +129,10 @@ const ForecastReasoning = (() => {
         if(!aligned)blockers.push('Local and reference directions differ by more than 30 degrees.');
         if(!geometry)blockers.push('Reference is too close/far away or resolves to the same model grid cell.');
         if(valid(spread)&&spread>6)blockers.push('Model disagreement exceeds 6 kt; an upward adjustment is not sufficiently constrained.');
-        if(reference.confirmed_exposed&&geometry&&aligned&&gap>=3&&momentum&&mixing&&exposure.known&&p.model_name===input.model&&!(valid(spread)&&spread>6)) {
+        if(reference.confirmed_exposed&&geometry&&aligned&&gap>=3&&momentum&&mixing&&exposure.known&&exposure.geography?.start_surface!=='land'&&p.model_name===input.model&&!(valid(spread)&&spread>6)) {
           // Scenario, not trained correction: recover 25-50% of the model deficit,
           // reduced when a mapped wake supports genuine shelter. Hard cap 4 kt.
-          const recovery=exposure.wake||!terrain?.features_available?0.25:0.5;
+          const recovery=exposure.wake||!terrain?.features_available||(exposure.geography&&!exposure.geography.complete)?0.25:0.5;
           uplift=Math.min(4,gap*recovery,(state.aloft.wind_speed_kt-h.wind_speed_10m)*0.25);
           evidence.push(`Exposed-water recovery scenario: ${(recovery*100).toFixed(0)}% of the reference deficit, capped at 4 kt and 25% of the aloft wind surplus. These coefficients are uncalibrated.`);
         } else if(gap>=3)blockers.push('The reference deficit alone does not justify a higher harbour wind; the full mixing/exposure criteria are not met.');
@@ -176,9 +185,9 @@ const ForecastReasoning = (() => {
     const hourly=result.rows.map(r=>`<tr><td>${escape(r.time.replace('T',' '))}</td><td>${fmt(r.model_mean)}</td><td>${fmt(r.working_low)}-${fmt(r.working_high)}</td><td>${fmt(r.model_gust)}</td><td>${fmt(r.planning_gust_high)}</td><td>${escape(r.confidence)}</td></tr>`).join('');
     const trends=result.evolution.map(day=>`<h3>${escape(day.day)}: evolution and synoptic interpretation</h3>${list(day.evidence)}${list(day.hypotheses)}`).join('');
     const details=result.rows.map(r=>`<details><summary>${escape(r.time.replace('T',' '))} — evidence and constraints</summary>${list(r.evidence)}${r.blockers.length?'<strong>Constraints</strong>'+list(r.blockers):''}</details>`).join('');
-    return `<section class="panel reasoning-section"><h2>Interpreted sailing forecast</h2>${result.narrative?storyEngine().render(result.narrative,escape):""}<details class="technical-forecast"><summary>Forecast numbers and calculation details</summary><p><strong>${escape(result.summary)}</strong></p><p class="map-caption">${escape(result.method)}</p>${result.reference?`<p>Reference: ${escape(result.reference.label||'Exposed reference')} at ${result.reference.latitude.toFixed(4)}, ${result.reference.longitude.toFixed(4)} (${escape(result.reference.model)}); exposure ${result.reference.confirmed_exposed?'confirmed by user':'unconfirmed'}.</p>`:''}<table><thead><tr><th>Local time</th><th>Model mean kt</th><th>Working mean range kt</th><th>Local model gust kt</th><th>Planning gust bound kt</th><th>Interpretation confidence</th></tr></thead><tbody>${hourly}</tbody></table><p class="map-caption">The gust bound uses local model gusts and, only for a supported exposed-water scenario, reference model gusts. It is not a guaranteed peak. Original model values are retained below.</p>${trends}${result.tactics?.length?'<h3>Sailing implications</h3>'+list(result.tactics):''}<h3>Hourly reasoning</h3>${details}<h3>Data limitations</h3>${list(result.limitations)}<p class="map-caption">Terrain heights: Copernicus DEM GLO-90 via Open-Meteo. Mapped roughness/islands: OpenStreetMap contributors where available. Neither source resolves a turbulent wake simulation.</p></details></section>`;
+    return `<section class="panel reasoning-section"><h2>Interpreted sailing forecast</h2>${result.narrative?storyEngine().render(result.narrative,escape):""}<details class="technical-forecast"><summary>Forecast numbers and calculation details</summary><p><strong>${escape(result.summary)}</strong></p><p class="map-caption">${escape(result.method)}</p>${result.reference?`<p>Reference: ${escape(result.reference.label||'Exposed reference')} at ${result.reference.latitude.toFixed(4)}, ${result.reference.longitude.toFixed(4)} (${escape(result.reference.model)}); exposure ${result.reference.confirmed_exposed?'confirmed by user':'unconfirmed'}.</p>`:''}<table><thead><tr><th>Local time</th><th>Model mean kt</th><th>Working mean range kt</th><th>Local model gust kt</th><th>Planning gust bound kt</th><th>Interpretation confidence</th></tr></thead><tbody>${hourly}</tbody></table><p class="map-caption">The gust bound uses local model gusts and, only for a supported exposed-water scenario, reference model gusts. It is not a guaranteed peak. Original model values are retained above.</p>${trends}${result.tactics?.length?'<h3>Sailing implications</h3>'+list(result.tactics):''}<h3>Hourly reasoning</h3>${details}<h3>Data limitations</h3>${list(result.limitations)}<p class="map-caption">Terrain: local elevation grid when supplied, otherwise Copernicus DEM GLO-90 via Open-Meteo. Full shoreline and obstacle geometry: imported venue pack or ? OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright). Land-cover classes indicate possible roughness, not measured roughness length. Neither source resolves a turbulent wake simulation.</p></details></section>`;
   }
-  return {analyze,render,profileState,terrainAt,terrainPoints,geometry,nearby,stamp};
+  return {analyze,render,profileState,terrainAt,terrainPoints,destination,geometry,nearby,stamp};
 })();
 globalThis.ForecastReasoning = ForecastReasoning;
 if(typeof module!=='undefined')module.exports=ForecastReasoning;

@@ -160,6 +160,143 @@ const Sounding = (() => {
 globalThis.Sounding = Sounding;
 if (typeof module !== 'undefined') module.exports = Sounding;
 
+/* Small local geography engine: WGS84 GeoJSON and optional regular elevation grid.
+ * Distances use a local tangent plane; intended for harbour-scale (<25 km) scans.
+ */
+const BrowserGeography = (() => {
+  const finite=Number.isFinite, kinds=new Set(['water','land','island','woodland','built-up roughness','shoreline']);
+  const rad=Math.PI/180;
+  function xy(p,origin) {return [(p[0]-origin.longitude)*111195*Math.cos(origin.latitude*rad),(p[1]-origin.latitude)*111195];}
+  function insideRing(p,ring) {
+    let yes=false;
+    for(let i=0,j=ring.length-1;i<ring.length;j=i++) {
+      const a=ring[i],b=ring[j];
+      if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])yes=!yes;
+    }
+    return yes;
+  }
+  const polygons=g=>g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];
+  const contains=(g,p)=>polygons(g).some(rings=>insideRing(p,rings[0])&&!rings.slice(1).some(r=>insideRing(p,r)));
+  const lines=g=>g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:polygons(g).flat();
+  const inBox=(bbox,p)=>p[0]>=bbox[0]&&p[0]<=bbox[2]&&p[1]>=bbox[1]&&p[1]<=bbox[3];
+  function validate(pack) {
+    if(pack?.version!==1||pack?.type!=='FeatureCollection'||!Array.isArray(pack.features)||pack.features.length>20000)throw Error('Expected a version 1 geography FeatureCollection (at most 20,000 features).');
+    if(!Array.isArray(pack.bbox)||pack.bbox.length!==4||!pack.bbox.every(finite)||pack.bbox[0]>=pack.bbox[2]||pack.bbox[1]>=pack.bbox[3]||pack.bbox[0]<-180||pack.bbox[2]>180||pack.bbox[1]<-85||pack.bbox[3]>85)throw Error('Geography needs a valid WGS84 bbox [west,south,east,north].');
+    if(typeof pack.source!=='string'||!pack.source.trim()||typeof pack.source_date!=='string'||!pack.source_date.trim())throw Error('Geography needs source attribution and source_date.');
+    let count=0;
+    for(const f of pack.features) {
+      if(!kinds.has(f.properties?.kind)||!f.geometry||!['Polygon','MultiPolygon','LineString','MultiLineString'].includes(f.geometry.type))throw Error('Unsupported geography kind or geometry.');
+      if(['water','land','island','woodland','built-up roughness'].includes(f.properties.kind)&&!polygons(f.geometry).length)throw Error('Area features need Polygon or MultiPolygon geometry.');
+      const rings=lines(f.geometry);if(!rings.length)throw Error('Empty geometry.');
+      for(const ring of rings) {
+        if(!Array.isArray(ring)||ring.length<2)throw Error('Empty geometry line.');
+        for(const p of ring)if(!Array.isArray(p)||p.length<2||!finite(p[0])||!finite(p[1])||Math.abs(p[0])>180||Math.abs(p[1])>85)throw Error('Invalid WGS84 coordinate.');
+        count+=ring.length;
+      }
+      for(const poly of polygons(f.geometry))for(const ring of poly)if(ring.length<4||ring[0][0]!==ring.at(-1)[0]||ring[0][1]!==ring.at(-1)[1])throw Error('Polygon rings must be closed.');
+      if(count>500000)throw Error('Geography exceeds 500,000 vertices; clip it to the venue.');
+    }
+    const g=pack.elevation_grid;
+    if(g) {
+      if(!Number.isInteger(g.width)||!Number.isInteger(g.height)||g.width<2||g.height<2||g.width*g.height>1000000||!Array.isArray(g.values)||g.values.length!==g.width*g.height||!g.values.every(v=>v===null||finite(v)))throw Error('Invalid elevation grid dimensions or values.');
+      if(!Array.isArray(g.bbox)||g.bbox.length!==4||!g.bbox.every(finite)||g.bbox[0]>=g.bbox[2]||g.bbox[1]>=g.bbox[3]||typeof g.source!=='string')throw Error('Elevation grid needs a WGS84 bbox and source.');
+    }
+    return pack;
+  }
+  function elevation(pack,p) {
+    const g=pack?.elevation_grid;if(!g||!inBox(g.bbox,p))return null;
+    // Bilinear interpolation; north-to-south rows, west-to-east columns. No-data stays unknown.
+    const x=(p[0]-g.bbox[0])/(g.bbox[2]-g.bbox[0])*(g.width-1),y=(g.bbox[3]-p[1])/(g.bbox[3]-g.bbox[1])*(g.height-1);
+    const i=Math.min(g.width-2,Math.floor(x)),j=Math.min(g.height-2,Math.floor(y)),a=x-i,b=y-j;
+    const vs=[g.values[j*g.width+i],g.values[j*g.width+i+1],g.values[(j+1)*g.width+i],g.values[(j+1)*g.width+i+1]];
+    return vs.every(finite)?vs[0]*(1-a)*(1-b)+vs[1]*a*(1-b)+vs[2]*(1-a)*b+vs[3]*a*b:null;
+  }
+  function joinRings(parts) {
+    const pending=parts.map(p=>p.slice()),out=[];const same=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+    while(pending.length) {
+      const ring=pending.pop();let change=true;
+      while(!same(ring[0],ring.at(-1))&&change) {
+        change=false;
+        for(let i=0;i<pending.length;i++) {
+          let p=pending[i];if(same(ring.at(-1),p.at(-1)))p=[...p].reverse();
+          if(same(ring.at(-1),p[0])){ring.push(...p.slice(1));pending.splice(i,1);change=true;break;}
+        }
+      }
+      if(ring.length>=4&&same(ring[0],ring.at(-1)))out.push(ring);
+    }
+    return out;
+  }
+  function fromOverpass(data,bbox) {
+    const features=[];
+    for(const item of data.elements||[]) {
+      const t=item.tags||{};
+      const kind=t.natural==='coastline'?'shoreline':t.place==='island'?'island':t.natural==='water'||t.water?'water':t.natural==='wood'||t.landuse==='forest'?'woodland':/^(residential|industrial|commercial|retail)$/.test(t.landuse||'')?'built-up roughness':null;
+      if(!kind)continue;
+      const convert=g=>(g||[]).filter(p=>finite(p.lon)&&finite(p.lat)).map(p=>[p.lon,p.lat]);
+      let geometry;
+      if(item.type==='relation') {
+        const members=item.members||[],outer=joinRings(members.filter(m=>m.role==='outer'||!m.role).map(m=>convert(m.geometry)).filter(p=>p.length>=2));
+        const inner=joinRings(members.filter(m=>m.role==='inner').map(m=>convert(m.geometry)).filter(p=>p.length>=2));
+        if(outer.length)geometry={type:'MultiPolygon',coordinates:outer.map(r=>[r,...inner.filter(h=>insideRing(h[0],r))])};
+      } else {
+        const c=convert(item.geometry);
+        if(c.length>=2)geometry=kind==='shoreline'?{type:'LineString',coordinates:c}:c.length>=4&&c[0][0]===c.at(-1)[0]&&c[0][1]===c.at(-1)[1]?{type:'Polygon',coordinates:[c]}:null;
+      }
+      if(geometry)features.push({type:'Feature',properties:{kind,name:t.name||null},geometry});
+    }
+    return validate({type:'FeatureCollection',version:1,name:'Live OpenStreetMap geometry',bbox,source:'© OpenStreetMap contributors, ODbL — https://www.openstreetmap.org/copyright',source_date:data.osm3s?.timestamp_osm_base||new Date().toISOString(),coverage_complete:false,features});
+  }
+  function exposure(pack,origin,bearing,waterConfirmed=false,reachM=11112) {
+    if(!pack||!finite(bearing)||!inBox(pack.bbox,[origin.longitude,origin.latitude]))return null;
+    const start=[origin.longitude,origin.latitude],project=p=>xy(p,origin);
+    const surface=p=>{
+      if(!inBox(pack.bbox,p))return 'unknown';
+      if(pack.features.some(f=>['land','island'].includes(f.properties.kind)&&contains(f.geometry,p)))return 'land';
+      if(pack.features.some(f=>f.properties.kind==='water'&&contains(f.geometry,p)))return 'water';
+      return pack.coverage_complete===true?'land':'unknown';
+    };
+    const startSurface=surface(start),obstacles=new Map(),rays=[];
+    for(const offset of [-30,-15,0,15,30]) {
+      const angle=(bearing+offset)*rad,dir=[Math.sin(angle),Math.cos(angle)];
+      const end=[origin.longitude+dir[0]*reachM/(111195*Math.cos(origin.latitude*rad)),origin.latitude+dir[1]*reachM/111195];
+      const cuts=[0,reachM],shore=[];
+      for(let n=0;n<pack.features.length;n++) {
+        const f=pack.features[n];let first=contains(f.geometry,start)?0:Infinity;
+        for(const line of lines(f.geometry))for(let i=1;i<line.length;i++) {
+          const a=project(line[i-1]),b=project(line[i]),v=[b[0]-a[0],b[1]-a[1]],cross=dir[0]*v[1]-dir[1]*v[0];
+          if(Math.abs(cross)<1e-9)continue;
+          const d=(a[0]*v[1]-a[1]*v[0])/cross,t=(a[0]*dir[1]-a[1]*dir[0])/cross;
+          if(d>=0&&d<=reachM&&t>=0&&t<=1) {
+            cuts.push(d);first=Math.min(first,d);
+            if(['shoreline','land','island','water'].includes(f.properties.kind))shore.push(d);
+          }
+        }
+        if(finite(first)&&['island','woodland','built-up roughness'].includes(f.properties.kind)) {
+          const old=obstacles.get(n);if(!old||first<old.distance_nm*1852)obstacles.set(n,{kind:f.properties.kind,name:f.properties.name||null,distance_nm:first/1852,bearing_deg:(bearing+offset+360)%360,geometry_based:true});
+        }
+      }
+      cuts.sort((a,b)=>a-b);let land=0,unknown=0,fetch=0,stillWater=startSurface==='water';
+      for(let i=1;i<cuts.length;i++) {
+        const mid=(cuts[i-1]+cuts[i])/2,p=[start[0]+dir[0]*mid/(111195*Math.cos(origin.latitude*rad)),start[1]+dir[1]*mid/111195],s=surface(p),length=cuts[i]-cuts[i-1];
+        if(s==='land')land+=length;if(s==='unknown')unknown+=length;
+        if(stillWater&&s==='water')fetch=cuts[i];else stillWater=false;
+      }
+      rays.push({bearing_deg:(bearing+offset+360)%360,fetch_m:startSurface==='water'?fetch:null,
+        mapped_shore_m:(startSurface==='water'||waterConfirmed)&&startSurface!=='land'&&shore.length?Math.min(...shore):null,
+        land_m:land,unknown_m:unknown,complete:pack.coverage_complete===true&&unknown<0.1&&inBox(pack.bbox,end),reach_m:reachM});
+    }
+    const exact=rays.filter(r=>r.complete&&r.fetch_m!==null),mapped=rays.map(r=>r.mapped_shore_m).filter(finite);
+    return {rays,start_surface:startSurface,obstacles:[...obstacles.values()].sort((a,b)=>a.distance_nm-b.distance_nm),
+      fetch_min_m:exact.length===rays.length?Math.min(...exact.map(r=>r.fetch_m)):null,
+      fetch_max_m:exact.length===rays.length?Math.max(...exact.map(r=>r.fetch_m)):null,
+      mapped_shore_min_m:mapped.length?Math.min(...mapped):null,complete:exact.length===rays.length,
+      source:pack.source,source_date:pack.source_date,name:pack.name||'Local geography'};
+  }
+  return {validate,elevation,fromOverpass,exposure,contains,inBox};
+})();
+globalThis.BrowserGeography=BrowserGeography;
+if(typeof module!=='undefined')module.exports=BrowserGeography;
+
 /* Plain-language presentation of the calculated evidence. No new wind corrections.
  * Skew-T and parcel explanations follow NOAA JetStream; cloud levels are estimates.
  */
@@ -313,6 +450,14 @@ const ForecastStory = (() => {
           land.push('Air crossing hills, islands or woodland can be slowed and stirred into a wake. After it returns over water it may speed up again, but the recovery depends on distance, stability and the shape of the shoreline. Expect the possibility of exposed pressure patches alongside genuinely sheltered water.');
         } else if(exposure.known)land.push(`For the roughly ${compass(h.wind_direction_10m)} wind at ${stamp(h).slice(11)}, the sampled terrain does not show a substantial upwind rise. That is not proof of clear fetch: small islands, trees and shoreline effects may still be unresolved.`);
         else land.push('The upwind land assessment is incomplete. We cannot say from these data which hills or islands are sheltering the course, or how quickly wind will recover over water.');
+        if(exposure.geography) {
+          const g=exposure.geography;
+          if(g.start_surface==='land')land.push('The course centre falls on mapped land. Check the selected course point and the age of the shoreline data before using this exposure assessment.');
+          if(g.complete)land.push(`Across five directions around the forecast wind, mapped uninterrupted water fetch ranges from ${(g.fetch_min_m/1852).toFixed(2)} to ${(g.fetch_max_m/1852).toFixed(2)} nautical miles, with a six-mile scan limit. A shorter run over water leaves less distance for air to adjust after crossing land.`);
+          else if(valid(g.mapped_shore_min_m))land.push(`One of the upwind rays meets a mapped shore within ${(g.mapped_shore_min_m/1852).toFixed(2)} nautical miles. This is a provisional mapped distance: incomplete shoreline coverage could hide a closer obstacle, so it is not a verified clear-water fetch.`);
+          else land.push('The shoreline data do not establish a complete upwind water fetch here. An absent intersection is not proof of open water.');
+          land.push(`Local geography source: ${g.source}; dated ${g.source_date}. Wooded or built-up areas indicate possible drag and wake turbulence; their outlines do not tell us a measured wind-speed reduction.`);
+        }
         const earlier=helpers.terrainAt(input.terrain,hs[0].wind_direction_10m);
         if(hs.length>1&&earlier.known&&exposure.known&&Math.abs(delta(hs[0].wind_direction_10m,h.wind_direction_10m))>=20)
           land.push(`The model wind turns from ${compass(hs[0].wind_direction_10m)} toward ${compass(h.wind_direction_10m)} during the period. That puts different land upwind, so shelter and pressure patches may move even if the overall wind speed changes little.`);
@@ -388,14 +533,16 @@ const ForecastReasoning = (() => {
       mixing:ri.some(l=>l.ri<0.25), min_ri:ri.length?Math.min(...ri.map(l=>l.ri)):null,
       moist_rh:avg(levels.filter(l=>l.pressure_hpa>=700&&l.pressure_hpa<=850).map(l=>l.relative_humidity_pct))};
   }
+  const G=()=>globalThis.BrowserGeography || (typeof require==='function'?require('./geography.js'):null);
   function terrainAt(terrain,direction) {
     if(!terrain)return {known:false,obstacles:[],max_relief:null};
     const samples=(terrain.samples||[]).filter(s=>valid(s.elevation_m)&&Math.abs(turn(direction,s.bearing_deg))<=35);
     const origin=terrain.origin_elevation_m;
     const high=samples.reduce((a,b)=>!a||b.elevation_m>a.elevation_m?b:a,null);
     const relief=high&&valid(origin)?Math.max(0,high.elevation_m-origin):null;
-    const obstacles=(terrain.features||[]).filter(f=>Math.abs(turn(direction,f.bearing_deg))<=35 && f.distance_nm<=6);
-    return {known:samples.length>0,obstacles,max_relief:relief,high,
+    const geography=terrain.geography&&terrain.location?G()?.exposure(terrain.geography,terrain.location,direction,terrain.water_confirmed):null;
+    const obstacles=geography?geography.obstacles:(terrain.features||[]).filter(f=>Math.abs(turn(direction,f.bearing_deg))<=35 && f.distance_nm<=6);
+    return {known:samples.length>0,obstacles,max_relief:relief,high,geography,
       wake:(valid(relief)&&relief>=30)||obstacles.length>0};
   }
   function trends(profiles,hours) {
@@ -464,7 +611,14 @@ const ForecastReasoning = (() => {
         if(state.d.marine_delta>1.5)blockers.push('Air is appreciably warmer than the water; marine stabilisation weakens the recovery hypothesis.');
       } else blockers.push('No sounding within 90 minutes of this forecast hour.');
       if(exposure.high)evidence.push(`Upwind DEM peak ${exposure.high.elevation_m.toFixed(0)} m at ${exposure.high.bearing_deg.toFixed(0)} degrees / ${exposure.high.distance_nm.toFixed(1)} nm; direction cone +/-35 degrees.`);
-      if(exposure.obstacles.length)evidence.push(`Upwind mapped features: ${exposure.obstacles.slice(0,3).map(f=>f.name||f.kind).join(', ')}. Centroid bearings approximate their exposure.`);
+      if(exposure.obstacles.length)evidence.push(`Upwind mapped features: ${exposure.obstacles.slice(0,3).map(f=>f.name||f.kind).join(', ')}. ${exposure.geography?'Full footprints intersect the upwind rays.':'Centroid bearings approximate their exposure.'}`);
+      if(exposure.geography) {
+        const g=exposure.geography;
+        if(g.complete)evidence.push(`Mapped uninterrupted water fetch across five upwind rays: ${(g.fetch_min_m/1852).toFixed(2)}?${(g.fetch_max_m/1852).toFixed(2)} nm (scan limit 6 nm).`);
+        else if(valid(g.mapped_shore_min_m))evidence.push(`Nearest mapped upwind shoreline intersection: ${(g.mapped_shore_min_m/1852).toFixed(2)} nm; incomplete coverage means this is not verified clear-water fetch.`);
+        if(g.start_surface==='land')blockers.push('The course centre is mapped on land. Check the course coordinates or shoreline data; no recovery uplift is made.');
+        evidence.push(`Geography: ${g.name}; ${g.source}; snapshot ${g.source_date}.`);
+      }
       if(exposure.wake)evidence.push('Upwind terrain/roughness supports a real wake as well as gust and shift variability; it does not prove the model wind deficit is excessive.');
       if(ref) {
         evidence.push(`Same-model reference ${ref.wind_speed_10m.toFixed(1)} kt versus local ${h.wind_speed_10m.toFixed(1)} kt at the same valid time.`);
@@ -477,10 +631,10 @@ const ForecastReasoning = (() => {
         if(!aligned)blockers.push('Local and reference directions differ by more than 30 degrees.');
         if(!geometry)blockers.push('Reference is too close/far away or resolves to the same model grid cell.');
         if(valid(spread)&&spread>6)blockers.push('Model disagreement exceeds 6 kt; an upward adjustment is not sufficiently constrained.');
-        if(reference.confirmed_exposed&&geometry&&aligned&&gap>=3&&momentum&&mixing&&exposure.known&&p.model_name===input.model&&!(valid(spread)&&spread>6)) {
+        if(reference.confirmed_exposed&&geometry&&aligned&&gap>=3&&momentum&&mixing&&exposure.known&&exposure.geography?.start_surface!=='land'&&p.model_name===input.model&&!(valid(spread)&&spread>6)) {
           // Scenario, not trained correction: recover 25-50% of the model deficit,
           // reduced when a mapped wake supports genuine shelter. Hard cap 4 kt.
-          const recovery=exposure.wake||!terrain?.features_available?0.25:0.5;
+          const recovery=exposure.wake||!terrain?.features_available||(exposure.geography&&!exposure.geography.complete)?0.25:0.5;
           uplift=Math.min(4,gap*recovery,(state.aloft.wind_speed_kt-h.wind_speed_10m)*0.25);
           evidence.push(`Exposed-water recovery scenario: ${(recovery*100).toFixed(0)}% of the reference deficit, capped at 4 kt and 25% of the aloft wind surplus. These coefficients are uncalibrated.`);
         } else if(gap>=3)blockers.push('The reference deficit alone does not justify a higher harbour wind; the full mixing/exposure criteria are not met.');
@@ -533,9 +687,9 @@ const ForecastReasoning = (() => {
     const hourly=result.rows.map(r=>`<tr><td>${escape(r.time.replace('T',' '))}</td><td>${fmt(r.model_mean)}</td><td>${fmt(r.working_low)}-${fmt(r.working_high)}</td><td>${fmt(r.model_gust)}</td><td>${fmt(r.planning_gust_high)}</td><td>${escape(r.confidence)}</td></tr>`).join('');
     const trends=result.evolution.map(day=>`<h3>${escape(day.day)}: evolution and synoptic interpretation</h3>${list(day.evidence)}${list(day.hypotheses)}`).join('');
     const details=result.rows.map(r=>`<details><summary>${escape(r.time.replace('T',' '))} — evidence and constraints</summary>${list(r.evidence)}${r.blockers.length?'<strong>Constraints</strong>'+list(r.blockers):''}</details>`).join('');
-    return `<section class="panel reasoning-section"><h2>Interpreted sailing forecast</h2>${result.narrative?storyEngine().render(result.narrative,escape):""}<details class="technical-forecast"><summary>Forecast numbers and calculation details</summary><p><strong>${escape(result.summary)}</strong></p><p class="map-caption">${escape(result.method)}</p>${result.reference?`<p>Reference: ${escape(result.reference.label||'Exposed reference')} at ${result.reference.latitude.toFixed(4)}, ${result.reference.longitude.toFixed(4)} (${escape(result.reference.model)}); exposure ${result.reference.confirmed_exposed?'confirmed by user':'unconfirmed'}.</p>`:''}<table><thead><tr><th>Local time</th><th>Model mean kt</th><th>Working mean range kt</th><th>Local model gust kt</th><th>Planning gust bound kt</th><th>Interpretation confidence</th></tr></thead><tbody>${hourly}</tbody></table><p class="map-caption">The gust bound uses local model gusts and, only for a supported exposed-water scenario, reference model gusts. It is not a guaranteed peak. Original model values are retained below.</p>${trends}${result.tactics?.length?'<h3>Sailing implications</h3>'+list(result.tactics):''}<h3>Hourly reasoning</h3>${details}<h3>Data limitations</h3>${list(result.limitations)}<p class="map-caption">Terrain heights: Copernicus DEM GLO-90 via Open-Meteo. Mapped roughness/islands: OpenStreetMap contributors where available. Neither source resolves a turbulent wake simulation.</p></details></section>`;
+    return `<section class="panel reasoning-section"><h2>Interpreted sailing forecast</h2>${result.narrative?storyEngine().render(result.narrative,escape):""}<details class="technical-forecast"><summary>Forecast numbers and calculation details</summary><p><strong>${escape(result.summary)}</strong></p><p class="map-caption">${escape(result.method)}</p>${result.reference?`<p>Reference: ${escape(result.reference.label||'Exposed reference')} at ${result.reference.latitude.toFixed(4)}, ${result.reference.longitude.toFixed(4)} (${escape(result.reference.model)}); exposure ${result.reference.confirmed_exposed?'confirmed by user':'unconfirmed'}.</p>`:''}<table><thead><tr><th>Local time</th><th>Model mean kt</th><th>Working mean range kt</th><th>Local model gust kt</th><th>Planning gust bound kt</th><th>Interpretation confidence</th></tr></thead><tbody>${hourly}</tbody></table><p class="map-caption">The gust bound uses local model gusts and, only for a supported exposed-water scenario, reference model gusts. It is not a guaranteed peak. Original model values are retained above.</p>${trends}${result.tactics?.length?'<h3>Sailing implications</h3>'+list(result.tactics):''}<h3>Hourly reasoning</h3>${details}<h3>Data limitations</h3>${list(result.limitations)}<p class="map-caption">Terrain: local elevation grid when supplied, otherwise Copernicus DEM GLO-90 via Open-Meteo. Full shoreline and obstacle geometry: imported venue pack or ? OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright). Land-cover classes indicate possible roughness, not measured roughness length. Neither source resolves a turbulent wake simulation.</p></details></section>`;
   }
-  return {analyze,render,profileState,terrainAt,terrainPoints,geometry,nearby,stamp};
+  return {analyze,render,profileState,terrainAt,terrainPoints,destination,geometry,nearby,stamp};
 })();
 globalThis.ForecastReasoning = ForecastReasoning;
 if(typeof module!=='undefined')module.exports=ForecastReasoning;
@@ -710,6 +864,39 @@ const venueLatitude = document.querySelector("#venue-latitude");
 const venueLongitude = document.querySelector("#venue-longitude");
 const raceAreaName = document.querySelector("#race-area-name");
 const raceRadius = document.querySelector("#race-radius");
+const courseLatitude = document.querySelector("#course-latitude");
+const courseLongitude = document.querySelector("#course-longitude");
+const geographyStatus = document.querySelector("#geography-status");
+courseLatitude.addEventListener('change', updateVenueFromInputs);
+courseLongitude.addEventListener('change', updateVenueFromInputs);
+document.querySelector('#geography-file').addEventListener('change', async event => {
+  const file=event.target.files[0];if(!file)return;
+  try {
+    if(file.size>20*1024*1024)throw Error('Clip the geography file below 20 MB.');
+    const pack=BrowserGeography.validate(JSON.parse(await file.text()));
+    globalThis.activeGeographyPack=pack;reasoningTerrainCache.clear();renderGeographyPack(pack);
+    geographyStatus.textContent=`Loaded ${pack.name||file.name}: ${pack.features.length} geometries; ${pack.source_date}.`;
+    try {localStorage.setItem('sailing-geography-v1',JSON.stringify(pack));}catch(_){geographyStatus.textContent+=' Loaded for this session; browser storage is full.';}
+  } catch(error) {geographyStatus.textContent=`Geography not loaded: ${error.message}`;}
+});
+document.querySelector('#geography-clear').addEventListener('click',()=>{
+  globalThis.activeGeographyPack=null;globalThis.lastGeographyPack=null;reasoningTerrainCache.clear();
+  try{localStorage.removeItem('sailing-geography-v1');}catch(_){}
+  if(state.geographyLayer){state.geographyLayer.remove();state.geographyLayer=null;}
+  document.querySelector('#geography-file').value='';
+  geographyStatus.textContent='Imported geography cleared; using automatic terrain and OSM geometry.';
+});
+document.querySelector('#geography-export').addEventListener('click',()=>{
+  const pack=globalThis.activeGeographyPack||globalThis.lastGeographyPack;
+  if(!pack){geographyStatus.textContent='Generate a forecast or import a geography pack first.';return;}
+  const url=URL.createObjectURL(new Blob([JSON.stringify(pack)],{type:'application/json'}));
+  const link=document.createElement('a');link.href=url;link.download='sailing-geography.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+function renderGeographyPack(pack) {
+  if(state.geographyLayer)state.geographyLayer.remove();
+  state.geographyLayer=L.geoJSON(pack,{style:f=>({color:f.properties.kind==='water'?'#287eaf':f.properties.kind==='woodland'?'#468b42':'#956c37',weight:1,fillOpacity:0.12})}).addTo(map);
+}
+
 const modelSelect = document.querySelector("#model-select");
 const compareModels = document.querySelector("#compare-models");
 const modelNote = document.querySelector("#model-note");
@@ -727,7 +914,11 @@ raceAreaName.addEventListener("change", updateVenueFromInputs);
 raceRadius.addEventListener("change", updateVenueFromInputs);
 windMapTime.addEventListener("change", renderWindMapOverlay);
 mapModeSelect.addEventListener("change", renderWindMapOverlay);
-map.on("click", (event) => setVenuePoint(event.latlng.lat, event.latlng.lng));
+map.on("click", event => {
+  if(document.querySelector('#map-click-target').value==='course') {
+    courseLatitude.value=event.latlng.lat.toFixed(4);courseLongitude.value=event.latlng.lng.toFixed(4);updateVenueFromInputs();
+  } else setVenuePoint(event.latlng.lat,event.latlng.lng);
+});
 printButton.addEventListener("click", async () => {
   if (reportFrame.contentWindow) {
     statusEl.textContent = "Preparing report images for print...";
@@ -742,6 +933,12 @@ init();
 
 function init() {
   setDefaultDate();
+  try {
+    const pack=localStorage.getItem('sailing-geography-v1');
+    if(pack){globalThis.activeGeographyPack=BrowserGeography.validate(JSON.parse(pack));renderGeographyPack(globalThis.activeGeographyPack);geographyStatus.textContent='Restored local geography: '+(globalThis.activeGeographyPack.name||'venue pack');}
+    const course=JSON.parse(localStorage.getItem('sailing-course-v1')||'null');
+    if(course){courseLatitude.value=course.latitude;courseLongitude.value=course.longitude;}
+  }catch(_){geographyStatus.textContent='Saved geography unavailable; import it again or use the automatic scan.';}
   renderModelControls();
   statusEl.textContent = "Click the map or enter coordinates to set a custom venue.";
 }
@@ -799,7 +996,12 @@ function updateVenueFromInputs() {
   const radiusNm = Number(raceRadius.value || 2);
   const key = slugify(venueName.value) || `custom_${latitude.toFixed(4)}_${longitude.toFixed(4)}`;
   state.selectedVenue = { key, name: venueName.value || "Custom venue", latitude, longitude, timezone: "auto" };
-  state.selectedRaceArea = { name: raceAreaName.value || "Race area", latitude, longitude, radius_nm: radiusNm };
+  const courseLat=courseLatitude.value.trim(),courseLon=courseLongitude.value.trim();
+  if(Boolean(courseLat)!==Boolean(courseLon)||courseLat&&(!Number.isFinite(Number(courseLat))||Math.abs(Number(courseLat))>85||!Number.isFinite(Number(courseLon))||Math.abs(Number(courseLon))>180)) {
+    state.selectedRaceArea=null;statusEl.textContent='Enter both valid course coordinates, or leave both blank.';return;
+  }
+  state.selectedRaceArea = { name: raceAreaName.value || "Race area", latitude:courseLat?Number(courseLat):latitude, longitude:courseLon?Number(courseLon):longitude, radius_nm: radiusNm };
+  try {if(courseLat)localStorage.setItem('sailing-course-v1',JSON.stringify(state.selectedRaceArea));else localStorage.removeItem('sailing-course-v1');}catch(_){}
   clearWindMapOverlay();
   renderVenuePoint();
   renderRaceAreas();
@@ -848,13 +1050,17 @@ function renderRaceAreas() {
     fillOpacity: 0.18,
   }).addTo(map);
   circle.bindPopup(`<strong>${escapeHtml(area.name)}</strong><br>${area.radius_nm} nm race area`);
-  state.areaLayers.push(circle);
+  const centre=L.marker([area.latitude,area.longitude],{draggable:true,title:'Course centre'}).addTo(map);
+  centre.bindPopup('Course centre ? drag to move the forecast location.');
+  centre.on('dragend',()=>{const p=centre.getLatLng();courseLatitude.value=p.lat.toFixed(4);courseLongitude.value=p.lng.toFixed(4);updateVenueFromInputs();});
+  state.areaLayers.push(circle,centre);
 }
 
 async function generateForecast(event) {
   event.preventDefault();
+  updateVenueFromInputs();
   if (!state.selectedVenue || !state.selectedRaceArea) {
-    statusEl.textContent = "Click the map to set a venue first.";
+    if(!state.selectedVenue)statusEl.textContent = "Click the map to set a venue first.";
     return;
   }
   statusEl.textContent = "Fetching Open-Meteo data...";
@@ -881,8 +1087,8 @@ async function generateForecast(event) {
     },
     race_area: {
       name: form.get("race_area_name") || "Race area",
-      latitude: Number(form.get("latitude")),
-      longitude: Number(form.get("longitude")),
+      latitude: state.selectedRaceArea.latitude,
+      longitude: state.selectedRaceArea.longitude,
       radius_nm: Number(form.get("race_radius_nm") || 2),
     },
     date: form.get("date"),
@@ -892,6 +1098,7 @@ async function generateForecast(event) {
     model: form.get("model") || AUTO_PRIMARY_MODEL,
     profile_model: form.get("profile_model") || "auto",
     water_temperature_c: water === "" ? null : Number(water),
+    course_water: form.get("course_water") === "on",
     reference: refLat && refLon ? {latitude:Number(refLat),longitude:Number(refLon),confirmed_exposed:form.get("reference_exposed") === "on",label:"User-selected exposed reference"} : null,
     area_map_mode: form.get("area_map_mode") || "barbs",
     area_grid_size: normalizeAreaGridSize(form.get("area_grid_size")),
@@ -900,6 +1107,10 @@ async function generateForecast(event) {
   try {
     const result = await buildForecastResult(payload);
     state.reportHtml = result.html;
+    const geography=globalThis.lastGeographyPack;
+    if(geography){renderGeographyPack(geography);geographyStatus.textContent=`${geography.name||'Geography snapshot'}: ${geography.features.length} shapes; ${geography.coverage_complete?'complete water mask declared by source':'coverage incomplete; shore distances provisional'}.`;}
+    else {if(state.geographyLayer){state.geographyLayer.remove();state.geographyLayer=null;}geographyStatus.textContent='No usable geography for this report; see its data limitations.';}
+
     reportFrame.onload = () => {
       statusEl.textContent = "Report generated. Map images are loading; use Print Report after preview is visible.";
     };
@@ -927,33 +1138,47 @@ async function reasoningJson(url, options = {}) {
 }
 
 const reasoningTerrainCache = new Map();
-async function fetchReasoningTerrain(location) {
-  const engine=globalThis.ForecastReasoning;
-  const key=`${location.latitude.toFixed(4)},${location.longitude.toFixed(4)}`;
-  if(reasoningTerrainCache.has(key))return reasoningTerrainCache.get(key);
+async function fetchReasoningTerrain(location, waterConfirmed=false) {
+  const engine=globalThis.ForecastReasoning,geo=globalThis.BrowserGeography;
+  const key=`${location.latitude.toFixed(4)},${location.longitude.toFixed(4)},${Boolean(waterConfirmed)}`;
+  if(reasoningTerrainCache.has(key)){const cached=reasoningTerrainCache.get(key);globalThis.lastGeographyPack=cached.geography;globalThis.lastTerrainResult=cached;return cached;}
+  globalThis.lastGeographyPack=null;globalThis.lastTerrainResult=null;
   const points=engine.terrainPoints(location.latitude,location.longitude);
-  const query=`[out:json][timeout:10];(way(around:11112,${location.latitude},${location.longitude})["natural"="wood"];way(around:11112,${location.latitude},${location.longitude})["landuse"="forest"];way(around:11112,${location.latitude},${location.longitude})["landuse"~"residential|industrial|commercial"];nwr(around:11112,${location.latitude},${location.longitude})["place"="island"];);out tags center;`;
+  const imported=globalThis.activeGeographyPack;
+  const local=imported&&geo.inBox(imported.bbox,[location.longitude,location.latitude])?imported:null;
+  const corners=[engine.destination(location.latitude,location.longitude,225,9),engine.destination(location.latitude,location.longitude,45,9)];
+  const bbox=[corners[0].longitude,corners[0].latitude,corners[1].longitude,corners[1].latitude];
+  const box=`${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`;
+  const query=`[out:json][timeout:10];(way(${box})["natural"="coastline"];nwr(${box})["natural"="water"];nwr(${box})["natural"="wood"];nwr(${box})["landuse"="forest"];nwr(${box})["landuse"~"residential|industrial|commercial|retail"];nwr(${box})["place"="island"];);out geom;`;
+  const localElevations=points.map(p=>geo.elevation(local,[p.longitude,p.latitude]));
   const requests=await Promise.allSettled([
-    reasoningJson(`https://api.open-meteo.com/v1/elevation?${new URLSearchParams({latitude:points.map(p=>p.latitude.toFixed(5)).join(','),longitude:points.map(p=>p.longitude.toFixed(5)).join(',')})}`),
-    reasoningJson(`https://overpass-api.de/api/interpreter?${new URLSearchParams({data:query})}`),
+    localElevations.every(Number.isFinite)?Promise.resolve({elevation:localElevations}):reasoningJson(`https://api.open-meteo.com/v1/elevation?${new URLSearchParams({latitude:points.map(p=>p.latitude.toFixed(5)).join(','),longitude:points.map(p=>p.longitude.toFixed(5)).join(',')})}`),
+    local?Promise.resolve(local):reasoningJson(`https://overpass-api.de/api/interpreter?${new URLSearchParams({data:query})}`).then(data=>geo.fromOverpass(data,bbox)),
   ]);
-  const result={samples:[],features:[],features_available:false,warnings:[],origin_elevation_m:null};
+  const result={samples:[],features:[],features_available:false,warnings:[],origin_elevation_m:null,location,water_confirmed:Boolean(waterConfirmed),geography:null,elevation_source:'Copernicus GLO-90 via Open-Meteo'};
+  if(imported&&!local)result.warnings.push('Course is outside the imported geography extent; using the automatic scan.');
   if(requests[0].status==='fulfilled') {
     const elevations=requests[0].value.elevation||[];
-    result.origin_elevation_m=typeof elevations[0]==='number'?elevations[0]:null;
-    result.samples=points.slice(1).map((p,i)=>({...p,elevation_m:typeof elevations[i+1]==='number'?elevations[i+1]:null}));
-  } else result.warnings.push('Terrain elevation service unavailable; topographic exposure is unresolved.');
+    result.origin_elevation_m=Number.isFinite(localElevations[0])?localElevations[0]:(Number.isFinite(elevations[0])?elevations[0]:null);
+    result.samples=points.slice(1).map((p,i)=>({...p,elevation_m:Number.isFinite(localElevations[i+1])?localElevations[i+1]:(Number.isFinite(elevations[i+1])?elevations[i+1]:null)}));
+  } else result.warnings.push('Terrain elevation service unavailable; only local grid coverage can be used.');
+  if(local?.elevation_grid) {
+    result.elevation_source=local.elevation_grid.source+(localElevations.every(Number.isFinite)?'':' (partial coverage; GLO-90 fallback where available)');
+    const origin=geo.elevation(local,[location.longitude,location.latitude]);if(Number.isFinite(origin))result.origin_elevation_m=origin;
+    for(let bearing=0;bearing<360;bearing+=22.5)for(let distance=50;distance<=11112;distance+=50) {
+      const p=engine.destination(location.latitude,location.longitude,bearing,distance/1852),height=geo.elevation(local,[p.longitude,p.latitude]);
+      if(Number.isFinite(height))result.samples.push({...p,bearing_deg:bearing,distance_nm:distance/1852,elevation_m:height});
+    }
+  }
   if(requests[1].status==='fulfilled') {
-    result.features_available=!requests[1].value.remark;
-    if(requests[1].value.remark)result.warnings.push('Mapped-feature query was incomplete; obstacle coverage is uncertain.');
-    result.features=(requests[1].value.elements||[]).flatMap(item=>{
-      const point=item.center||item;
-      if(!Number.isFinite(point.lat)||!Number.isFinite(point.lon))return [];
-      const geo=engine.geometry(location.latitude,location.longitude,point.lat,point.lon);
-      return [{...geo,name:item.tags?.name||null,kind:item.tags?.place==='island'?'island':item.tags?.natural==='wood'||item.tags?.landuse==='forest'?'woodland':'built-up roughness'}];
-    }).filter(f=>f.distance_nm<=6);
-  } else result.warnings.push('Mapped islands/woodland/buildings unavailable; terrain scan cannot establish complete shelter or open-water fetch.');
-  if(result.samples.some(p=>p.elevation_m!=null)&&result.features_available)reasoningTerrainCache.set(key,result);
+    result.geography=requests[1].value;
+    // This flag means usable footprints, never a complete map or verified open fetch.
+    result.features_available=result.geography.features.some(f=>['island','woodland','built-up roughness'].includes(f.properties.kind));
+    globalThis.lastGeographyPack=result.geography;
+    if(!result.geography.coverage_complete)result.warnings.push('Shoreline/land-cover coverage is not certified complete. Mapped shore distances are provisional, not verified unobstructed fetch.');
+  } else result.warnings.push('Full shoreline and obstacle geometry unavailable; shelter and water fetch remain unresolved.');
+  if(result.samples.some(p=>p.elevation_m!=null)&&result.geography)reasoningTerrainCache.set(key,result);
+  globalThis.lastTerrainResult=result;
   return result;
 }
 
@@ -982,17 +1207,18 @@ async function addForecastReasoning(payload, result) {
   const profiles=context.profiles||[];
   if(Number.isFinite(payload.water_temperature_c))profiles.forEach(p=>{p.water_temperature_c=payload.water_temperature_c;p.water_temperature_source='measured';});
   const warnings=[];
-  const requests=await Promise.allSettled([fetchReasoningTerrain(payload.race_area||payload.venue),fetchReasoningReference(payload,context)]);
+  const requests=await Promise.allSettled([fetchReasoningTerrain(payload.race_area||payload.venue,payload.course_water),fetchReasoningReference(payload,context)]);
   const terrain=requests[0].status==='fulfilled'?requests[0].value:null;
   const reference=requests[1].status==='fulfilled'?requests[1].value:null;
   if(requests[0].status==='rejected')warnings.push(`Terrain scan unavailable: ${requests[0].reason.message}`);
   if(requests[1].status==='rejected')warnings.push(`Exposed reference unavailable: ${requests[1].reason.message}`);
   if(terrain?.warnings)warnings.push(...terrain.warnings);
   const reasoning=engine.analyze({...context,profiles,terrain,reference,warnings,water_override:Number.isFinite(payload.water_temperature_c)});
-  const briefing=engine.render(reasoning,escapeHtml);
+  const centre=payload.race_area||payload.venue;
+  const briefing=engine.render(reasoning,escapeHtml).replace('<h2>Interpreted sailing forecast</h2>',`<h2>Interpreted sailing forecast</h2><p class="map-caption">Course centre: ${centre.latitude.toFixed(4)}, ${centre.longitude.toFixed(4)}. Terrain source: ${escapeHtml(terrain?.elevation_source||'unavailable')}.</p>`);
   let html=result.html;
-  // Keep the plots beside the weather story, and put the lengthy original
-  // model report behind a disclosure. Report sections do not nest sections.
+  // Keep the original model report visible first, followed by the sounding
+  // plots and interpreted briefing. Report sections do not nest sections.
   let plots='';
   const plotStart=html.indexOf('<section class="panel profile-section"');
   if(plotStart>=0) {
@@ -1008,9 +1234,9 @@ async function addForecastReasoning(payload, result) {
     }
   }
   if(html.includes('<footer')) {
-    html=html.replace('</header>','</header>'+briefing+plots+'<details class="baseline-forecast"><summary>Original model forecast, tables and maps</summary>');
-    html=html.replace('<footer','</details><footer');
-  } else html=html.replace('</header>','</header>'+briefing+plots);
+    html=html.replace('<footer',plots+briefing+'<footer');
+  } else if(html.includes('</body>')) html=html.replace('</body>',plots+briefing+'</body>');
+  else html+=plots+briefing;
   html=html.replace('</head>','<style>.reasoning-section{border-left:5px solid #1e6a8d}.reasoning-section details{margin:10px 0}.reasoning-section summary{cursor:pointer;font-weight:bold}.reasoning-section table{font-size:12px}.weather-story h4{font-size:16px;margin:20px 0 8px}.weather-story p{max-width:82ch}.story-overview{font-size:16px}.story-timeline{margin:14px 0}.technical-forecast,.baseline-forecast{margin:18px 0}.baseline-forecast>summary,.technical-forecast>summary{cursor:pointer;font-weight:bold;padding:10px;background:#eef3f5}@media print{.reasoning-section{break-inside:auto!important}.reasoning-section details{break-inside:avoid}}</style></head>');
   return {...result,html,reasoning};
 }
@@ -1072,9 +1298,10 @@ function normalizeWindMaps(windMaps) {
 }
 
 async function buildStaticForecastResult(payload) {
-  const [resolvedModel, hours, preloadedMaps, mapWarning] = await fetchPrimaryForecast(payload.venue, payload.date, payload.model, payload.forecast_days, payload.race_area, payload.area_grid_size);
+  const weatherLocation={...payload.venue,...payload.race_area};
+  const [resolvedModel, hours, preloadedMaps, mapWarning] = await fetchPrimaryForecast(weatherLocation, payload.date, payload.model, payload.forecast_days, payload.race_area, payload.area_grid_size);
   statusEl.textContent = `Primary model ${resolvedModel} loaded. Fetching GFS boundary layer...`;
-  const boundaryLayerResult = await fetchBoundaryLayerForecast(payload.venue, payload.date, payload.forecast_days);
+  const boundaryLayerResult = await fetchBoundaryLayerForecast(weatherLocation, payload.date, payload.forecast_days);
   const blendedHours = applyBoundaryLayerSource(hours, boundaryLayerResult.hours);
   statusEl.textContent = "Fetching comparison models...";
   const raceHours = blendedHours.filter((hour) => payload.start_hour <= hour.time.getHours() && hour.time.getHours() <= payload.end_hour);
@@ -1082,7 +1309,7 @@ async function buildStaticForecastResult(payload) {
     throw new Error("No forecast data found for the requested race window.");
   }
   const comparisonModels = payload.compare_models.filter((item) => ![payload.model, resolvedModel, AUTO_PRIMARY_MODEL].includes(item));
-  const comparisonRuns = await fetchModelRuns(payload.venue, payload.date, comparisonModels, payload.start_hour, payload.end_hour, payload.forecast_days);
+  const comparisonRuns = await fetchModelRuns(weatherLocation, payload.date, comparisonModels, payload.start_hour, payload.end_hour, payload.forecast_days);
   const modelRuns = [{ name: resolvedModel, hours: raceHours }, ...comparisonRuns.runs];
   statusEl.textContent = "Fetching race-area wind maps...";
   let areaMaps = preloadedMaps || [];
@@ -1419,9 +1646,6 @@ function analyzeForecast(payload, modelName, raceHours, modelRuns, unavailableMo
   const [executiveHours, executiveModel] = executiveSourceHours(modelRuns, raceHours, modelName);
   const executiveSailingHours = executiveHours.map((hour) => analyzeHour(hour));
   const dayType = typeOfDay(raceHours);
-  const targetHour = Math.round((payload.start_hour + payload.end_hour) / 2);
-  const briefingProfile = (profiles || []).find(p => p.key === `${payload.date}T${String(targetHour).padStart(2,'0')}:00` && p.levels.length);
-  const soundingBriefing = briefingProfile ? globalThis.Sounding.notes(briefingProfile).slice(0,-1).map(note => `Sounding ${briefingProfile.time_label}: ${note}`) : [];
   return {
     event: payload.event,
     team: payload.team,
@@ -1438,7 +1662,7 @@ function analyzeForecast(payload, modelName, raceHours, modelRuns, unavailableMo
     type_of_day: dayType,
     confidence: confidence(raceHours),
     executive_summary: summary(dayType, executiveSailingHours, executiveHours, executiveModel),
-    meteorology: [...meteorology(raceHours, areaMaps), ...soundingBriefing],
+    meteorology: meteorology(raceHours, areaMaps),
     local_effects: localEffects(payload.race_area, raceHours),
     hours: sailingHours,
     source_hours: raceHours,

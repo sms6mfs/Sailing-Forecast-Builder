@@ -82,13 +82,14 @@ def build_forecast_for_venue(
     profile_model: str = "auto",
 ) -> SailingForecast:
     race_area = find_race_area(venue.race_areas, race_area_name)
+    weather_venue = replace(venue, latitude=race_area.latitude, longitude=race_area.longitude) if race_area else venue
     client = OpenMeteoClient()
     requested_model = normalize_primary_model(model)
     normalized_forecast_days = normalize_forecast_days(forecast_days)
-    resolved_model, hours = fetch_primary_forecast(client, venue, forecast_date, requested_model, normalized_forecast_days, race_area)
+    resolved_model, hours = fetch_primary_forecast(client, weather_venue, forecast_date, requested_model, normalized_forecast_days, race_area)
     hours, pressure_level_note = fill_missing_925hpa_winds(
         client=client,
-        venue=venue,
+        venue=weather_venue,
         forecast_date=forecast_date,
         hours=hours,
         primary_model=resolved_model,
@@ -96,7 +97,7 @@ def build_forecast_for_venue(
     )
     hours, boundary_layer_note = fill_missing_boundary_layer(
         client=client,
-        venue=venue,
+        venue=weather_venue,
         forecast_date=forecast_date,
         hours=hours,
         primary_model=resolved_model,
@@ -130,7 +131,7 @@ def build_forecast_for_venue(
             if item not in {requested_model, resolved_model, AUTO_PRIMARY_MODEL}
         ]
         comparison_runs, unavailable_models = client.fetch_model_runs(
-            venue=venue,
+            venue=weather_venue,
             forecast_date=forecast_date,
             models=comparison_models,
             start_hour=start_hour,
@@ -451,6 +452,8 @@ def build_custom_forecast_result(
     area_grid_size: int | str = AUTO_AREA_GRID_SIZE,
     forecast_days: int = DEFAULT_FORECAST_DAYS,
     profile_model: str = "auto",
+    course_latitude: float | None = None,
+    course_longitude: float | None = None,
 ) -> dict[str, object]:
     venue = custom_venue(
         name=name,
@@ -459,6 +462,10 @@ def build_custom_forecast_result(
         race_area_name=race_area_name,
         race_radius_nm=race_radius_nm,
     )
+    if course_latitude is not None or course_longitude is not None:
+        if course_latitude is None or course_longitude is None or not (-85 <= course_latitude <= 85 and -180 <= course_longitude <= 180):
+            raise ValueError("Enter valid paired course coordinates.")
+        venue = replace(venue, race_areas=tuple(replace(area, latitude=course_latitude, longitude=course_longitude) for area in venue.race_areas))
     forecast = build_forecast_for_venue(
         venue=venue,
         forecast_date=forecast_date,
