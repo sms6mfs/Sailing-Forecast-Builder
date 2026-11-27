@@ -287,3 +287,13 @@ but these thresholds do not establish observed turbulence or gust magnitudes.
 No automatic harbour wind uplift, offshore retention factor, gust?shift
 correlation, rainfall change or craft suitability is inferred from CCL or Ri.
 Those require additional observations, terrain/fetch context or calibrated rules.
+
+### GitHub Pages sounding engine
+
+`web/app.js` embeds the sounding engine, so Pages does not need to load a
+separate `sounding.js` script. Deploy `web/index.html` and `web/app.js` together
+with the existing site assets. Older cached HTML that still loads the standalone
+script is also supported by the bundled engine.
+
+When changing `web/sounding.js`, regenerate the embedded copy with
+`python tools/build_web.py`. Verify it with `python tools/build_web.py --check`.

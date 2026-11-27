@@ -155,4 +155,5 @@ const Sounding = (() => {
   }
   return {dewpoint, mixingTemperature, moistTemperature, parcel, notes, diagnostics, chart};
 })();
+globalThis.Sounding = Sounding;
 if (typeof module !== 'undefined') module.exports = Sounding;

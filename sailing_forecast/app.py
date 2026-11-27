@@ -85,7 +85,7 @@ def build_forecast_for_venue(
     client = OpenMeteoClient()
     requested_model = normalize_primary_model(model)
     normalized_forecast_days = normalize_forecast_days(forecast_days)
-    resolved_model, hours = fetch_primary_forecast(client, venue, forecast_date, requested_model, normalized_forecast_days)
+    resolved_model, hours = fetch_primary_forecast(client, venue, forecast_date, requested_model, normalized_forecast_days, race_area)
     hours, pressure_level_note = fill_missing_925hpa_winds(
         client=client,
         venue=venue,
@@ -198,6 +198,7 @@ def fetch_primary_forecast(
     forecast_date: str,
     requested_model: str,
     forecast_days: int = DEFAULT_FORECAST_DAYS,
+    race_area: RaceArea | None = None,
 ) -> tuple[str, list[ForecastHour]]:
     if requested_model != AUTO_PRIMARY_MODEL:
         return requested_model, client.fetch(venue, forecast_date, model=requested_model, forecast_days=forecast_days)
@@ -210,6 +211,16 @@ def fetch_primary_forecast(
             failures.append(f"{candidate}: {exc}")
             continue
         if hours:
+            if race_area is not None:
+                # Check domain coverage around the point before committing to
+                # a regional model. A 3x3 grid covers the boundary and centre.
+                try:
+                    client.fetch_area_points(race_area, forecast_date, 13, model=candidate, grid_size=3)
+                except Exception as exc:
+                    if "no data is available for this location" in str(exc).lower():
+                        failures.append(f"{candidate}: surrounding area crosses model coverage")
+                        continue
+                    # Area maps are optional; their error is reported later.
             return candidate, hours
         failures.append(f"{candidate}: no hourly data")
     detail = "; ".join(failures[:4])
