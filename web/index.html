@@ -33,8 +33,9 @@
           </div>
           <label>
             Synoptic chart
-            <input name="synoptic_chart_url" value="https://www.weathercharts.net/ukmo_mslp_analysis/ppva.gif">
+            <input name="synoptic_chart_url" value="auto" placeholder="auto, a custom chart URL, or blank to omit">
           </label>
+          <p class="status">Auto matches published Met Office charts to the forecast dates and start hour. A custom URL overrides automatic matching.</p>
           <div class="row row-3">
             <label>
               Date
@@ -112,7 +113,7 @@
               <label>Course latitude<input id="course-latitude" name="course_latitude" type="number" min="-85" max="85" step="0.0001"></label>
               <label>Course longitude<input id="course-longitude" name="course_longitude" type="number" min="-180" max="180" step="0.0001"></label>
             </div>
-            <label>Map clicks move<select id="map-click-target"><option value="venue">Venue</option><option value="course">Course centre</option></select></label>
+            <label>Map clicks move<select id="map-click-target"><option value="venue">Venue</option><option value="course">Course centre</option><option value="reference">Exposed reference</option></select></label>
             <label><input id="course-water" name="course_water" type="checkbox"> I confirm the course centre is on water (for provisional mapped-shore distances)</label>
             <label>Local geography pack (optional JSON)<input id="geography-file" type="file" accept=".json,.geojson,application/json"></label>
             <p id="geography-status" class="status" role="status" aria-live="polite">Automatic terrain and full OSM geometry scan; local packs take priority inside their coverage.</p>
@@ -136,7 +137,7 @@
           </label>
           <fieldset>
             <legend>Local forecast reasoning</legend>
-            <p class="status">Optional: compare an exposed offshore point against the sailing area. Coordinates must describe a genuinely exposed reference; no fixed harbour correction is assumed.</p>
+            <p class="status">Optional: compare an exposed offshore point against the sailing area. Choose Exposed reference under Map clicks move, then click the map or drag its orange R marker to fill these coordinates. Confirm exposed over-water fetch below; no fixed harbour correction is assumed.</p>
             <div class="row">
               <label>Exposed reference latitude<input name="reference_latitude" type="number" min="-90" max="90" step="0.0001"></label>
               <label>Exposed reference longitude<input name="reference_longitude" type="number" min="-180" max="180" step="0.0001"></label>
@@ -170,6 +171,6 @@
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="./app.js?v=20261127-geography-download-effects"></script>
+  <script src="./app.js?v=20261127-no-lull-column"></script>
 </body>
 </html>

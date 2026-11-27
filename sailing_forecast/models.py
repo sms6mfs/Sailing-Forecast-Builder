@@ -41,7 +41,7 @@ class EventMetadata:
     team: str | None = None
     forecaster: str = "Sailing Forecast Builder"
     issue_time: str | None = None
-    synoptic_chart_url: str | None = "https://www.weathercharts.org/ukmomslp.htm#t0"
+    synoptic_chart_url: str | None = "auto"
 
 
 @dataclass(frozen=True)
@@ -77,7 +77,7 @@ class AreaForecastPoint:
     longitude: float
     wind_direction_10m: float
     wind_speed_10m: float
-    wind_gust_10m: float
+    wind_gust_10m: float | None
     cloud_cover: float | None
     sea_level_pressure: float | None
 
@@ -87,6 +87,11 @@ class AreaForecastMap:
     hour: int
     time_label: str
     points: list[AreaForecastPoint]
+    date: str | None = None
+
+    @property
+    def key(self) -> str:
+        return f"{self.date}T{self.hour:02d}:00" if self.date else f"{self.hour:02d}:00"
 
 
 @dataclass(frozen=True)
@@ -173,3 +178,4 @@ class SailingForecast:
     model_runs: list[ModelForecastRun] = field(default_factory=list)
     profile: ForecastProfile | None = None
     profiles: list[ForecastProfile] = field(default_factory=list)
+    forecast_days: int = 1

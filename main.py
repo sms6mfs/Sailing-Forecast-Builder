@@ -37,8 +37,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--issue-time", help="Issue time text, for example '0800 local'.")
     parser.add_argument(
         "--synoptic-chart-url",
-        default="https://www.weathercharts.org/ukmomslp.htm#t0",
-        help="Synoptic chart source URL to include in the report.",
+        default="auto",
+        help="auto matches charts to forecast dates; use a custom URL to override, or an empty string to omit.",
     )
     parser.add_argument("--race-area", default="Race area", help="Race area name.")
     parser.add_argument(

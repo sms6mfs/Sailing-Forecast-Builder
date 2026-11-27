@@ -282,22 +282,22 @@ class OpenMeteoClient:
         target_hours: list[int],
         model: str | None = None,
         grid_size: int = 9,
+        forecast_days: int = 1,
     ) -> list[AreaForecastMap]:
         points = grid_points(race_area, grid_size=grid_size)
-        maps_by_hour: dict[int, list[AreaForecastPoint]] = {target_hour: [] for target_hour in target_hours}
+        maps_by_key: dict[tuple[str, int], AreaForecastMap] = {}
         for point_batch in chunked(points, AREA_POINT_BATCH_SIZE):
             batch_maps = self._fetch_area_maps_batch(
-                points=point_batch,
-                forecast_date=forecast_date,
-                target_hours=target_hours,
-                model=model,
+                points=point_batch, forecast_date=forecast_date,
+                target_hours=target_hours, model=model, forecast_days=forecast_days,
             )
             for area_map in batch_maps:
-                maps_by_hour.setdefault(area_map.hour, []).extend(area_map.points)
-        return [
-            AreaForecastMap(hour=target_hour, time_label=f"{target_hour:02d}:00 local", points=maps_by_hour.get(target_hour, []))
-            for target_hour in target_hours
-        ]
+                key = (area_map.date, area_map.hour)
+                if key not in maps_by_key:
+                    maps_by_key[key] = area_map
+                else:
+                    maps_by_key[key].points.extend(area_map.points)
+        return list(maps_by_key.values())
 
     def _fetch_area_maps_batch(
         self,
@@ -305,13 +305,15 @@ class OpenMeteoClient:
         forecast_date: str,
         target_hours: list[int],
         model: str | None = None,
+        forecast_days: int = 1,
     ) -> list[AreaForecastMap]:
+        end_date = forecast_end_date(forecast_date, forecast_days)
         params: dict[str, object] = {
             "latitude": ",".join(f"{latitude:.5f}" for latitude, _ in points),
             "longitude": ",".join(f"{longitude:.5f}" for _, longitude in points),
             "timezone": "auto",
             "start_date": forecast_date,
-            "end_date": forecast_date,
+            "end_date": end_date,
             "wind_speed_unit": "kn",
             "hourly": "wind_speed_10m,wind_direction_10m,wind_gusts_10m,cloud_cover,pressure_msl",
         }
@@ -319,27 +321,40 @@ class OpenMeteoClient:
             params["models"] = model
         weather = self._get_json("https://api.open-meteo.com/v1/forecast", params)
         locations = weather if isinstance(weather, list) else [weather]
+        # Index exact local valid times: a missing later day must never reuse
+        # another day's wind or appear as an invented calm map.
+        indexed = []
+        for location in locations:
+            hourly = location.get("hourly", {})
+            indexed.append((hourly, {text: i for i, text in enumerate(hourly.get("time", []))}))
         maps: list[AreaForecastMap] = []
-        for target_hour in target_hours:
-            map_points: list[AreaForecastPoint] = []
-            for (latitude, longitude), location in zip(points, locations):
-                try:
-                    hourly = location["hourly"]
-                    index = closest_hour_index(hourly["time"], target_hour)
-                    map_points.append(
-                        AreaForecastPoint(
-                            latitude=latitude,
-                            longitude=longitude,
-                            wind_direction_10m=_value(hourly, "wind_direction_10m", index) or 0.0,
-                            wind_speed_10m=_value(hourly, "wind_speed_10m", index) or 0.0,
-                            wind_gust_10m=_value(hourly, "wind_gusts_10m", index) or 0.0,
-                            cloud_cover=_value(hourly, "cloud_cover", index),
-                            sea_level_pressure=_value(hourly, "pressure_msl", index),
-                        )
-                    )
-                except Exception:
-                    continue
-            maps.append(AreaForecastMap(hour=target_hour, time_label=f"{target_hour:02d}:00 local", points=map_points))
+        day = datetime.fromisoformat(forecast_date)
+        last = datetime.fromisoformat(end_date)
+        multiple_days = forecast_date != end_date
+        while day <= last:
+            date_text = day.date().isoformat()
+            for target_hour in target_hours:
+                timestamp = f"{date_text}T{target_hour:02d}:00"
+                map_points: list[AreaForecastPoint] = []
+                for (latitude, longitude), (hourly, indices) in zip(points, indexed):
+                    index = indices.get(timestamp)
+                    if index is None:
+                        continue
+                    speed = _value(hourly, "wind_speed_10m", index)
+                    direction = _value(hourly, "wind_direction_10m", index)
+                    gust = _value(hourly, "wind_gusts_10m", index)
+                    if not all(isinstance(value, (int, float)) and math.isfinite(value) for value in (speed, direction)):
+                        continue
+                    map_points.append(AreaForecastPoint(
+                        latitude=latitude, longitude=longitude,
+                        wind_direction_10m=direction, wind_speed_10m=speed,
+                        wind_gust_10m=gust if isinstance(gust, (int, float)) and math.isfinite(gust) else None,
+                        cloud_cover=_value(hourly, "cloud_cover", index),
+                        sea_level_pressure=_value(hourly, "pressure_msl", index),
+                    ))
+                label = f"{date_text} {target_hour:02d}:00 local" if multiple_days else f"{target_hour:02d}:00 local"
+                maps.append(AreaForecastMap(hour=target_hour, time_label=label, points=map_points, date=date_text))
+            day += timedelta(days=1)
         return maps
 
     def _get_json(self, base_url: str, params: dict[str, object]) -> dict:
@@ -414,7 +429,7 @@ def _merge_hourly(weather: dict, marine: dict | None) -> list[ForecastHour]:
 
 def _value(hourly: dict, key: str, index: int) -> float | None:
     values = hourly.get(key)
-    if not values:
+    if not values or index < 0 or index >= len(values):
         return None
     return values[index]
 

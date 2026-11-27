@@ -22,13 +22,13 @@ def render_forecast_text(forecast: SailingForecast) -> str:
         forecast.executive_summary,
         "",
         "Hourly sailing wind",
-        "Time  TWD range  TWS range  Gust  Lull  Phase         Notes",
+        "Time  TWD range  TWS range  Gust  Phase         Notes",
     ]
     for hour in forecast.hours:
         lines.append(
             f"{hour.time_label}  {hour.twd_mean:03d} ({hour.twd_min:03d}-{hour.twd_max:03d})  "
             f"{hour.tws_mean:>2} ({hour.tws_min:>2}-{hour.tws_max:>2})    "
-            f"{hour.gust:>2}    {hour.lull:>2}   {hour.phase:<12} {hour.note}"
+            f"{hour.gust:>2}    {hour.phase:<12} {hour.note}"
         )
 
     lines.extend(["", "Meteorology"])

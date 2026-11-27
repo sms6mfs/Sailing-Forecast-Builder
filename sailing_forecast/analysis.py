@@ -24,6 +24,7 @@ def analyze_forecast(
     geography_profile: VenueGeographyProfile | None = None,
     profile: ForecastProfile | None = None,
     profiles: list[ForecastProfile] | None = None,
+    forecast_days: int = 1,
 ) -> SailingForecast:
     race_hours = [hour for hour in forecast_hours if start_hour <= hour.time.hour <= end_hour]
     if not race_hours:
@@ -65,6 +66,7 @@ def analyze_forecast(
         model_runs=model_runs,
         profile=profile,
         profiles=profiles or [],
+        forecast_days=forecast_days,
     )
 
 

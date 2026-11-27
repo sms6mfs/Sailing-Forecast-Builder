@@ -22583,11 +22583,179 @@
     "dataset": "eudem25m",
     "elevation": null
   },
+  "eudem25m:50.52535,-1.73062": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52535,-1.75696": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52535,-1.78330": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52535,-1.80963": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52535,-1.83597": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52535,-1.86231": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52535,-1.88865": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52535,-1.91499": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52535,-1.94132": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52535,-1.96766": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52535,-1.99400": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52535,-2.02034": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52535,-2.04668": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52535,-2.07301": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52535,-2.09935": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52535,-2.12569": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52535,-2.15203": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52535,-2.17837": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52535,-2.20470": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52535,-2.23104": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52535,-2.25738": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
   "eudem25m:50.52608,-2.35187": {
     "dataset": "eudem25m",
     "elevation": null
   },
   "eudem25m:50.52608,-2.53713": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52935,-1.72850": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52935,-1.75484": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52935,-1.78118": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52935,-1.80752": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52935,-1.83386": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52935,-1.86020": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52935,-1.88654": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52935,-1.91288": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52935,-1.93922": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52935,-1.96556": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52935,-1.99190": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52935,-2.01824": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52935,-2.04458": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52935,-2.07092": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52935,-2.09726": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52935,-2.12360": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52935,-2.14994": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52935,-2.17628": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52935,-2.20262": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52935,-2.22896": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.52935,-2.25530": {
     "dataset": "eudem25m",
     "elevation": null
   },
@@ -23347,6 +23515,174 @@
     "dataset": "eudem25m",
     "elevation": null
   },
+  "eudem25m:50.54204,-1.73062": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54204,-1.75696": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54204,-1.78330": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54204,-1.80963": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54204,-1.83597": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54204,-1.86231": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54204,-1.88865": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54204,-1.91499": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54204,-1.94132": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54204,-1.96766": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54204,-1.99400": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54204,-2.02034": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54204,-2.04668": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54204,-2.07301": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54204,-2.09935": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54204,-2.12569": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54204,-2.15203": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54204,-2.17837": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54204,-2.20470": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54204,-2.23104": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54204,-2.25738": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54604,-1.72850": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54604,-1.75484": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54604,-1.78118": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54604,-1.80752": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54604,-1.83386": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54604,-1.86020": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54604,-1.88654": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54604,-1.91288": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54604,-1.93922": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54604,-1.96556": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54604,-1.99190": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54604,-2.01824": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54604,-2.04458": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54604,-2.07092": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54604,-2.09726": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54604,-2.12360": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54604,-2.14994": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54604,-2.17628": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54604,-2.20262": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54604,-2.22896": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.54604,-2.25530": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
   "eudem25m:50.54735,-2.14625": {
     "dataset": "eudem25m",
     "elevation": null
@@ -24100,6 +24436,174 @@
     "elevation": null
   },
   "eudem25m:50.55454,-2.22715": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.55872,-1.73062": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.55872,-1.75696": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.55872,-1.78330": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.55872,-1.80963": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.55872,-1.83597": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.55872,-1.86231": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.55872,-1.88865": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.55872,-1.91499": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.55872,-1.94132": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.55872,-1.96766": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.55872,-1.99400": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.55872,-2.02034": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.55872,-2.04668": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.55872,-2.07301": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.55872,-2.09935": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.55872,-2.12569": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.55872,-2.15203": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.55872,-2.17837": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.55872,-2.20470": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.55872,-2.23104": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.55872,-2.25738": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.56272,-1.72850": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.56272,-1.75484": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.56272,-1.78118": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.56272,-1.80752": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.56272,-1.83386": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.56272,-1.86020": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.56272,-1.88654": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.56272,-1.91288": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.56272,-1.93922": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.56272,-1.96556": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.56272,-1.99190": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.56272,-2.01824": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.56272,-2.04458": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.56272,-2.07092": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.56272,-2.09726": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.56272,-2.12360": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.56272,-2.14994": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.56272,-2.17628": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.56272,-2.20262": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.56272,-2.22896": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.56272,-2.25530": {
     "dataset": "eudem25m",
     "elevation": null
   },
@@ -24860,6 +25364,174 @@
     "elevation": null
   },
   "eudem25m:50.57122,-2.22715": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57541,-1.73062": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57541,-1.75696": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57541,-1.78330": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57541,-1.80963": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57541,-1.83597": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57541,-1.86231": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57541,-1.88865": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57541,-1.91499": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57541,-1.94132": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57541,-1.96766": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57541,-1.99400": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57541,-2.02034": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57541,-2.04668": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57541,-2.07301": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57541,-2.09935": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57541,-2.12569": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57541,-2.15203": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57541,-2.17837": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57541,-2.20470": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57541,-2.23104": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57541,-2.25738": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57941,-1.72850": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57941,-1.75484": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57941,-1.78118": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57941,-1.80752": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57941,-1.83386": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57941,-1.86020": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57941,-1.88654": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57941,-1.91288": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57941,-1.93922": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57941,-1.96556": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57941,-1.99190": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57941,-2.01824": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57941,-2.04458": {
+    "dataset": "eudem25m",
+    "elevation": 25.296756744384766
+  },
+  "eudem25m:50.57941,-2.07092": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57941,-2.09726": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57941,-2.12360": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57941,-2.14994": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57941,-2.17628": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57941,-2.20262": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57941,-2.22896": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.57941,-2.25530": {
     "dataset": "eudem25m",
     "elevation": null
   },
@@ -25683,6 +26355,174 @@
     "dataset": "eudem25m",
     "elevation": null
   },
+  "eudem25m:50.59209,-1.73062": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59209,-1.75696": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59209,-1.78330": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59209,-1.80963": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59209,-1.83597": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59209,-1.86231": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59209,-1.88865": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59209,-1.91499": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59209,-1.94132": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59209,-1.96766": {
+    "dataset": "eudem25m",
+    "elevation": 41.63541030883789
+  },
+  "eudem25m:50.59209,-1.99400": {
+    "dataset": "eudem25m",
+    "elevation": 65.19280242919922
+  },
+  "eudem25m:50.59209,-2.02034": {
+    "dataset": "eudem25m",
+    "elevation": 68.30110168457031
+  },
+  "eudem25m:50.59209,-2.04668": {
+    "dataset": "eudem25m",
+    "elevation": 110.58452606201172
+  },
+  "eudem25m:50.59209,-2.07301": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59209,-2.09935": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59209,-2.12569": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59209,-2.15203": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59209,-2.17837": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59209,-2.20470": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59209,-2.23104": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59209,-2.25738": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59609,-1.72850": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59609,-1.75484": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59609,-1.78118": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59609,-1.80752": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59609,-1.83386": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59609,-1.86020": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59609,-1.88654": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59609,-1.91288": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59609,-1.93922": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59609,-1.96556": {
+    "dataset": "eudem25m",
+    "elevation": 91.49262237548828
+  },
+  "eudem25m:50.59609,-1.99190": {
+    "dataset": "eudem25m",
+    "elevation": 114.37216186523438
+  },
+  "eudem25m:50.59609,-2.01824": {
+    "dataset": "eudem25m",
+    "elevation": 122.59342956542969
+  },
+  "eudem25m:50.59609,-2.04458": {
+    "dataset": "eudem25m",
+    "elevation": 119.55077362060547
+  },
+  "eudem25m:50.59609,-2.07092": {
+    "dataset": "eudem25m",
+    "elevation": 132.8903045654297
+  },
+  "eudem25m:50.59609,-2.09726": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59609,-2.12360": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59609,-2.14994": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59609,-2.17628": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59609,-2.20262": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59609,-2.22896": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.59609,-2.25530": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
   "eudem25m:50.59740,-2.14625": {
     "dataset": "eudem25m",
     "elevation": null
@@ -26439,11 +27279,179 @@
     "dataset": "eudem25m",
     "elevation": null
   },
+  "eudem25m:50.60878,-1.73062": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.60878,-1.75696": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.60878,-1.78330": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.60878,-1.80963": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.60878,-1.83597": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.60878,-1.86231": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.60878,-1.88865": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.60878,-1.91499": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.60878,-1.94132": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.60878,-1.96766": {
+    "dataset": "eudem25m",
+    "elevation": 14.235774040222168
+  },
+  "eudem25m:50.60878,-1.99400": {
+    "dataset": "eudem25m",
+    "elevation": 62.11591339111328
+  },
+  "eudem25m:50.60878,-2.02034": {
+    "dataset": "eudem25m",
+    "elevation": 129.7980194091797
+  },
+  "eudem25m:50.60878,-2.04668": {
+    "dataset": "eudem25m",
+    "elevation": 125.75144958496094
+  },
+  "eudem25m:50.60878,-2.07301": {
+    "dataset": "eudem25m",
+    "elevation": 140.985107421875
+  },
+  "eudem25m:50.60878,-2.09935": {
+    "dataset": "eudem25m",
+    "elevation": 149.6537628173828
+  },
+  "eudem25m:50.60878,-2.12569": {
+    "dataset": "eudem25m",
+    "elevation": 21.027463912963867
+  },
+  "eudem25m:50.60878,-2.15203": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.60878,-2.17837": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.60878,-2.20470": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.60878,-2.23104": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.60878,-2.25738": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
   "eudem25m:50.61248,-1.31540": {
     "dataset": "eudem25m",
     "elevation": 80.10631561279297
   },
   "eudem25m:50.61248,-1.68660": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.61278,-1.72850": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.61278,-1.75484": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.61278,-1.78118": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.61278,-1.80752": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.61278,-1.83386": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.61278,-1.86020": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.61278,-1.88654": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.61278,-1.91288": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.61278,-1.93922": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.61278,-1.96556": {
+    "dataset": "eudem25m",
+    "elevation": 7.453730583190918
+  },
+  "eudem25m:50.61278,-1.99190": {
+    "dataset": "eudem25m",
+    "elevation": 41.269378662109375
+  },
+  "eudem25m:50.61278,-2.01824": {
+    "dataset": "eudem25m",
+    "elevation": 90.3565444946289
+  },
+  "eudem25m:50.61278,-2.04458": {
+    "dataset": "eudem25m",
+    "elevation": 133.81825256347656
+  },
+  "eudem25m:50.61278,-2.07092": {
+    "dataset": "eudem25m",
+    "elevation": 147.9923858642578
+  },
+  "eudem25m:50.61278,-2.09726": {
+    "dataset": "eudem25m",
+    "elevation": 172.8717803955078
+  },
+  "eudem25m:50.61278,-2.12360": {
+    "dataset": "eudem25m",
+    "elevation": 57.87412643432617
+  },
+  "eudem25m:50.61278,-2.14994": {
+    "dataset": "eudem25m",
+    "elevation": 37.045955657958984
+  },
+  "eudem25m:50.61278,-2.17628": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.61278,-2.20262": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.61278,-2.22896": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.61278,-2.25530": {
     "dataset": "eudem25m",
     "elevation": null
   },
@@ -27202,6 +28210,174 @@
   "eudem25m:50.62128,-2.22715": {
     "dataset": "eudem25m",
     "elevation": 141.2832794189453
+  },
+  "eudem25m:50.62546,-1.73062": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.62546,-1.75696": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.62546,-1.78330": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.62546,-1.80963": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.62546,-1.83597": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.62546,-1.86231": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.62546,-1.88865": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.62546,-1.91499": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.62546,-1.94132": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.62546,-1.96766": {
+    "dataset": "eudem25m",
+    "elevation": 35.03660202026367
+  },
+  "eudem25m:50.62546,-1.99400": {
+    "dataset": "eudem25m",
+    "elevation": 79.89543151855469
+  },
+  "eudem25m:50.62546,-2.02034": {
+    "dataset": "eudem25m",
+    "elevation": 66.35426330566406
+  },
+  "eudem25m:50.62546,-2.04668": {
+    "dataset": "eudem25m",
+    "elevation": 44.68329620361328
+  },
+  "eudem25m:50.62546,-2.07301": {
+    "dataset": "eudem25m",
+    "elevation": 29.661951065063477
+  },
+  "eudem25m:50.62546,-2.09935": {
+    "dataset": "eudem25m",
+    "elevation": 49.99143600463867
+  },
+  "eudem25m:50.62546,-2.12569": {
+    "dataset": "eudem25m",
+    "elevation": 63.71882629394531
+  },
+  "eudem25m:50.62546,-2.15203": {
+    "dataset": "eudem25m",
+    "elevation": 97.5986557006836
+  },
+  "eudem25m:50.62546,-2.17837": {
+    "dataset": "eudem25m",
+    "elevation": 103.35392761230469
+  },
+  "eudem25m:50.62546,-2.20470": {
+    "dataset": "eudem25m",
+    "elevation": 30.691843032836914
+  },
+  "eudem25m:50.62546,-2.23104": {
+    "dataset": "eudem25m",
+    "elevation": 75.2237777709961
+  },
+  "eudem25m:50.62546,-2.25738": {
+    "dataset": "eudem25m",
+    "elevation": 51.76082992553711
+  },
+  "eudem25m:50.62946,-1.72850": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.62946,-1.75484": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.62946,-1.78118": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.62946,-1.80752": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.62946,-1.83386": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.62946,-1.86020": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.62946,-1.88654": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.62946,-1.91288": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.62946,-1.93922": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.62946,-1.96556": {
+    "dataset": "eudem25m",
+    "elevation": 124.68690490722656
+  },
+  "eudem25m:50.62946,-1.99190": {
+    "dataset": "eudem25m",
+    "elevation": 188.12123107910156
+  },
+  "eudem25m:50.62946,-2.01824": {
+    "dataset": "eudem25m",
+    "elevation": 77.43278503417969
+  },
+  "eudem25m:50.62946,-2.04458": {
+    "dataset": "eudem25m",
+    "elevation": 41.3862190246582
+  },
+  "eudem25m:50.62946,-2.07092": {
+    "dataset": "eudem25m",
+    "elevation": 25.85116958618164
+  },
+  "eudem25m:50.62946,-2.09726": {
+    "dataset": "eudem25m",
+    "elevation": 40.42551040649414
+  },
+  "eudem25m:50.62946,-2.12360": {
+    "dataset": "eudem25m",
+    "elevation": 76.16409301757812
+  },
+  "eudem25m:50.62946,-2.14994": {
+    "dataset": "eudem25m",
+    "elevation": 121.94115447998047
+  },
+  "eudem25m:50.62946,-2.17628": {
+    "dataset": "eudem25m",
+    "elevation": 144.4072723388672
+  },
+  "eudem25m:50.62946,-2.20262": {
+    "dataset": "eudem25m",
+    "elevation": 42.28363800048828
+  },
+  "eudem25m:50.62946,-2.22896": {
+    "dataset": "eudem25m",
+    "elevation": 85.94023132324219
+  },
+  "eudem25m:50.62946,-2.25530": {
+    "dataset": "eudem25m",
+    "elevation": 100.48082733154297
   },
   "eudem25m:50.63077,-2.14625": {
     "dataset": "eudem25m",
@@ -28071,6 +29247,90 @@
     "dataset": "eudem25m",
     "elevation": 55.0240592956543
   },
+  "eudem25m:50.64215,-1.73062": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.64215,-1.75696": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.64215,-1.78330": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.64215,-1.80963": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.64215,-1.83597": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.64215,-1.86231": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.64215,-1.88865": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.64215,-1.91499": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.64215,-1.94132": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.64215,-1.96766": {
+    "dataset": "eudem25m",
+    "elevation": 65.36430358886719
+  },
+  "eudem25m:50.64215,-1.99400": {
+    "dataset": "eudem25m",
+    "elevation": 55.72054672241211
+  },
+  "eudem25m:50.64215,-2.02034": {
+    "dataset": "eudem25m",
+    "elevation": 71.82018280029297
+  },
+  "eudem25m:50.64215,-2.04668": {
+    "dataset": "eudem25m",
+    "elevation": 59.63203430175781
+  },
+  "eudem25m:50.64215,-2.07301": {
+    "dataset": "eudem25m",
+    "elevation": 72.05238342285156
+  },
+  "eudem25m:50.64215,-2.09935": {
+    "dataset": "eudem25m",
+    "elevation": 82.56990814208984
+  },
+  "eudem25m:50.64215,-2.12569": {
+    "dataset": "eudem25m",
+    "elevation": 70.7469253540039
+  },
+  "eudem25m:50.64215,-2.15203": {
+    "dataset": "eudem25m",
+    "elevation": 27.56942367553711
+  },
+  "eudem25m:50.64215,-2.17837": {
+    "dataset": "eudem25m",
+    "elevation": 37.20100784301758
+  },
+  "eudem25m:50.64215,-2.20470": {
+    "dataset": "eudem25m",
+    "elevation": 88.12379455566406
+  },
+  "eudem25m:50.64215,-2.23104": {
+    "dataset": "eudem25m",
+    "elevation": 132.5986785888672
+  },
+  "eudem25m:50.64215,-2.25738": {
+    "dataset": "eudem25m",
+    "elevation": 110.8946533203125
+  },
   "eudem25m:50.64385,-2.35164": {
     "dataset": "eudem25m",
     "elevation": 95.15718841552734
@@ -28078,6 +29338,90 @@
   "eudem25m:50.64385,-2.53736": {
     "dataset": "eudem25m",
     "elevation": 53.080162048339844
+  },
+  "eudem25m:50.64615,-1.72850": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.64615,-1.75484": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.64615,-1.78118": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.64615,-1.80752": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.64615,-1.83386": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.64615,-1.86020": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.64615,-1.88654": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.64615,-1.91288": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.64615,-1.93922": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.64615,-1.96556": {
+    "dataset": "eudem25m",
+    "elevation": 27.726701736450195
+  },
+  "eudem25m:50.64615,-1.99190": {
+    "dataset": "eudem25m",
+    "elevation": 73.09151458740234
+  },
+  "eudem25m:50.64615,-2.01824": {
+    "dataset": "eudem25m",
+    "elevation": 59.218326568603516
+  },
+  "eudem25m:50.64615,-2.04458": {
+    "dataset": "eudem25m",
+    "elevation": 31.19832420349121
+  },
+  "eudem25m:50.64615,-2.07092": {
+    "dataset": "eudem25m",
+    "elevation": 36.15821838378906
+  },
+  "eudem25m:50.64615,-2.09726": {
+    "dataset": "eudem25m",
+    "elevation": 66.87530517578125
+  },
+  "eudem25m:50.64615,-2.12360": {
+    "dataset": "eudem25m",
+    "elevation": 67.49420166015625
+  },
+  "eudem25m:50.64615,-2.14994": {
+    "dataset": "eudem25m",
+    "elevation": 36.02941131591797
+  },
+  "eudem25m:50.64615,-2.17628": {
+    "dataset": "eudem25m",
+    "elevation": 36.21693801879883
+  },
+  "eudem25m:50.64615,-2.20262": {
+    "dataset": "eudem25m",
+    "elevation": 74.0298843383789
+  },
+  "eudem25m:50.64615,-2.22896": {
+    "dataset": "eudem25m",
+    "elevation": 122.97869873046875
+  },
+  "eudem25m:50.64615,-2.25530": {
+    "dataset": "eudem25m",
+    "elevation": 134.59056091308594
   },
   "eudem25m:50.64712,-1.50100": {
     "dataset": "eudem25m",
@@ -28922,6 +30266,174 @@
   "eudem25m:50.65465,-2.22715": {
     "dataset": "eudem25m",
     "elevation": 88.9935073852539
+  },
+  "eudem25m:50.65883,-1.73062": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.65883,-1.75696": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.65883,-1.78330": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.65883,-1.80963": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.65883,-1.83597": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.65883,-1.86231": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.65883,-1.88865": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.65883,-1.91499": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.65883,-1.94132": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.65883,-1.96766": {
+    "dataset": "eudem25m",
+    "elevation": 5.87809944152832
+  },
+  "eudem25m:50.65883,-1.99400": {
+    "dataset": "eudem25m",
+    "elevation": 30.004188537597656
+  },
+  "eudem25m:50.65883,-2.02034": {
+    "dataset": "eudem25m",
+    "elevation": 28.85805320739746
+  },
+  "eudem25m:50.65883,-2.04668": {
+    "dataset": "eudem25m",
+    "elevation": 7.187246799468994
+  },
+  "eudem25m:50.65883,-2.07301": {
+    "dataset": "eudem25m",
+    "elevation": 18.972139358520508
+  },
+  "eudem25m:50.65883,-2.09935": {
+    "dataset": "eudem25m",
+    "elevation": 38.1992301940918
+  },
+  "eudem25m:50.65883,-2.12569": {
+    "dataset": "eudem25m",
+    "elevation": 36.22977828979492
+  },
+  "eudem25m:50.65883,-2.15203": {
+    "dataset": "eudem25m",
+    "elevation": 17.7992000579834
+  },
+  "eudem25m:50.65883,-2.17837": {
+    "dataset": "eudem25m",
+    "elevation": 17.826183319091797
+  },
+  "eudem25m:50.65883,-2.20470": {
+    "dataset": "eudem25m",
+    "elevation": 44.06134033203125
+  },
+  "eudem25m:50.65883,-2.23104": {
+    "dataset": "eudem25m",
+    "elevation": 56.458683013916016
+  },
+  "eudem25m:50.65883,-2.25738": {
+    "dataset": "eudem25m",
+    "elevation": 75.58750915527344
+  },
+  "eudem25m:50.66283,-1.72850": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.66283,-1.75484": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.66283,-1.78118": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.66283,-1.80752": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.66283,-1.83386": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.66283,-1.86020": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.66283,-1.88654": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.66283,-1.91288": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.66283,-1.93922": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.66283,-1.96556": {
+    "dataset": "eudem25m",
+    "elevation": 6.513027191162109
+  },
+  "eudem25m:50.66283,-1.99190": {
+    "dataset": "eudem25m",
+    "elevation": 23.024662017822266
+  },
+  "eudem25m:50.66283,-2.01824": {
+    "dataset": "eudem25m",
+    "elevation": 15.199638366699219
+  },
+  "eudem25m:50.66283,-2.04458": {
+    "dataset": "eudem25m",
+    "elevation": 4.890356540679932
+  },
+  "eudem25m:50.66283,-2.07092": {
+    "dataset": "eudem25m",
+    "elevation": 11.058207511901855
+  },
+  "eudem25m:50.66283,-2.09726": {
+    "dataset": "eudem25m",
+    "elevation": 38.061798095703125
+  },
+  "eudem25m:50.66283,-2.12360": {
+    "dataset": "eudem25m",
+    "elevation": 5.199999809265137
+  },
+  "eudem25m:50.66283,-2.14994": {
+    "dataset": "eudem25m",
+    "elevation": 15.218972206115723
+  },
+  "eudem25m:50.66283,-2.17628": {
+    "dataset": "eudem25m",
+    "elevation": 16.804121017456055
+  },
+  "eudem25m:50.66283,-2.20262": {
+    "dataset": "eudem25m",
+    "elevation": 55.223995208740234
+  },
+  "eudem25m:50.66283,-2.22896": {
+    "dataset": "eudem25m",
+    "elevation": 45.053340911865234
+  },
+  "eudem25m:50.66283,-2.25530": {
+    "dataset": "eudem25m",
+    "elevation": 59.130088806152344
   },
   "eudem25m:50.66348,-2.44030": {
     "dataset": "eudem25m",
@@ -29787,6 +31299,174 @@
     "dataset": "eudem25m",
     "elevation": null
   },
+  "eudem25m:50.67552,-1.73062": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.67552,-1.75696": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.67552,-1.78330": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.67552,-1.80963": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.67552,-1.83597": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.67552,-1.86231": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.67552,-1.88865": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.67552,-1.91499": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.67552,-1.94132": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.67552,-1.96766": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.67552,-1.99400": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.67552,-2.02034": {
+    "dataset": "eudem25m",
+    "elevation": 6.563885688781738
+  },
+  "eudem25m:50.67552,-2.04668": {
+    "dataset": "eudem25m",
+    "elevation": 1.115936040878296
+  },
+  "eudem25m:50.67552,-2.07301": {
+    "dataset": "eudem25m",
+    "elevation": 24.009105682373047
+  },
+  "eudem25m:50.67552,-2.09935": {
+    "dataset": "eudem25m",
+    "elevation": 19.03299331665039
+  },
+  "eudem25m:50.67552,-2.12569": {
+    "dataset": "eudem25m",
+    "elevation": 1.7518181800842285
+  },
+  "eudem25m:50.67552,-2.15203": {
+    "dataset": "eudem25m",
+    "elevation": 5.67011022567749
+  },
+  "eudem25m:50.67552,-2.17837": {
+    "dataset": "eudem25m",
+    "elevation": 12.737247467041016
+  },
+  "eudem25m:50.67552,-2.20470": {
+    "dataset": "eudem25m",
+    "elevation": 20.667282104492188
+  },
+  "eudem25m:50.67552,-2.23104": {
+    "dataset": "eudem25m",
+    "elevation": 30.35222053527832
+  },
+  "eudem25m:50.67552,-2.25738": {
+    "dataset": "eudem25m",
+    "elevation": 23.795082092285156
+  },
+  "eudem25m:50.67952,-1.72850": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.67952,-1.75484": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.67952,-1.78118": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.67952,-1.80752": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.67952,-1.83386": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.67952,-1.86020": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.67952,-1.88654": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.67952,-1.91288": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.67952,-1.93922": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.67952,-1.96556": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.67952,-1.99190": {
+    "dataset": "eudem25m",
+    "elevation": 6.601497173309326
+  },
+  "eudem25m:50.67952,-2.01824": {
+    "dataset": "eudem25m",
+    "elevation": -0.26937437057495117
+  },
+  "eudem25m:50.67952,-2.04458": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.67952,-2.07092": {
+    "dataset": "eudem25m",
+    "elevation": 0.9129109978675842
+  },
+  "eudem25m:50.67952,-2.09726": {
+    "dataset": "eudem25m",
+    "elevation": 9.880474090576172
+  },
+  "eudem25m:50.67952,-2.12360": {
+    "dataset": "eudem25m",
+    "elevation": 7.623372554779053
+  },
+  "eudem25m:50.67952,-2.14994": {
+    "dataset": "eudem25m",
+    "elevation": 3.7699618339538574
+  },
+  "eudem25m:50.67952,-2.17628": {
+    "dataset": "eudem25m",
+    "elevation": 7.637222766876221
+  },
+  "eudem25m:50.67952,-2.20262": {
+    "dataset": "eudem25m",
+    "elevation": 10.070087432861328
+  },
+  "eudem25m:50.67952,-2.22896": {
+    "dataset": "eudem25m",
+    "elevation": 18.877403259277344
+  },
+  "eudem25m:50.67952,-2.25530": {
+    "dataset": "eudem25m",
+    "elevation": 24.733186721801758
+  },
   "eudem25m:50.68082,-2.14625": {
     "dataset": "eudem25m",
     "elevation": 14.636016845703125
@@ -30634,6 +32314,174 @@
   "eudem25m:50.68802,-2.22715": {
     "dataset": "eudem25m",
     "elevation": 24.525028228759766
+  },
+  "eudem25m:50.69220,-1.73062": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.69220,-1.75696": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.69220,-1.78330": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.69220,-1.80963": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.69220,-1.83597": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.69220,-1.86231": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.69220,-1.88865": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.69220,-1.91499": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.69220,-1.94132": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.69220,-1.96766": {
+    "dataset": "eudem25m",
+    "elevation": 8.732250213623047
+  },
+  "eudem25m:50.69220,-1.99400": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.69220,-2.02034": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.69220,-2.04668": {
+    "dataset": "eudem25m",
+    "elevation": 35.235050201416016
+  },
+  "eudem25m:50.69220,-2.07301": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.69220,-2.09935": {
+    "dataset": "eudem25m",
+    "elevation": 0.4000000059604645
+  },
+  "eudem25m:50.69220,-2.12569": {
+    "dataset": "eudem25m",
+    "elevation": 17.591625213623047
+  },
+  "eudem25m:50.69220,-2.15203": {
+    "dataset": "eudem25m",
+    "elevation": 8.843751907348633
+  },
+  "eudem25m:50.69220,-2.17837": {
+    "dataset": "eudem25m",
+    "elevation": 41.802799224853516
+  },
+  "eudem25m:50.69220,-2.20470": {
+    "dataset": "eudem25m",
+    "elevation": 33.68878173828125
+  },
+  "eudem25m:50.69220,-2.23104": {
+    "dataset": "eudem25m",
+    "elevation": 25.981807708740234
+  },
+  "eudem25m:50.69220,-2.25738": {
+    "dataset": "eudem25m",
+    "elevation": 19.678264617919922
+  },
+  "eudem25m:50.69620,-1.72850": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.69620,-1.75484": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.69620,-1.78118": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.69620,-1.80752": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.69620,-1.83386": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.69620,-1.86020": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.69620,-1.88654": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.69620,-1.91288": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.69620,-1.93922": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.69620,-1.96556": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.69620,-1.99190": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.69620,-2.01824": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.69620,-2.04458": {
+    "dataset": "eudem25m",
+    "elevation": 27.63865089416504
+  },
+  "eudem25m:50.69620,-2.07092": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.69620,-2.09726": {
+    "dataset": "eudem25m",
+    "elevation": 0.08771725744009018
+  },
+  "eudem25m:50.69620,-2.12360": {
+    "dataset": "eudem25m",
+    "elevation": 21.239267349243164
+  },
+  "eudem25m:50.69620,-2.14994": {
+    "dataset": "eudem25m",
+    "elevation": 25.002464294433594
+  },
+  "eudem25m:50.69620,-2.17628": {
+    "dataset": "eudem25m",
+    "elevation": 30.071870803833008
+  },
+  "eudem25m:50.69620,-2.20262": {
+    "dataset": "eudem25m",
+    "elevation": 46.75682830810547
+  },
+  "eudem25m:50.69620,-2.22896": {
+    "dataset": "eudem25m",
+    "elevation": 34.665245056152344
+  },
+  "eudem25m:50.69620,-2.25530": {
+    "dataset": "eudem25m",
+    "elevation": 29.0982608795166
   },
   "eudem25m:50.69751,-2.14625": {
     "dataset": "eudem25m",
@@ -31507,6 +33355,174 @@
     "dataset": "eudem25m",
     "elevation": 48.94552230834961
   },
+  "eudem25m:50.70888,-1.73062": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.70888,-1.75696": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.70888,-1.78330": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.70888,-1.80963": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.70888,-1.83597": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.70888,-1.86231": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.70888,-1.88865": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.70888,-1.91499": {
+    "dataset": "eudem25m",
+    "elevation": 24.801511764526367
+  },
+  "eudem25m:50.70888,-1.94132": {
+    "dataset": "eudem25m",
+    "elevation": 22.400800704956055
+  },
+  "eudem25m:50.70888,-1.96766": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.70888,-1.99400": {
+    "dataset": "eudem25m",
+    "elevation": -0.08973290026187897
+  },
+  "eudem25m:50.70888,-2.02034": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.70888,-2.04668": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.70888,-2.07301": {
+    "dataset": "eudem25m",
+    "elevation": 2.652230739593506
+  },
+  "eudem25m:50.70888,-2.09935": {
+    "dataset": "eudem25m",
+    "elevation": 17.74498748779297
+  },
+  "eudem25m:50.70888,-2.12569": {
+    "dataset": "eudem25m",
+    "elevation": 16.766456604003906
+  },
+  "eudem25m:50.70888,-2.15203": {
+    "dataset": "eudem25m",
+    "elevation": 54.03640365600586
+  },
+  "eudem25m:50.70888,-2.17837": {
+    "dataset": "eudem25m",
+    "elevation": 23.952878952026367
+  },
+  "eudem25m:50.70888,-2.20470": {
+    "dataset": "eudem25m",
+    "elevation": 51.45352554321289
+  },
+  "eudem25m:50.70888,-2.23104": {
+    "dataset": "eudem25m",
+    "elevation": 52.71042251586914
+  },
+  "eudem25m:50.70888,-2.25738": {
+    "dataset": "eudem25m",
+    "elevation": 58.68968200683594
+  },
+  "eudem25m:50.71288,-1.72850": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.71288,-1.75484": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.71288,-1.78118": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.71288,-1.80752": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.71288,-1.83386": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.71288,-1.86020": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.71288,-1.88654": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.71288,-1.91288": {
+    "dataset": "eudem25m",
+    "elevation": 39.606300354003906
+  },
+  "eudem25m:50.71288,-1.93922": {
+    "dataset": "eudem25m",
+    "elevation": 34.08889389038086
+  },
+  "eudem25m:50.71288,-1.96556": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.71288,-1.99190": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.71288,-2.01824": {
+    "dataset": "eudem25m",
+    "elevation": 3.728986978530884
+  },
+  "eudem25m:50.71288,-2.04458": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.71288,-2.07092": {
+    "dataset": "eudem25m",
+    "elevation": 6.0130767822265625
+  },
+  "eudem25m:50.71288,-2.09726": {
+    "dataset": "eudem25m",
+    "elevation": 13.900686264038086
+  },
+  "eudem25m:50.71288,-2.12360": {
+    "dataset": "eudem25m",
+    "elevation": 9.950199127197266
+  },
+  "eudem25m:50.71288,-2.14994": {
+    "dataset": "eudem25m",
+    "elevation": 29.582693099975586
+  },
+  "eudem25m:50.71288,-2.17628": {
+    "dataset": "eudem25m",
+    "elevation": 21.98644256591797
+  },
+  "eudem25m:50.71288,-2.20262": {
+    "dataset": "eudem25m",
+    "elevation": 41.19295883178711
+  },
+  "eudem25m:50.71288,-2.22896": {
+    "dataset": "eudem25m",
+    "elevation": 58.11346435546875
+  },
+  "eudem25m:50.71288,-2.25530": {
+    "dataset": "eudem25m",
+    "elevation": 43.65959930419922
+  },
   "eudem25m:50.71419,-2.14625": {
     "dataset": "eudem25m",
     "elevation": 27.12407875061035
@@ -32350,6 +34366,174 @@
   "eudem25m:50.72138,-2.22715": {
     "dataset": "eudem25m",
     "elevation": 62.81648635864258
+  },
+  "eudem25m:50.72557,-1.73062": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.72557,-1.75696": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.72557,-1.78330": {
+    "dataset": "eudem25m",
+    "elevation": 4.324705600738525
+  },
+  "eudem25m:50.72557,-1.80963": {
+    "dataset": "eudem25m",
+    "elevation": 28.36063575744629
+  },
+  "eudem25m:50.72557,-1.83597": {
+    "dataset": "eudem25m",
+    "elevation": 37.1925163269043
+  },
+  "eudem25m:50.72557,-1.86231": {
+    "dataset": "eudem25m",
+    "elevation": 36.11309814453125
+  },
+  "eudem25m:50.72557,-1.88865": {
+    "dataset": "eudem25m",
+    "elevation": 33.74052429199219
+  },
+  "eudem25m:50.72557,-1.91499": {
+    "dataset": "eudem25m",
+    "elevation": 47.82231903076172
+  },
+  "eudem25m:50.72557,-1.94132": {
+    "dataset": "eudem25m",
+    "elevation": 54.538246154785156
+  },
+  "eudem25m:50.72557,-1.96766": {
+    "dataset": "eudem25m",
+    "elevation": 18.818012237548828
+  },
+  "eudem25m:50.72557,-1.99400": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.72557,-2.02034": {
+    "dataset": "eudem25m",
+    "elevation": 7.327210903167725
+  },
+  "eudem25m:50.72557,-2.04668": {
+    "dataset": "eudem25m",
+    "elevation": 0.06377436220645905
+  },
+  "eudem25m:50.72557,-2.07301": {
+    "dataset": "eudem25m",
+    "elevation": 9.55366325378418
+  },
+  "eudem25m:50.72557,-2.09935": {
+    "dataset": "eudem25m",
+    "elevation": 17.307464599609375
+  },
+  "eudem25m:50.72557,-2.12569": {
+    "dataset": "eudem25m",
+    "elevation": 9.960112571716309
+  },
+  "eudem25m:50.72557,-2.15203": {
+    "dataset": "eudem25m",
+    "elevation": 28.07794952392578
+  },
+  "eudem25m:50.72557,-2.17837": {
+    "dataset": "eudem25m",
+    "elevation": 19.789831161499023
+  },
+  "eudem25m:50.72557,-2.20470": {
+    "dataset": "eudem25m",
+    "elevation": 23.159366607666016
+  },
+  "eudem25m:50.72557,-2.23104": {
+    "dataset": "eudem25m",
+    "elevation": 53.27943420410156
+  },
+  "eudem25m:50.72557,-2.25738": {
+    "dataset": "eudem25m",
+    "elevation": 51.757999420166016
+  },
+  "eudem25m:50.72957,-1.72850": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.72957,-1.75484": {
+    "dataset": "eudem25m",
+    "elevation": 2.5527150630950928
+  },
+  "eudem25m:50.72957,-1.78118": {
+    "dataset": "eudem25m",
+    "elevation": 0.0016684108413755894
+  },
+  "eudem25m:50.72957,-1.80752": {
+    "dataset": "eudem25m",
+    "elevation": 13.14655590057373
+  },
+  "eudem25m:50.72957,-1.83386": {
+    "dataset": "eudem25m",
+    "elevation": 35.98968505859375
+  },
+  "eudem25m:50.72957,-1.86020": {
+    "dataset": "eudem25m",
+    "elevation": 37.968353271484375
+  },
+  "eudem25m:50.72957,-1.88654": {
+    "dataset": "eudem25m",
+    "elevation": 37.02311706542969
+  },
+  "eudem25m:50.72957,-1.91288": {
+    "dataset": "eudem25m",
+    "elevation": 30.937063217163086
+  },
+  "eudem25m:50.72957,-1.93922": {
+    "dataset": "eudem25m",
+    "elevation": 61.33445358276367
+  },
+  "eudem25m:50.72957,-1.96556": {
+    "dataset": "eudem25m",
+    "elevation": 32.766727447509766
+  },
+  "eudem25m:50.72957,-1.99190": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.72957,-2.01824": {
+    "dataset": "eudem25m",
+    "elevation": 2.8061883449554443
+  },
+  "eudem25m:50.72957,-2.04458": {
+    "dataset": "eudem25m",
+    "elevation": null
+  },
+  "eudem25m:50.72957,-2.07092": {
+    "dataset": "eudem25m",
+    "elevation": 10.40809440612793
+  },
+  "eudem25m:50.72957,-2.09726": {
+    "dataset": "eudem25m",
+    "elevation": 11.402627944946289
+  },
+  "eudem25m:50.72957,-2.12360": {
+    "dataset": "eudem25m",
+    "elevation": 16.809825897216797
+  },
+  "eudem25m:50.72957,-2.14994": {
+    "dataset": "eudem25m",
+    "elevation": 42.051918029785156
+  },
+  "eudem25m:50.72957,-2.17628": {
+    "dataset": "eudem25m",
+    "elevation": 30.42514991760254
+  },
+  "eudem25m:50.72957,-2.20262": {
+    "dataset": "eudem25m",
+    "elevation": 27.272314071655273
+  },
+  "eudem25m:50.72957,-2.22896": {
+    "dataset": "eudem25m",
+    "elevation": 45.671852111816406
+  },
+  "eudem25m:50.72957,-2.25530": {
+    "dataset": "eudem25m",
+    "elevation": 70.09471893310547
   },
   "eudem25m:50.73010,-1.23787": {
     "dataset": "eudem25m",
@@ -33215,6 +35399,174 @@
     "dataset": "eudem25m",
     "elevation": null
   },
+  "eudem25m:50.74225,-1.73062": {
+    "dataset": "eudem25m",
+    "elevation": 9.249098777770996
+  },
+  "eudem25m:50.74225,-1.75696": {
+    "dataset": "eudem25m",
+    "elevation": 7.07081937789917
+  },
+  "eudem25m:50.74225,-1.78330": {
+    "dataset": "eudem25m",
+    "elevation": 5.24567174911499
+  },
+  "eudem25m:50.74225,-1.80963": {
+    "dataset": "eudem25m",
+    "elevation": 2.376322031021118
+  },
+  "eudem25m:50.74225,-1.83597": {
+    "dataset": "eudem25m",
+    "elevation": 30.059310913085938
+  },
+  "eudem25m:50.74225,-1.86231": {
+    "dataset": "eudem25m",
+    "elevation": 29.55167579650879
+  },
+  "eudem25m:50.74225,-1.88865": {
+    "dataset": "eudem25m",
+    "elevation": 46.28202438354492
+  },
+  "eudem25m:50.74225,-1.91499": {
+    "dataset": "eudem25m",
+    "elevation": 38.6435661315918
+  },
+  "eudem25m:50.74225,-1.94132": {
+    "dataset": "eudem25m",
+    "elevation": 59.74647521972656
+  },
+  "eudem25m:50.74225,-1.96766": {
+    "dataset": "eudem25m",
+    "elevation": 26.53911018371582
+  },
+  "eudem25m:50.74225,-1.99400": {
+    "dataset": "eudem25m",
+    "elevation": 6.0576171875
+  },
+  "eudem25m:50.74225,-2.02034": {
+    "dataset": "eudem25m",
+    "elevation": 16.060237884521484
+  },
+  "eudem25m:50.74225,-2.04668": {
+    "dataset": "eudem25m",
+    "elevation": 13.159177780151367
+  },
+  "eudem25m:50.74225,-2.07301": {
+    "dataset": "eudem25m",
+    "elevation": 29.84347915649414
+  },
+  "eudem25m:50.74225,-2.09935": {
+    "dataset": "eudem25m",
+    "elevation": 18.56355857849121
+  },
+  "eudem25m:50.74225,-2.12569": {
+    "dataset": "eudem25m",
+    "elevation": 34.51255416870117
+  },
+  "eudem25m:50.74225,-2.15203": {
+    "dataset": "eudem25m",
+    "elevation": 33.87517547607422
+  },
+  "eudem25m:50.74225,-2.17837": {
+    "dataset": "eudem25m",
+    "elevation": 45.08893966674805
+  },
+  "eudem25m:50.74225,-2.20470": {
+    "dataset": "eudem25m",
+    "elevation": 53.154605865478516
+  },
+  "eudem25m:50.74225,-2.23104": {
+    "dataset": "eudem25m",
+    "elevation": 65.24234008789062
+  },
+  "eudem25m:50.74225,-2.25738": {
+    "dataset": "eudem25m",
+    "elevation": 37.55404281616211
+  },
+  "eudem25m:50.74625,-1.72850": {
+    "dataset": "eudem25m",
+    "elevation": 11.180054664611816
+  },
+  "eudem25m:50.74625,-1.75484": {
+    "dataset": "eudem25m",
+    "elevation": 7.677673816680908
+  },
+  "eudem25m:50.74625,-1.78118": {
+    "dataset": "eudem25m",
+    "elevation": 0.05261611193418503
+  },
+  "eudem25m:50.74625,-1.80752": {
+    "dataset": "eudem25m",
+    "elevation": 4.185473442077637
+  },
+  "eudem25m:50.74625,-1.83386": {
+    "dataset": "eudem25m",
+    "elevation": 14.0831298828125
+  },
+  "eudem25m:50.74625,-1.86020": {
+    "dataset": "eudem25m",
+    "elevation": 35.49571228027344
+  },
+  "eudem25m:50.74625,-1.88654": {
+    "dataset": "eudem25m",
+    "elevation": 38.6729736328125
+  },
+  "eudem25m:50.74625,-1.91288": {
+    "dataset": "eudem25m",
+    "elevation": 53.501075744628906
+  },
+  "eudem25m:50.74625,-1.93922": {
+    "dataset": "eudem25m",
+    "elevation": 62.864871978759766
+  },
+  "eudem25m:50.74625,-1.96556": {
+    "dataset": "eudem25m",
+    "elevation": 19.621318817138672
+  },
+  "eudem25m:50.74625,-1.99190": {
+    "dataset": "eudem25m",
+    "elevation": 9.959569931030273
+  },
+  "eudem25m:50.74625,-2.01824": {
+    "dataset": "eudem25m",
+    "elevation": 19.900611877441406
+  },
+  "eudem25m:50.74625,-2.04458": {
+    "dataset": "eudem25m",
+    "elevation": 28.205028533935547
+  },
+  "eudem25m:50.74625,-2.07092": {
+    "dataset": "eudem25m",
+    "elevation": 36.90324020385742
+  },
+  "eudem25m:50.74625,-2.09726": {
+    "dataset": "eudem25m",
+    "elevation": 31.368270874023438
+  },
+  "eudem25m:50.74625,-2.12360": {
+    "dataset": "eudem25m",
+    "elevation": 42.7649040222168
+  },
+  "eudem25m:50.74625,-2.14994": {
+    "dataset": "eudem25m",
+    "elevation": 42.05750274658203
+  },
+  "eudem25m:50.74625,-2.17628": {
+    "dataset": "eudem25m",
+    "elevation": 43.41037368774414
+  },
+  "eudem25m:50.74625,-2.20262": {
+    "dataset": "eudem25m",
+    "elevation": 63.0367431640625
+  },
+  "eudem25m:50.74625,-2.22896": {
+    "dataset": "eudem25m",
+    "elevation": 90.4386978149414
+  },
+  "eudem25m:50.74625,-2.25530": {
+    "dataset": "eudem25m",
+    "elevation": 54.00558853149414
+  },
   "eudem25m:50.74675,-2.44030": {
     "dataset": "eudem25m",
     "elevation": 108.9315185546875
@@ -34071,6 +36423,174 @@
     "dataset": "eudem25m",
     "elevation": 38.15675735473633
   },
+  "eudem25m:50.75894,-1.73062": {
+    "dataset": "eudem25m",
+    "elevation": 21.167333602905273
+  },
+  "eudem25m:50.75894,-1.75696": {
+    "dataset": "eudem25m",
+    "elevation": 8.219681739807129
+  },
+  "eudem25m:50.75894,-1.78330": {
+    "dataset": "eudem25m",
+    "elevation": 4.173817157745361
+  },
+  "eudem25m:50.75894,-1.80963": {
+    "dataset": "eudem25m",
+    "elevation": 2.0854103565216064
+  },
+  "eudem25m:50.75894,-1.83597": {
+    "dataset": "eudem25m",
+    "elevation": 5.689006805419922
+  },
+  "eudem25m:50.75894,-1.86231": {
+    "dataset": "eudem25m",
+    "elevation": 12.15431022644043
+  },
+  "eudem25m:50.75894,-1.88865": {
+    "dataset": "eudem25m",
+    "elevation": 37.63751220703125
+  },
+  "eudem25m:50.75894,-1.91499": {
+    "dataset": "eudem25m",
+    "elevation": 39.15487289428711
+  },
+  "eudem25m:50.75894,-1.94132": {
+    "dataset": "eudem25m",
+    "elevation": 54.2695426940918
+  },
+  "eudem25m:50.75894,-1.96766": {
+    "dataset": "eudem25m",
+    "elevation": 65.35465240478516
+  },
+  "eudem25m:50.75894,-1.99400": {
+    "dataset": "eudem25m",
+    "elevation": 49.76395797729492
+  },
+  "eudem25m:50.75894,-2.02034": {
+    "dataset": "eudem25m",
+    "elevation": 84.12408447265625
+  },
+  "eudem25m:50.75894,-2.04668": {
+    "dataset": "eudem25m",
+    "elevation": 76.10514068603516
+  },
+  "eudem25m:50.75894,-2.07301": {
+    "dataset": "eudem25m",
+    "elevation": 79.67119598388672
+  },
+  "eudem25m:50.75894,-2.09935": {
+    "dataset": "eudem25m",
+    "elevation": 82.85342407226562
+  },
+  "eudem25m:50.75894,-2.12569": {
+    "dataset": "eudem25m",
+    "elevation": 54.8994140625
+  },
+  "eudem25m:50.75894,-2.15203": {
+    "dataset": "eudem25m",
+    "elevation": 55.11362075805664
+  },
+  "eudem25m:50.75894,-2.17837": {
+    "dataset": "eudem25m",
+    "elevation": 52.67464065551758
+  },
+  "eudem25m:50.75894,-2.20470": {
+    "dataset": "eudem25m",
+    "elevation": 57.806114196777344
+  },
+  "eudem25m:50.75894,-2.23104": {
+    "dataset": "eudem25m",
+    "elevation": 37.41911697387695
+  },
+  "eudem25m:50.75894,-2.25738": {
+    "dataset": "eudem25m",
+    "elevation": 78.9791030883789
+  },
+  "eudem25m:50.76294,-1.72850": {
+    "dataset": "eudem25m",
+    "elevation": 25.914880752563477
+  },
+  "eudem25m:50.76294,-1.75484": {
+    "dataset": "eudem25m",
+    "elevation": 9.200995445251465
+  },
+  "eudem25m:50.76294,-1.78118": {
+    "dataset": "eudem25m",
+    "elevation": 2.849216938018799
+  },
+  "eudem25m:50.76294,-1.80752": {
+    "dataset": "eudem25m",
+    "elevation": 19.468759536743164
+  },
+  "eudem25m:50.76294,-1.83386": {
+    "dataset": "eudem25m",
+    "elevation": 5.791595458984375
+  },
+  "eudem25m:50.76294,-1.86020": {
+    "dataset": "eudem25m",
+    "elevation": 12.716629981994629
+  },
+  "eudem25m:50.76294,-1.88654": {
+    "dataset": "eudem25m",
+    "elevation": 32.903141021728516
+  },
+  "eudem25m:50.76294,-1.91288": {
+    "dataset": "eudem25m",
+    "elevation": 32.073936462402344
+  },
+  "eudem25m:50.76294,-1.93922": {
+    "dataset": "eudem25m",
+    "elevation": 42.852508544921875
+  },
+  "eudem25m:50.76294,-1.96556": {
+    "dataset": "eudem25m",
+    "elevation": 48.52578353881836
+  },
+  "eudem25m:50.76294,-1.99190": {
+    "dataset": "eudem25m",
+    "elevation": 55.666908264160156
+  },
+  "eudem25m:50.76294,-2.01824": {
+    "dataset": "eudem25m",
+    "elevation": 80.51319885253906
+  },
+  "eudem25m:50.76294,-2.04458": {
+    "dataset": "eudem25m",
+    "elevation": 75.99148559570312
+  },
+  "eudem25m:50.76294,-2.07092": {
+    "dataset": "eudem25m",
+    "elevation": 80.82991790771484
+  },
+  "eudem25m:50.76294,-2.09726": {
+    "dataset": "eudem25m",
+    "elevation": 63.206790924072266
+  },
+  "eudem25m:50.76294,-2.12360": {
+    "dataset": "eudem25m",
+    "elevation": 65.7574462890625
+  },
+  "eudem25m:50.76294,-2.14994": {
+    "dataset": "eudem25m",
+    "elevation": 45.669124603271484
+  },
+  "eudem25m:50.76294,-2.17628": {
+    "dataset": "eudem25m",
+    "elevation": 54.631229400634766
+  },
+  "eudem25m:50.76294,-2.20262": {
+    "dataset": "eudem25m",
+    "elevation": 61.087711334228516
+  },
+  "eudem25m:50.76294,-2.22896": {
+    "dataset": "eudem25m",
+    "elevation": 65.80305480957031
+  },
+  "eudem25m:50.76294,-2.25530": {
+    "dataset": "eudem25m",
+    "elevation": 89.13752746582031
+  },
   "eudem25m:50.76425,-2.14625": {
     "dataset": "eudem25m",
     "elevation": 47.369117736816406
@@ -34407,6 +36927,174 @@
     "dataset": "eudem25m",
     "elevation": 57.521827697753906
   },
+  "eudem25m:50.77562,-1.73062": {
+    "dataset": "eudem25m",
+    "elevation": 25.93461799621582
+  },
+  "eudem25m:50.77562,-1.75696": {
+    "dataset": "eudem25m",
+    "elevation": 10.813482284545898
+  },
+  "eudem25m:50.77562,-1.78330": {
+    "dataset": "eudem25m",
+    "elevation": 9.345270156860352
+  },
+  "eudem25m:50.77562,-1.80963": {
+    "dataset": "eudem25m",
+    "elevation": 9.362157821655273
+  },
+  "eudem25m:50.77562,-1.83597": {
+    "dataset": "eudem25m",
+    "elevation": 8.254605293273926
+  },
+  "eudem25m:50.77562,-1.86231": {
+    "dataset": "eudem25m",
+    "elevation": 10.047934532165527
+  },
+  "eudem25m:50.77562,-1.88865": {
+    "dataset": "eudem25m",
+    "elevation": 8.93896484375
+  },
+  "eudem25m:50.77562,-1.91499": {
+    "dataset": "eudem25m",
+    "elevation": 8.66398811340332
+  },
+  "eudem25m:50.77562,-1.94132": {
+    "dataset": "eudem25m",
+    "elevation": 28.65906524658203
+  },
+  "eudem25m:50.77562,-1.96766": {
+    "dataset": "eudem25m",
+    "elevation": 34.256744384765625
+  },
+  "eudem25m:50.77562,-1.99400": {
+    "dataset": "eudem25m",
+    "elevation": 70.2120590209961
+  },
+  "eudem25m:50.77562,-2.02034": {
+    "dataset": "eudem25m",
+    "elevation": 46.747623443603516
+  },
+  "eudem25m:50.77562,-2.04668": {
+    "dataset": "eudem25m",
+    "elevation": 58.55154037475586
+  },
+  "eudem25m:50.77562,-2.07301": {
+    "dataset": "eudem25m",
+    "elevation": 38.79346466064453
+  },
+  "eudem25m:50.77562,-2.09935": {
+    "dataset": "eudem25m",
+    "elevation": 78.6383285522461
+  },
+  "eudem25m:50.77562,-2.12569": {
+    "dataset": "eudem25m",
+    "elevation": 39.197479248046875
+  },
+  "eudem25m:50.77562,-2.15203": {
+    "dataset": "eudem25m",
+    "elevation": 42.0875358581543
+  },
+  "eudem25m:50.77562,-2.17837": {
+    "dataset": "eudem25m",
+    "elevation": 47.23479080200195
+  },
+  "eudem25m:50.77562,-2.20470": {
+    "dataset": "eudem25m",
+    "elevation": 56.1906623840332
+  },
+  "eudem25m:50.77562,-2.23104": {
+    "dataset": "eudem25m",
+    "elevation": 58.507850646972656
+  },
+  "eudem25m:50.77562,-2.25738": {
+    "dataset": "eudem25m",
+    "elevation": 81.82706451416016
+  },
+  "eudem25m:50.77962,-1.72850": {
+    "dataset": "eudem25m",
+    "elevation": 40.05814743041992
+  },
+  "eudem25m:50.77962,-1.75484": {
+    "dataset": "eudem25m",
+    "elevation": 12.109391212463379
+  },
+  "eudem25m:50.77962,-1.78118": {
+    "dataset": "eudem25m",
+    "elevation": 13.089065551757812
+  },
+  "eudem25m:50.77962,-1.80752": {
+    "dataset": "eudem25m",
+    "elevation": 16.277034759521484
+  },
+  "eudem25m:50.77962,-1.83386": {
+    "dataset": "eudem25m",
+    "elevation": 10.105408668518066
+  },
+  "eudem25m:50.77962,-1.86020": {
+    "dataset": "eudem25m",
+    "elevation": 11.47077465057373
+  },
+  "eudem25m:50.77962,-1.88654": {
+    "dataset": "eudem25m",
+    "elevation": 27.63616371154785
+  },
+  "eudem25m:50.77962,-1.91288": {
+    "dataset": "eudem25m",
+    "elevation": 8.102180480957031
+  },
+  "eudem25m:50.77962,-1.93922": {
+    "dataset": "eudem25m",
+    "elevation": 21.47174072265625
+  },
+  "eudem25m:50.77962,-1.96556": {
+    "dataset": "eudem25m",
+    "elevation": 40.36296463012695
+  },
+  "eudem25m:50.77962,-1.99190": {
+    "dataset": "eudem25m",
+    "elevation": 48.58470153808594
+  },
+  "eudem25m:50.77962,-2.01824": {
+    "dataset": "eudem25m",
+    "elevation": 65.08161163330078
+  },
+  "eudem25m:50.77962,-2.04458": {
+    "dataset": "eudem25m",
+    "elevation": 45.25934982299805
+  },
+  "eudem25m:50.77962,-2.07092": {
+    "dataset": "eudem25m",
+    "elevation": 43.763912200927734
+  },
+  "eudem25m:50.77962,-2.09726": {
+    "dataset": "eudem25m",
+    "elevation": 77.99063873291016
+  },
+  "eudem25m:50.77962,-2.12360": {
+    "dataset": "eudem25m",
+    "elevation": 41.94636917114258
+  },
+  "eudem25m:50.77962,-2.14994": {
+    "dataset": "eudem25m",
+    "elevation": 52.558082580566406
+  },
+  "eudem25m:50.77962,-2.17628": {
+    "dataset": "eudem25m",
+    "elevation": 48.010108947753906
+  },
+  "eudem25m:50.77962,-2.20262": {
+    "dataset": "eudem25m",
+    "elevation": 54.675567626953125
+  },
+  "eudem25m:50.77962,-2.22896": {
+    "dataset": "eudem25m",
+    "elevation": 73.59856414794922
+  },
+  "eudem25m:50.77962,-2.25530": {
+    "dataset": "eudem25m",
+    "elevation": 75.19426727294922
+  },
   "eudem25m:50.78332,-0.83601": {
     "dataset": "eudem25m",
     "elevation": 4.059999942779541
@@ -34582,6 +37270,174 @@
   "eudem25m:50.78925,-1.59415": {
     "dataset": "eudem25m",
     "elevation": 42.13918685913086
+  },
+  "eudem25m:50.79231,-1.73062": {
+    "dataset": "eudem25m",
+    "elevation": 46.67604446411133
+  },
+  "eudem25m:50.79231,-1.75696": {
+    "dataset": "eudem25m",
+    "elevation": 17.924808502197266
+  },
+  "eudem25m:50.79231,-1.78330": {
+    "dataset": "eudem25m",
+    "elevation": 12.587584495544434
+  },
+  "eudem25m:50.79231,-1.80963": {
+    "dataset": "eudem25m",
+    "elevation": 11.143614768981934
+  },
+  "eudem25m:50.79231,-1.83597": {
+    "dataset": "eudem25m",
+    "elevation": 12.326957702636719
+  },
+  "eudem25m:50.79231,-1.86231": {
+    "dataset": "eudem25m",
+    "elevation": 14.96910285949707
+  },
+  "eudem25m:50.79231,-1.88865": {
+    "dataset": "eudem25m",
+    "elevation": 30.52478790283203
+  },
+  "eudem25m:50.79231,-1.91499": {
+    "dataset": "eudem25m",
+    "elevation": 19.67015838623047
+  },
+  "eudem25m:50.79231,-1.94132": {
+    "dataset": "eudem25m",
+    "elevation": 11.342543601989746
+  },
+  "eudem25m:50.79231,-1.96766": {
+    "dataset": "eudem25m",
+    "elevation": 17.6964111328125
+  },
+  "eudem25m:50.79231,-1.99400": {
+    "dataset": "eudem25m",
+    "elevation": 18.3715763092041
+  },
+  "eudem25m:50.79231,-2.02034": {
+    "dataset": "eudem25m",
+    "elevation": 18.8586368560791
+  },
+  "eudem25m:50.79231,-2.04668": {
+    "dataset": "eudem25m",
+    "elevation": 21.239831924438477
+  },
+  "eudem25m:50.79231,-2.07301": {
+    "dataset": "eudem25m",
+    "elevation": 23.362241744995117
+  },
+  "eudem25m:50.79231,-2.09935": {
+    "dataset": "eudem25m",
+    "elevation": 32.52256774902344
+  },
+  "eudem25m:50.79231,-2.12569": {
+    "dataset": "eudem25m",
+    "elevation": 53.90593338012695
+  },
+  "eudem25m:50.79231,-2.15203": {
+    "dataset": "eudem25m",
+    "elevation": 65.12095642089844
+  },
+  "eudem25m:50.79231,-2.17837": {
+    "dataset": "eudem25m",
+    "elevation": 83.64492797851562
+  },
+  "eudem25m:50.79231,-2.20470": {
+    "dataset": "eudem25m",
+    "elevation": 83.3125228881836
+  },
+  "eudem25m:50.79231,-2.23104": {
+    "dataset": "eudem25m",
+    "elevation": 83.4223403930664
+  },
+  "eudem25m:50.79231,-2.25738": {
+    "dataset": "eudem25m",
+    "elevation": 111.68966674804688
+  },
+  "eudem25m:50.79631,-1.72850": {
+    "dataset": "eudem25m",
+    "elevation": 47.34025573730469
+  },
+  "eudem25m:50.79631,-1.75484": {
+    "dataset": "eudem25m",
+    "elevation": 24.301572799682617
+  },
+  "eudem25m:50.79631,-1.78118": {
+    "dataset": "eudem25m",
+    "elevation": 12.039273262023926
+  },
+  "eudem25m:50.79631,-1.80752": {
+    "dataset": "eudem25m",
+    "elevation": 11.407960891723633
+  },
+  "eudem25m:50.79631,-1.83386": {
+    "dataset": "eudem25m",
+    "elevation": 19.443744659423828
+  },
+  "eudem25m:50.79631,-1.86020": {
+    "dataset": "eudem25m",
+    "elevation": 12.978646278381348
+  },
+  "eudem25m:50.79631,-1.88654": {
+    "dataset": "eudem25m",
+    "elevation": 27.72228240966797
+  },
+  "eudem25m:50.79631,-1.91288": {
+    "dataset": "eudem25m",
+    "elevation": 22.412717819213867
+  },
+  "eudem25m:50.79631,-1.93922": {
+    "dataset": "eudem25m",
+    "elevation": 14.347284317016602
+  },
+  "eudem25m:50.79631,-1.96556": {
+    "dataset": "eudem25m",
+    "elevation": 17.70948028564453
+  },
+  "eudem25m:50.79631,-1.99190": {
+    "dataset": "eudem25m",
+    "elevation": 16.43684196472168
+  },
+  "eudem25m:50.79631,-2.01824": {
+    "dataset": "eudem25m",
+    "elevation": 19.310903549194336
+  },
+  "eudem25m:50.79631,-2.04458": {
+    "dataset": "eudem25m",
+    "elevation": 20.683927536010742
+  },
+  "eudem25m:50.79631,-2.07092": {
+    "dataset": "eudem25m",
+    "elevation": 23.421091079711914
+  },
+  "eudem25m:50.79631,-2.09726": {
+    "dataset": "eudem25m",
+    "elevation": 27.63575553894043
+  },
+  "eudem25m:50.79631,-2.12360": {
+    "dataset": "eudem25m",
+    "elevation": 54.26789474487305
+  },
+  "eudem25m:50.79631,-2.14994": {
+    "dataset": "eudem25m",
+    "elevation": 75.37998962402344
+  },
+  "eudem25m:50.79631,-2.17628": {
+    "dataset": "eudem25m",
+    "elevation": 100.94332122802734
+  },
+  "eudem25m:50.79631,-2.20262": {
+    "dataset": "eudem25m",
+    "elevation": 77.64338684082031
+  },
+  "eudem25m:50.79631,-2.22896": {
+    "dataset": "eudem25m",
+    "elevation": 69.1149673461914
+  },
+  "eudem25m:50.79631,-2.25530": {
+    "dataset": "eudem25m",
+    "elevation": 111.36492156982422
   },
   "eudem25m:50.79970,-0.83648": {
     "dataset": "eudem25m",
@@ -34767,6 +37623,174 @@
     "dataset": "eudem25m",
     "elevation": 83.99036407470703
   },
+  "eudem25m:50.80899,-1.73062": {
+    "dataset": "eudem25m",
+    "elevation": 59.95346450805664
+  },
+  "eudem25m:50.80899,-1.75696": {
+    "dataset": "eudem25m",
+    "elevation": 30.411563873291016
+  },
+  "eudem25m:50.80899,-1.78330": {
+    "dataset": "eudem25m",
+    "elevation": 15.086714744567871
+  },
+  "eudem25m:50.80899,-1.80963": {
+    "dataset": "eudem25m",
+    "elevation": 9.472942352294922
+  },
+  "eudem25m:50.80899,-1.83597": {
+    "dataset": "eudem25m",
+    "elevation": 19.314481735229492
+  },
+  "eudem25m:50.80899,-1.86231": {
+    "dataset": "eudem25m",
+    "elevation": 11.147724151611328
+  },
+  "eudem25m:50.80899,-1.88865": {
+    "dataset": "eudem25m",
+    "elevation": 24.590993881225586
+  },
+  "eudem25m:50.80899,-1.91499": {
+    "dataset": "eudem25m",
+    "elevation": 27.11231803894043
+  },
+  "eudem25m:50.80899,-1.94132": {
+    "dataset": "eudem25m",
+    "elevation": 64.04090118408203
+  },
+  "eudem25m:50.80899,-1.96766": {
+    "dataset": "eudem25m",
+    "elevation": 71.03056335449219
+  },
+  "eudem25m:50.80899,-1.99400": {
+    "dataset": "eudem25m",
+    "elevation": 19.803041458129883
+  },
+  "eudem25m:50.80899,-2.02034": {
+    "dataset": "eudem25m",
+    "elevation": 37.42483139038086
+  },
+  "eudem25m:50.80899,-2.04668": {
+    "dataset": "eudem25m",
+    "elevation": 42.768341064453125
+  },
+  "eudem25m:50.80899,-2.07301": {
+    "dataset": "eudem25m",
+    "elevation": 24.896106719970703
+  },
+  "eudem25m:50.80899,-2.09935": {
+    "dataset": "eudem25m",
+    "elevation": 36.19163513183594
+  },
+  "eudem25m:50.80899,-2.12569": {
+    "dataset": "eudem25m",
+    "elevation": 43.110992431640625
+  },
+  "eudem25m:50.80899,-2.15203": {
+    "dataset": "eudem25m",
+    "elevation": 82.7741928100586
+  },
+  "eudem25m:50.80899,-2.17837": {
+    "dataset": "eudem25m",
+    "elevation": 84.35333251953125
+  },
+  "eudem25m:50.80899,-2.20470": {
+    "dataset": "eudem25m",
+    "elevation": 110.6599349975586
+  },
+  "eudem25m:50.80899,-2.23104": {
+    "dataset": "eudem25m",
+    "elevation": 79.55531311035156
+  },
+  "eudem25m:50.80899,-2.25738": {
+    "dataset": "eudem25m",
+    "elevation": 123.76728057861328
+  },
+  "eudem25m:50.81299,-1.72850": {
+    "dataset": "eudem25m",
+    "elevation": 57.04623794555664
+  },
+  "eudem25m:50.81299,-1.75484": {
+    "dataset": "eudem25m",
+    "elevation": 28.420093536376953
+  },
+  "eudem25m:50.81299,-1.78118": {
+    "dataset": "eudem25m",
+    "elevation": 15.147788047790527
+  },
+  "eudem25m:50.81299,-1.80752": {
+    "dataset": "eudem25m",
+    "elevation": 9.4237060546875
+  },
+  "eudem25m:50.81299,-1.83386": {
+    "dataset": "eudem25m",
+    "elevation": 23.111669540405273
+  },
+  "eudem25m:50.81299,-1.86020": {
+    "dataset": "eudem25m",
+    "elevation": 15.343847274780273
+  },
+  "eudem25m:50.81299,-1.88654": {
+    "dataset": "eudem25m",
+    "elevation": 19.910654067993164
+  },
+  "eudem25m:50.81299,-1.91288": {
+    "dataset": "eudem25m",
+    "elevation": 19.120792388916016
+  },
+  "eudem25m:50.81299,-1.93922": {
+    "dataset": "eudem25m",
+    "elevation": 35.58859634399414
+  },
+  "eudem25m:50.81299,-1.96556": {
+    "dataset": "eudem25m",
+    "elevation": 58.6995964050293
+  },
+  "eudem25m:50.81299,-1.99190": {
+    "dataset": "eudem25m",
+    "elevation": 29.43362045288086
+  },
+  "eudem25m:50.81299,-2.01824": {
+    "dataset": "eudem25m",
+    "elevation": 22.91219139099121
+  },
+  "eudem25m:50.81299,-2.04458": {
+    "dataset": "eudem25m",
+    "elevation": 36.140052795410156
+  },
+  "eudem25m:50.81299,-2.07092": {
+    "dataset": "eudem25m",
+    "elevation": 29.991601943969727
+  },
+  "eudem25m:50.81299,-2.09726": {
+    "dataset": "eudem25m",
+    "elevation": 24.21366310119629
+  },
+  "eudem25m:50.81299,-2.12360": {
+    "dataset": "eudem25m",
+    "elevation": 58.6049919128418
+  },
+  "eudem25m:50.81299,-2.14994": {
+    "dataset": "eudem25m",
+    "elevation": 76.32942199707031
+  },
+  "eudem25m:50.81299,-2.17628": {
+    "dataset": "eudem25m",
+    "elevation": 65.28706359863281
+  },
+  "eudem25m:50.81299,-2.20262": {
+    "dataset": "eudem25m",
+    "elevation": 119.5896987915039
+  },
+  "eudem25m:50.81299,-2.22896": {
+    "dataset": "eudem25m",
+    "elevation": 79.20452880859375
+  },
+  "eudem25m:50.81299,-2.25530": {
+    "dataset": "eudem25m",
+    "elevation": 120.72808837890625
+  },
   "eudem25m:50.81368,-1.50100": {
     "dataset": "eudem25m",
     "elevation": 39.162513732910156
@@ -34939,6 +37963,174 @@
     "dataset": "eudem25m",
     "elevation": 109.14447784423828
   },
+  "eudem25m:50.82568,-1.73062": {
+    "dataset": "eudem25m",
+    "elevation": 43.34457778930664
+  },
+  "eudem25m:50.82568,-1.75696": {
+    "dataset": "eudem25m",
+    "elevation": 29.964088439941406
+  },
+  "eudem25m:50.82568,-1.78330": {
+    "dataset": "eudem25m",
+    "elevation": 16.5115909576416
+  },
+  "eudem25m:50.82568,-1.80963": {
+    "dataset": "eudem25m",
+    "elevation": 40.14560317993164
+  },
+  "eudem25m:50.82568,-1.83597": {
+    "dataset": "eudem25m",
+    "elevation": 20.142444610595703
+  },
+  "eudem25m:50.82568,-1.86231": {
+    "dataset": "eudem25m",
+    "elevation": 17.664567947387695
+  },
+  "eudem25m:50.82568,-1.88865": {
+    "dataset": "eudem25m",
+    "elevation": 18.976028442382812
+  },
+  "eudem25m:50.82568,-1.91499": {
+    "dataset": "eudem25m",
+    "elevation": 15.624617576599121
+  },
+  "eudem25m:50.82568,-1.94132": {
+    "dataset": "eudem25m",
+    "elevation": 23.54494857788086
+  },
+  "eudem25m:50.82568,-1.96766": {
+    "dataset": "eudem25m",
+    "elevation": 40.29647445678711
+  },
+  "eudem25m:50.82568,-1.99400": {
+    "dataset": "eudem25m",
+    "elevation": 25.365123748779297
+  },
+  "eudem25m:50.82568,-2.02034": {
+    "dataset": "eudem25m",
+    "elevation": 30.40923500061035
+  },
+  "eudem25m:50.82568,-2.04668": {
+    "dataset": "eudem25m",
+    "elevation": 79.27783203125
+  },
+  "eudem25m:50.82568,-2.07301": {
+    "dataset": "eudem25m",
+    "elevation": 46.918331146240234
+  },
+  "eudem25m:50.82568,-2.09935": {
+    "dataset": "eudem25m",
+    "elevation": 48.170963287353516
+  },
+  "eudem25m:50.82568,-2.12569": {
+    "dataset": "eudem25m",
+    "elevation": 27.82619857788086
+  },
+  "eudem25m:50.82568,-2.15203": {
+    "dataset": "eudem25m",
+    "elevation": 36.788936614990234
+  },
+  "eudem25m:50.82568,-2.17837": {
+    "dataset": "eudem25m",
+    "elevation": 69.66388702392578
+  },
+  "eudem25m:50.82568,-2.20470": {
+    "dataset": "eudem25m",
+    "elevation": 103.5782470703125
+  },
+  "eudem25m:50.82568,-2.23104": {
+    "dataset": "eudem25m",
+    "elevation": 90.89078521728516
+  },
+  "eudem25m:50.82568,-2.25738": {
+    "dataset": "eudem25m",
+    "elevation": 185.92471313476562
+  },
+  "eudem25m:50.82968,-1.72850": {
+    "dataset": "eudem25m",
+    "elevation": 42.09192657470703
+  },
+  "eudem25m:50.82968,-1.75484": {
+    "dataset": "eudem25m",
+    "elevation": 46.145111083984375
+  },
+  "eudem25m:50.82968,-1.78118": {
+    "dataset": "eudem25m",
+    "elevation": 16.92768096923828
+  },
+  "eudem25m:50.82968,-1.80752": {
+    "dataset": "eudem25m",
+    "elevation": 34.70808029174805
+  },
+  "eudem25m:50.82968,-1.83386": {
+    "dataset": "eudem25m",
+    "elevation": 26.089801788330078
+  },
+  "eudem25m:50.82968,-1.86020": {
+    "dataset": "eudem25m",
+    "elevation": 14.307116508483887
+  },
+  "eudem25m:50.82968,-1.88654": {
+    "dataset": "eudem25m",
+    "elevation": 21.23779296875
+  },
+  "eudem25m:50.82968,-1.91288": {
+    "dataset": "eudem25m",
+    "elevation": 16.60641860961914
+  },
+  "eudem25m:50.82968,-1.93922": {
+    "dataset": "eudem25m",
+    "elevation": 29.494571685791016
+  },
+  "eudem25m:50.82968,-1.96556": {
+    "dataset": "eudem25m",
+    "elevation": 41.531410217285156
+  },
+  "eudem25m:50.82968,-1.99190": {
+    "dataset": "eudem25m",
+    "elevation": 27.549570083618164
+  },
+  "eudem25m:50.82968,-2.01824": {
+    "dataset": "eudem25m",
+    "elevation": 35.18583679199219
+  },
+  "eudem25m:50.82968,-2.04458": {
+    "dataset": "eudem25m",
+    "elevation": 79.34255981445312
+  },
+  "eudem25m:50.82968,-2.07092": {
+    "dataset": "eudem25m",
+    "elevation": 61.85932540893555
+  },
+  "eudem25m:50.82968,-2.09726": {
+    "dataset": "eudem25m",
+    "elevation": 54.36001205444336
+  },
+  "eudem25m:50.82968,-2.12360": {
+    "dataset": "eudem25m",
+    "elevation": 27.337936401367188
+  },
+  "eudem25m:50.82968,-2.14994": {
+    "dataset": "eudem25m",
+    "elevation": 62.284976959228516
+  },
+  "eudem25m:50.82968,-2.17628": {
+    "dataset": "eudem25m",
+    "elevation": 61.62982940673828
+  },
+  "eudem25m:50.82968,-2.20262": {
+    "dataset": "eudem25m",
+    "elevation": 96.83979797363281
+  },
+  "eudem25m:50.82968,-2.22896": {
+    "dataset": "eudem25m",
+    "elevation": 113.12098693847656
+  },
+  "eudem25m:50.82968,-2.25530": {
+    "dataset": "eudem25m",
+    "elevation": 190.0173797607422
+  },
   "eudem25m:50.83337,-0.83601": {
     "dataset": "eudem25m",
     "elevation": 5.513198375701904
@@ -35106,6 +38298,174 @@
   "eudem25m:50.83818,-2.22715": {
     "dataset": "eudem25m",
     "elevation": 126.90926361083984
+  },
+  "eudem25m:50.84236,-1.73062": {
+    "dataset": "eudem25m",
+    "elevation": 80.61389923095703
+  },
+  "eudem25m:50.84236,-1.75696": {
+    "dataset": "eudem25m",
+    "elevation": 49.38649368286133
+  },
+  "eudem25m:50.84236,-1.78330": {
+    "dataset": "eudem25m",
+    "elevation": 17.833208084106445
+  },
+  "eudem25m:50.84236,-1.80963": {
+    "dataset": "eudem25m",
+    "elevation": 22.097797393798828
+  },
+  "eudem25m:50.84236,-1.83597": {
+    "dataset": "eudem25m",
+    "elevation": 23.94979476928711
+  },
+  "eudem25m:50.84236,-1.86231": {
+    "dataset": "eudem25m",
+    "elevation": 19.09446144104004
+  },
+  "eudem25m:50.84236,-1.88865": {
+    "dataset": "eudem25m",
+    "elevation": 21.54310417175293
+  },
+  "eudem25m:50.84236,-1.91499": {
+    "dataset": "eudem25m",
+    "elevation": 31.981000900268555
+  },
+  "eudem25m:50.84236,-1.94132": {
+    "dataset": "eudem25m",
+    "elevation": 33.56313705444336
+  },
+  "eudem25m:50.84236,-1.96766": {
+    "dataset": "eudem25m",
+    "elevation": 46.25783157348633
+  },
+  "eudem25m:50.84236,-1.99400": {
+    "dataset": "eudem25m",
+    "elevation": 29.782007217407227
+  },
+  "eudem25m:50.84236,-2.02034": {
+    "dataset": "eudem25m",
+    "elevation": 27.92060089111328
+  },
+  "eudem25m:50.84236,-2.04668": {
+    "dataset": "eudem25m",
+    "elevation": 36.8526725769043
+  },
+  "eudem25m:50.84236,-2.07301": {
+    "dataset": "eudem25m",
+    "elevation": 66.94815826416016
+  },
+  "eudem25m:50.84236,-2.09935": {
+    "dataset": "eudem25m",
+    "elevation": 50.718040466308594
+  },
+  "eudem25m:50.84236,-2.12569": {
+    "dataset": "eudem25m",
+    "elevation": 51.185420989990234
+  },
+  "eudem25m:50.84236,-2.15203": {
+    "dataset": "eudem25m",
+    "elevation": 42.02049255371094
+  },
+  "eudem25m:50.84236,-2.17837": {
+    "dataset": "eudem25m",
+    "elevation": 85.01499938964844
+  },
+  "eudem25m:50.84236,-2.20470": {
+    "dataset": "eudem25m",
+    "elevation": 99.3367919921875
+  },
+  "eudem25m:50.84236,-2.23104": {
+    "dataset": "eudem25m",
+    "elevation": 148.50868225097656
+  },
+  "eudem25m:50.84236,-2.25738": {
+    "dataset": "eudem25m",
+    "elevation": 158.4669189453125
+  },
+  "eudem25m:50.84636,-1.72850": {
+    "dataset": "eudem25m",
+    "elevation": 89.79976654052734
+  },
+  "eudem25m:50.84636,-1.75484": {
+    "dataset": "eudem25m",
+    "elevation": 60.610618591308594
+  },
+  "eudem25m:50.84636,-1.78118": {
+    "dataset": "eudem25m",
+    "elevation": 19.55464744567871
+  },
+  "eudem25m:50.84636,-1.80752": {
+    "dataset": "eudem25m",
+    "elevation": 15.080536842346191
+  },
+  "eudem25m:50.84636,-1.83386": {
+    "dataset": "eudem25m",
+    "elevation": 26.271244049072266
+  },
+  "eudem25m:50.84636,-1.86020": {
+    "dataset": "eudem25m",
+    "elevation": 18.719614028930664
+  },
+  "eudem25m:50.84636,-1.88654": {
+    "dataset": "eudem25m",
+    "elevation": 26.83518409729004
+  },
+  "eudem25m:50.84636,-1.91288": {
+    "dataset": "eudem25m",
+    "elevation": 33.35186004638672
+  },
+  "eudem25m:50.84636,-1.93922": {
+    "dataset": "eudem25m",
+    "elevation": 32.38323211669922
+  },
+  "eudem25m:50.84636,-1.96556": {
+    "dataset": "eudem25m",
+    "elevation": 47.89542770385742
+  },
+  "eudem25m:50.84636,-1.99190": {
+    "dataset": "eudem25m",
+    "elevation": 36.14131164550781
+  },
+  "eudem25m:50.84636,-2.01824": {
+    "dataset": "eudem25m",
+    "elevation": 28.404102325439453
+  },
+  "eudem25m:50.84636,-2.04458": {
+    "dataset": "eudem25m",
+    "elevation": 39.640594482421875
+  },
+  "eudem25m:50.84636,-2.07092": {
+    "dataset": "eudem25m",
+    "elevation": 62.494808197021484
+  },
+  "eudem25m:50.84636,-2.09726": {
+    "dataset": "eudem25m",
+    "elevation": 56.19086456298828
+  },
+  "eudem25m:50.84636,-2.12360": {
+    "dataset": "eudem25m",
+    "elevation": 75.23448944091797
+  },
+  "eudem25m:50.84636,-2.14994": {
+    "dataset": "eudem25m",
+    "elevation": 31.22748565673828
+  },
+  "eudem25m:50.84636,-2.17628": {
+    "dataset": "eudem25m",
+    "elevation": 83.03501892089844
+  },
+  "eudem25m:50.84636,-2.20262": {
+    "dataset": "eudem25m",
+    "elevation": 118.400390625
+  },
+  "eudem25m:50.84636,-2.22896": {
+    "dataset": "eudem25m",
+    "elevation": 148.98162841796875
+  },
+  "eudem25m:50.84636,-2.25530": {
+    "dataset": "eudem25m",
+    "elevation": 167.89710998535156
   },
   "eudem25m:50.84802,-1.31447": {
     "dataset": "eudem25m",
@@ -35290,6 +38650,174 @@
   "eudem25m:50.85885,-1.19329": {
     "dataset": "eudem25m",
     "elevation": 22.10507583618164
+  },
+  "eudem25m:50.85905,-1.73062": {
+    "dataset": "eudem25m",
+    "elevation": 61.122982025146484
+  },
+  "eudem25m:50.85905,-1.75696": {
+    "dataset": "eudem25m",
+    "elevation": 49.727962493896484
+  },
+  "eudem25m:50.85905,-1.78330": {
+    "dataset": "eudem25m",
+    "elevation": 21.409481048583984
+  },
+  "eudem25m:50.85905,-1.80963": {
+    "dataset": "eudem25m",
+    "elevation": 22.843889236450195
+  },
+  "eudem25m:50.85905,-1.83597": {
+    "dataset": "eudem25m",
+    "elevation": 40.72195816040039
+  },
+  "eudem25m:50.85905,-1.86231": {
+    "dataset": "eudem25m",
+    "elevation": 22.26862907409668
+  },
+  "eudem25m:50.85905,-1.88865": {
+    "dataset": "eudem25m",
+    "elevation": 29.75145721435547
+  },
+  "eudem25m:50.85905,-1.91499": {
+    "dataset": "eudem25m",
+    "elevation": 35.978172302246094
+  },
+  "eudem25m:50.85905,-1.94132": {
+    "dataset": "eudem25m",
+    "elevation": 51.681968688964844
+  },
+  "eudem25m:50.85905,-1.96766": {
+    "dataset": "eudem25m",
+    "elevation": 75.11383819580078
+  },
+  "eudem25m:50.85905,-1.99400": {
+    "dataset": "eudem25m",
+    "elevation": 44.14146041870117
+  },
+  "eudem25m:50.85905,-2.02034": {
+    "dataset": "eudem25m",
+    "elevation": 64.31952667236328
+  },
+  "eudem25m:50.85905,-2.04668": {
+    "dataset": "eudem25m",
+    "elevation": 47.3673210144043
+  },
+  "eudem25m:50.85905,-2.07301": {
+    "dataset": "eudem25m",
+    "elevation": 82.80587768554688
+  },
+  "eudem25m:50.85905,-2.09935": {
+    "dataset": "eudem25m",
+    "elevation": 78.22644805908203
+  },
+  "eudem25m:50.85905,-2.12569": {
+    "dataset": "eudem25m",
+    "elevation": 97.55673217773438
+  },
+  "eudem25m:50.85905,-2.15203": {
+    "dataset": "eudem25m",
+    "elevation": 39.90684509277344
+  },
+  "eudem25m:50.85905,-2.17837": {
+    "dataset": "eudem25m",
+    "elevation": 50.56270980834961
+  },
+  "eudem25m:50.85905,-2.20470": {
+    "dataset": "eudem25m",
+    "elevation": 119.9623031616211
+  },
+  "eudem25m:50.85905,-2.23104": {
+    "dataset": "eudem25m",
+    "elevation": 141.5294189453125
+  },
+  "eudem25m:50.85905,-2.25738": {
+    "dataset": "eudem25m",
+    "elevation": 140.93479919433594
+  },
+  "eudem25m:50.86305,-1.72850": {
+    "dataset": "eudem25m",
+    "elevation": 72.20154571533203
+  },
+  "eudem25m:50.86305,-1.75484": {
+    "dataset": "eudem25m",
+    "elevation": 55.7713737487793
+  },
+  "eudem25m:50.86305,-1.78118": {
+    "dataset": "eudem25m",
+    "elevation": 24.739498138427734
+  },
+  "eudem25m:50.86305,-1.80752": {
+    "dataset": "eudem25m",
+    "elevation": 23.19597625732422
+  },
+  "eudem25m:50.86305,-1.83386": {
+    "dataset": "eudem25m",
+    "elevation": 46.03287124633789
+  },
+  "eudem25m:50.86305,-1.86020": {
+    "dataset": "eudem25m",
+    "elevation": 22.515073776245117
+  },
+  "eudem25m:50.86305,-1.88654": {
+    "dataset": "eudem25m",
+    "elevation": 30.188743591308594
+  },
+  "eudem25m:50.86305,-1.91288": {
+    "dataset": "eudem25m",
+    "elevation": 49.07148361206055
+  },
+  "eudem25m:50.86305,-1.93922": {
+    "dataset": "eudem25m",
+    "elevation": 47.576473236083984
+  },
+  "eudem25m:50.86305,-1.96556": {
+    "dataset": "eudem25m",
+    "elevation": 49.26677703857422
+  },
+  "eudem25m:50.86305,-1.99190": {
+    "dataset": "eudem25m",
+    "elevation": 39.81144714355469
+  },
+  "eudem25m:50.86305,-2.01824": {
+    "dataset": "eudem25m",
+    "elevation": 57.50383758544922
+  },
+  "eudem25m:50.86305,-2.04458": {
+    "dataset": "eudem25m",
+    "elevation": 58.94076156616211
+  },
+  "eudem25m:50.86305,-2.07092": {
+    "dataset": "eudem25m",
+    "elevation": 91.2521743774414
+  },
+  "eudem25m:50.86305,-2.09726": {
+    "dataset": "eudem25m",
+    "elevation": 53.74554443359375
+  },
+  "eudem25m:50.86305,-2.12360": {
+    "dataset": "eudem25m",
+    "elevation": 95.56578063964844
+  },
+  "eudem25m:50.86305,-2.14994": {
+    "dataset": "eudem25m",
+    "elevation": 48.796173095703125
+  },
+  "eudem25m:50.86305,-2.17628": {
+    "dataset": "eudem25m",
+    "elevation": 33.835514068603516
+  },
+  "eudem25m:50.86305,-2.20262": {
+    "dataset": "eudem25m",
+    "elevation": 107.21065521240234
+  },
+  "eudem25m:50.86305,-2.22896": {
+    "dataset": "eudem25m",
+    "elevation": 152.96722412109375
+  },
+  "eudem25m:50.86305,-2.25530": {
+    "dataset": "eudem25m",
+    "elevation": 135.95529174804688
   },
   "eudem25m:50.86674,-0.83601": {
     "dataset": "eudem25m",

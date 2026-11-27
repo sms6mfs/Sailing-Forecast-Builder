@@ -114,12 +114,17 @@ def build_forecast_for_venue(
                 race_area=race_area,
                 forecast_date=forecast_date,
                 target_hours=AREA_MAP_HOURS,
+                forecast_days=normalized_forecast_days,
                 model=resolved_model,
                 grid_size=normalized_grid_size,
             )
             target_hour = 13
-            area_map_time = f"{target_hour:02d}00 local"
-            area_points = next((area_map.points for area_map in area_maps if area_map.hour == target_hour), [])
+            midpoint_map = next((m for m in area_maps if m.hour == target_hour and m.date == forecast_date), None)
+            area_map_time = midpoint_map.time_label if midpoint_map else f"{target_hour:02d}00 local"
+            area_points = midpoint_map.points if midpoint_map else []
+            missing_maps = sum(not m.points for m in area_maps)
+            if missing_maps:
+                area_map_note = f"Area wind data unavailable for {missing_maps} of {len(area_maps)} requested maps; the model forecast horizon or missing fields may limit later days."
         except Exception as exc:
             area_map_note = f"Forecast area grid unavailable ({exc})."
     model_summaries = []
@@ -184,6 +189,7 @@ def build_forecast_for_venue(
         geography_profile=geography_profile,
         profile=profile,
         profiles=profiles,
+        forecast_days=normalized_forecast_days,
     )
 
 
@@ -505,6 +511,8 @@ def reasoning_context(forecast: SailingForecast) -> dict:
 def wind_maps_payload(area_maps: list[AreaForecastMap]) -> list[dict[str, object]]:
     return [
         {
+            "key": area_map.key,
+            "date": area_map.date,
             "hour": area_map.hour,
             "time_label": area_map.time_label,
             "points": [area_point_payload(point) for point in area_map.points],

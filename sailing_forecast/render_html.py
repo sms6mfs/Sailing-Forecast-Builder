@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 import math
+import json
+import time
+from pathlib import Path
 from html import escape
 from urllib.parse import urlparse
 
@@ -602,7 +605,6 @@ def render_hour_table(forecast: SailingForecast) -> str:
             f"{speed_cell(hour.tws_mean)}"
             f"{speed_range_cell(hour.tws_min, hour.tws_max)}"
             f"{speed_cell(hour.gust)}"
-            f"{speed_cell(hour.lull)}"
             f"<td>{escape(hour.phase)}</td>"
             f"<td>{escape(hour.note)}</td>"
             "</tr>"
@@ -610,7 +612,7 @@ def render_hour_table(forecast: SailingForecast) -> str:
     return (
         "<table>"
         "<thead><tr><th>Time</th><th>TWD</th><th>TWD range</th><th>TWS</th><th>TWS range</th>"
-        "<th>Gust</th><th>Lull</th><th>Phase</th><th>Notes</th></tr></thead>"
+        "<th>Gust</th><th>Phase</th><th>Notes</th></tr></thead>"
         f"<tbody>{''.join(rows)}</tbody></table>"
     )
 
@@ -728,6 +730,18 @@ def render_synoptic_chart_section(forecast: SailingForecast) -> str:
     url = (forecast.event.synoptic_chart_url or "").strip()
     if not url:
         return ""
+    if url.casefold() == "auto":
+        timezone = next((h.grid_timezone for h in forecast.source_hours if h.grid_timezone), forecast.venue.timezone)
+        config = {"date": forecast.forecast_date, "days": forecast.forecast_days,
+                  "hour": int(forecast.race_window[:2]), "timezone": timezone,
+                  "generated_at_epoch": int(time.time() * 1000)}
+        # Embed the shared selector so a saved Python HTML report needs no
+        # local server or extra JavaScript file. Charts load when it opens.
+        source = (Path(__file__).resolve().parent.parent / "web" / "synoptic.js").read_text(encoding="utf-8")
+        source = source.replace("</script", "<\\/script")
+        data = json.dumps(config).replace("<", "\\u003c")
+        return ('<section class="panel synoptic-auto"><h2>Synoptic Charts - matched to forecast dates</h2>'
+                '<script>(function(){' + source + '\nSynoptic.mount(document.currentScript.parentElement,' + data + ');})();</script></section>')
     safe_url = escape(url, quote=True)
     image_url = synoptic_image_url(url)
     if image_url:
@@ -881,9 +895,10 @@ def render_weather_area_map(
         tile_x, tile_y = lat_lon_to_tile(latitude, longitude, zoom)
         return ((tile_x - base_x) / viewport_tile_span) * width, ((tile_y - base_y) / viewport_tile_span) * height
 
+    header_width = min(width - 16, 218 if len(time_label) > 16 else 126)
     elements = [
         f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" fill="none" stroke="#172027" stroke-width="2" />',
-        '<rect x="8" y="8" width="126" height="36" rx="4" fill="#ffffff" fill-opacity="0.86" stroke="#d8e0e5" />',
+        f'<rect x="8" y="8" width="{header_width}" height="36" rx="4" fill="#ffffff" fill-opacity="0.86" stroke="#d8e0e5" />',
         '<text x="18" y="24" font-size="11" fill="#5a6670">N</text>',
         '<path d="M26,36 L26,14 M26,14 L20,24 M26,14 L32,24" stroke="#172027" stroke-width="2" fill="none" stroke-linecap="round" />',
         f'<text x="44" y="24" font-size="10" fill="#5a6670">{escape(time_label)}</text>',

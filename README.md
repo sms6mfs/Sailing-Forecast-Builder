@@ -128,7 +128,7 @@ python main.py --help
   cached elevation lookups and advisory terrain notes in local effects.
 - OpenStreetMap wooded and built-up landuse scan via Overpass API, with cached
   5 nm / 10 nm ring and compass-sector surface roughness notes.
-- Generated 11:00, 13:00, 15:00 and 17:00 forecast-area wind maps with selectable
+- Generated 11:00, 13:00, 15:00 and 17:00 forecast-area wind maps for every selected forecast day in both Python and browser reports, with selectable
   10 m wind barbs or streamlines, gust coloring, cloud shading, and pressure labels.
 - Configurable forecast-area sampling grids: 9x9, 15x15, or 21x21 points. Higher
   settings are slower but show more local structure from the source model grid.
@@ -371,3 +371,8 @@ Test the narrative with `node tests/test_forecast_story.js`.
 Browser geography options and the recommended static venue-pack approach are documented in [BROWSER_GEOGRAPHY.md](BROWSER_GEOGRAPHY.md). Original model data appears before Skew-T plots and interpretation; sounding commentary is kept out of Meteorology.
 
 Browser geography now supports an independent course centre, full shoreline/island/woodland geometry, upwind ray intersections, and imported local venue packs with optional terrain grids. Use **Course location and geography** in the form. Live OSM coverage remains provisional; complete water-fetch calculations require a verified local water mask. See [the pack format and preparation instructions](BROWSER_GEOGRAPHY.md). No server or private API key is required.
+
+
+Synoptic charts default to `auto` in the browser and Python CLI. They follow the selected start date, number of days and start hour, using the forecast API timezone (including daylight saving). Each day displays the closest loadable Met Office chart within 12 hours, with its actual UTC valid time, chart run and offset from the requested start. The selector checks dated image URLs from the [Met Office public chart page](https://weather.metoffice.gov.uk/maps-and-charts/surface-pressure), tries earlier runs when a newer run is unpublished, and does not replace missing dates with the latest analysis. Charts cover the North Atlantic and Europe; dates beyond available runs, historical dates and service failures are shown as unavailable.
+
+Leave the Synoptic chart input as `auto`, enter a custom chart URL to override matching, or clear it to omit charts. CLI equivalents are `--synoptic-chart-url auto`, a URL, or an empty string. Automatic selection is embedded in Python-generated HTML and runs when the report opens online; no server or private API key is required. Selection candidates are pinned to report-generation time. Chart image availability can change later, so saved HTML still needs online access; this is not a permanent image archive. Use Print Report after the chart status resolves; the browser print action waits for automatic selection before collecting images.
