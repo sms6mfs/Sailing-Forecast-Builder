@@ -349,6 +349,62 @@ async function generateForecast(event) {
 }
 
 async function buildForecastResult(payload) {
+  statusEl.textContent = "Generating forecast with local Python analysis...";
+  try {
+    const response = await fetch("/api/forecast", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (response.ok) {
+      const result = await response.json();
+      return {
+        ...result,
+        wind_maps: normalizeWindMaps(result.wind_maps || []),
+      };
+    }
+    if (!isStaticApiUnavailable(response)) {
+      const message = await forecastApiErrorMessage(response);
+      throw new Error(message);
+    }
+  } catch (error) {
+    if (!isFetchFailure(error)) {
+      throw error;
+    }
+  }
+
+  statusEl.textContent = "Local Python API unavailable; using browser-only static forecast...";
+  return buildStaticForecastResult(payload);
+}
+
+async function forecastApiErrorMessage(response) {
+  try {
+    const payload = await response.json();
+    if (payload.error) {
+      return payload.error;
+    }
+  } catch (_error) {
+    // Static hosts usually return an HTML 404 page for /api/forecast.
+  }
+  return `Local forecast API failed with HTTP ${response.status}.`;
+}
+
+function isStaticApiUnavailable(response) {
+  return response.status === 404 || response.status === 405;
+}
+
+function isFetchFailure(error) {
+  return error instanceof TypeError;
+}
+
+function normalizeWindMaps(windMaps) {
+  return windMaps.map((windMap, index) => ({
+    ...windMap,
+    key: windMap.key || `${windMap.time_label || "wind-map"}-${windMap.hour ?? index}`,
+  }));
+}
+
+async function buildStaticForecastResult(payload) {
   const [resolvedModel, hours] = await fetchPrimaryForecast(payload.venue, payload.date, payload.model, payload.forecast_days);
   statusEl.textContent = `Primary model ${resolvedModel} loaded. Fetching GFS boundary layer...`;
   const boundaryLayerResult = await fetchBoundaryLayerForecast(payload.venue, payload.date, payload.forecast_days);
