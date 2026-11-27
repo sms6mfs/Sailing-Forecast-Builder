@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm');
-const Sounding=require('../web/sounding.js'),ForecastReasoning=require('../web/reasoning.js');
+const Sounding=require('../web/sounding.js'),ForecastStory=require('../web/forecast_story.js'),ForecastReasoning=require('../web/reasoning.js');
 const source=fs.readFileSync('web/app.js','utf8');
 const helpers=source.slice(source.indexOf('async function reasoningJson('),source.indexOf('async function buildForecastResult('));
 const base={time_text:'2026-11-27T12:00',wind_speed_10m:18,wind_direction_10m:170,wind_gust_10m:25,grid_latitude:50.70,grid_longitude:-1.98,grid_timezone:'Europe/London'};
@@ -9,11 +9,11 @@ const profile={key:'2026-11-27T12:00',model_name:'ukmo_uk_deterministic_2km',wat
   {pressure_hpa:975,temperature_c:10,relative_humidity_pct:85,wind_speed_kt:35,wind_direction_deg:195,geopotential_height_m:300},
   {pressure_hpa:950,temperature_c:8,relative_humidity_pct:80,wind_speed_kt:40,wind_direction_deg:210,geopotential_height_m:500},
 ]};
-const payload={venue:{latitude:50.703,longitude:-1.9765,timezone:'auto'},date:'2026-11-27',forecast_days:1,water_temperature_c:11.5,reference:{latitude:50.6,longitude:-1.98,confirmed_exposed:true}};
-function result(){return {html:'<!doctype html><html><head></head><body><header>Baseline</header><p>Model 18 kt</p></body></html>',reasoning_context:{model:'ukmo_uk_deterministic_2km',hours:[{...base}],profiles:[structuredClone(profile)],model_runs:[]}};}
+const payload={start_hour:11,end_hour:13,venue:{latitude:50.703,longitude:-1.9765,timezone:'auto'},date:'2026-11-27',forecast_days:1,water_temperature_c:11.5,reference:{latitude:50.6,longitude:-1.98,confirmed_exposed:true}};
+function result(){return {html:'<!doctype html><html><head></head><body><header>Baseline</header><p>Model 18 kt</p><section class="panel profile-section"><svg>chart-marker</svg><details><summary>Cloud-base calculations</summary>calculated values</details></section><footer>Sources</footer></body></html>',reasoning_context:{model:'ukmo_uk_deterministic_2km',hours:[{...base}],profiles:[structuredClone(profile)],model_runs:[]}};}
 async function run(failServices=false) {
   const urls=[];
-  const ctx={Sounding,ForecastReasoning,AbortController,URLSearchParams,setTimeout,clearTimeout,Number,
+  const ctx={Sounding,ForecastStory,ForecastReasoning,AbortController,URLSearchParams,setTimeout,clearTimeout,Number,
     statusEl:{},escapeHtml:s=>String(s).replaceAll('<','&lt;'),forecastEndDate:d=>d,valueAt:(h,k,i)=>h[k]?.[i]??null,
     fetch:async(url,options)=>{
       urls.push(url);
@@ -29,6 +29,9 @@ async function run(failServices=false) {
   const out=await ctx.addForecastReasoning(payload,result());
   assert.match(out.html,/Interpreted sailing forecast/);assert.match(out.html,/Model 18 kt/);
   assert.equal(out.reasoning.rows[0].model_mean,18);
+  assert.ok(out.html.indexOf('chart-marker')<out.html.indexOf('<details class="baseline-forecast">'));
+  assert.match(out.html,/What this sounding means/);
+  assert.match(out.html,/Reading the Skew-T: what the lines mean/);
   if(failServices){assert.equal(out.reasoning.rows[0].uplift,0);assert.ok(out.reasoning.limitations.length>=2);}
   else {assert.ok(out.reasoning.rows[0].uplift>0);assert.equal(urls.length,3);}
   const legacy={html:'old backend'};assert.equal(await ctx.addForecastReasoning(payload,legacy),legacy);

@@ -640,10 +640,11 @@ def render_profile_section(forecast: SailingForecast) -> str:
         "<h2>Skew-T / Log-P</h2>"
         f"{render_sounding_evolution(forecast.profiles)}"
         f"{profile_chart(forecast.profile)}"
-        "<h3>Sounding interpretation</h3><ul>"
+        "<details><summary>Cloud-base and stability calculations</summary><ul>"
         + "".join(f"<li>{escape(note)}</li>" for note in sounding_notes(forecast.profile))
         + "</ul>"
         + render_richardson_table(forecast.profile)
+        + "</details>"
         + ('<p class="map-caption">UK Met Office via Open-Meteo. UKMO data and derived products: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. UKV has about a two-day range; Seamless combines UKV and Global.</p>' if forecast.profile.model_name.startswith("ukmo_") else "")
         + '<div class="legend">'
         '<span><span class="swatch" style="background: #b84b42"></span>Temperature</span>'

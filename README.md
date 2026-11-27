@@ -345,3 +345,24 @@ After editing either `web/sounding.js` or `web/reasoning.js`, run
 static deployment does not need extra script requests. Test the reasoning with
 `node tests/test_reasoning.js` and `node tests/test_reasoning_integration.js`; run `python -m unittest discover -s tests -v`
 for integration and sounding checks. `reports/reasoning_demo.html` is synthetic.
+
+### Plain-language weather story
+
+The report now opens with a sounding-led explanation, before comparing the 10 m
+model winds: what red/blue/purple lines mean; how a rising pocket of air cools;
+how a warm lid holds back mixing; whether faster air aloft could reach the water;
+thermal and water-temperature effects; terrain wakes; and qualified frontal
+signals. A morning/midday/afternoon table summarises the change where comparable
+soundings exist. Missing profiles or water/terrain data are stated explicitly.
+
+The original model report and numerical calculation detail are expandable, so
+the main reading does not require understanding Ri or pressure coordinates.
+The numerical rules and wind adjustments are unchanged. The explanations are
+based on [NOAA's Skew-T guide](https://www.noaa.gov/jetstream/upperair/skew-t-plots)
+and [parcel theory](https://www.noaa.gov/jetstream/upperair/parcel-theory).
+
+`web/forecast_story.js` is the narrative source. Regenerate `web/app.js` with
+`python tools/build_web.py` after changing it. The single bundled app still runs
+on GitHub Pages without an AI service or additional script dependencies.
+
+Test the narrative with `node tests/test_forecast_story.js`.
